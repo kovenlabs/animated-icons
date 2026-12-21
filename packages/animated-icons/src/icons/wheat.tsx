@@ -13,15 +13,15 @@ declare module "../lib/types" {
 
 /**
  * The grains of the ear, listed from the bottom up: pairs leave the stalk at 40° (each a slim
- * rhombus touching the stalk with its near tip, 2 clear of the pair above), crowned by an upright
+ * rhombus touching the stalk with its near tip, clear of the pair above), crowned by an upright
  * grain. `out` is the way each one is flung when the ear is threshed, `hinge` its near tip.
  */
 const GRAINS = [19.5, 14, 8.5]
   .flatMap((y) => [
-    { d: `M11 ${y}l-1.5-2.5-2.75-1 1.5 2.5Z`, hinge: "100% 100%", out: { x: -1.5, y: -0.9 } },
-    { d: `M13 ${y}l2.75-1 1.5-2.5-2.75 1Z`, hinge: "0% 100%", out: { x: 1.5, y: -0.9 } },
+    { d: `M11 ${y}l-1.7-3.2-3.8-1.3 1.7 3.2Z`, hinge: "100% 100%", out: { x: -1.5, y: -0.9 } },
+    { d: `M13 ${y}l3.8-1.3 1.7-3.2-3.8 1.3Z`, hinge: "0% 100%", out: { x: 1.5, y: -0.9 } },
   ])
-  .concat({ d: "M12 2l1.1 2L12 6l-1.1-2Z", hinge: "50% 100%", out: { x: 0, y: -1 } })
+  .concat({ d: "M12 1.5l1.75 2.5L12 6.5l-1.75-2.5Z", hinge: "50% 100%", out: { x: 0, y: -1 } })
 
 /** 2 colors: stalk (primary), grains (accent). */
 export const Wheat = createAnimatedIcon({

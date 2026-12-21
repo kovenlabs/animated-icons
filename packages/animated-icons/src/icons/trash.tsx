@@ -45,17 +45,17 @@ export const Trash = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=lid]",
-            { y: [0, -3, 1.05, 0] },
+            { y: [0, -1.9, 1.8, 0] },
             { duration: seconds, times: [0, 0.4, 0.6, 1], ease: "easeInOut" },
           ),
           animate(
             "[data-part=can]",
-            { scaleY: [1, 1, 0.93, 1] },
+            { scaleY: [1, 1, 0.88, 1] },
             { duration: seconds, times: [0, 0.4, 0.6, 1], ease: "easeInOut" },
           ),
           animate(
             "[data-part=lines]",
-            { scaleY: [1, 1, 0.75, 1] },
+            { scaleY: [1, 1, 0.65, 1] },
             { duration: seconds, times: [0, 0.4, 0.6, 1], ease: "easeInOut" },
           ),
         ]),

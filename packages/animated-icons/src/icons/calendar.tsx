@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -34,15 +34,28 @@ export const Calendar = createAnimatedIcon({
           { duration: seconds, times: [0, 0.45, 1], ease: "easeInOut" },
         ),
     },
-    // the day presses in, turns through a diamond, and lands square
+    // a tap on the day: the whole calendar gives under the finger, the day presses in, turns through a
+    // diamond and swells back square, and the other days shrink away from it
     select: {
-      duration: 600,
-      run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=day]",
-          { scale: [1, 0.7, 1.15, 1], rotate: [0, 45, 0, 0] },
-          { duration: seconds, times: [0, 0.3, 0.65, 1], ease: "easeOut" },
-        ),
+      duration: 800,
+      run: ({ animate, seconds }) => {
+        const timing = { duration: seconds, times: [0, 0.3, 0.62, 1] }
+        return Promise.all([
+          animate("[data-part=calendar]", { scale: [1, 0.92, 1.03, 1] }, { ...timing, ease: "easeInOut" }),
+          animate(
+            "[data-part=day]",
+            { scale: [1, 0.5, 1.4, 1] },
+            { ...timing, ease: "easeOut" },
+          ),
+          // a quarter turn lands the square on itself, so it snaps back to rest unseen
+          animate(
+            "[data-part=day]",
+            { rotate: [0, 90, 0] },
+            { duration: seconds, times: [0, 0.62, 1], ease: ["easeInOut", snap] },
+          ),
+          animate("[data-part=other]", { scale: [1, 1, 0.5, 1] }, { ...timing, ease: "easeInOut" }),
+        ])
+      },
     },
     // a reminder nudge: the whole calendar rocks on its centre, like a desk alarm going off
     remind: {
@@ -62,7 +75,7 @@ export const Calendar = createAnimatedIcon({
       <g data-part="page" style={pivot("50% 0%")}>
         <g fill={slot.primary} stroke="none">
           {DAYS.map(([x, y]) => (
-            <rect key={`${x}-${y}`} x={x} y={y} width="2" height="2" />
+            <rect key={`${x}-${y}`} data-part="other" x={x} y={y} width="2" height="2" style={pivot("50% 50%")} />
           ))}
         </g>
         <rect data-part="day" x="14" y="14" width="4" height="4" fill={slot.accent} stroke="none" style={pivot("50% 50%")} />

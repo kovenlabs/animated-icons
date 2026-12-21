@@ -28,25 +28,26 @@ export const Clover = createAnimatedIcon({
   slots: { primary: "stem", accent: "leaves" },
   defaultVariant: "toss",
   variants: {
-    // flipped like a lucky coin: it spins twice round its stem in the air and lands with a squash
+    // flipped like a lucky coin: it spins twice round its stem in the air, smaller at the top of the toss,
+    // and lands with a squash
     toss: {
       duration: 1300,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=clover]",
-            { y: [0, -4, 0, 0] },
+            { y: [0, -3.5, 0, 0] },
             { duration: seconds, times: [0, 0.36, 0.72, 1], ease: ["easeOut", "easeIn", "linear"] },
           ),
           animate(
             "[data-part=clover]",
-            { scaleX: [1, -1, 1, -1, 1, 1] },
+            { scaleX: [1, -0.9, 0.82, -0.9, 1, 1] },
             { duration: seconds, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "easeInOut" },
           ),
           animate(
             "[data-part=clover]",
-            { scaleY: [1, 1, 0.84, 1] },
-            { duration: seconds, times: [0, 0.72, 0.82, 1], ease: ["linear", "easeOut", ease.overshoot] },
+            { scaleY: [1, 0.82, 1, 0.84, 1] },
+            { duration: seconds, times: [0, 0.36, 0.72, 0.82, 1], ease: ["easeOut", "easeIn", "easeOut", ease.overshoot] },
           ),
         ]),
     },
@@ -56,7 +57,7 @@ export const Clover = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=leaf]",
-          { scale: [1, 1.35, 0.9, 1], rotate: [0, -10, 4, 0] },
+          { scale: [1, 1.2, 0.8, 1], rotate: [0, -10, 4, 0] },
           { duration: seconds * 0.55, delay: stagger(seconds * 0.15), ease: "easeInOut" },
         ),
     },

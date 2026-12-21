@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "gantt-chart": "grow" | "shift"
+    "gantt-chart": "grow" | "shift" | "drop"
   }
 }
 
@@ -58,13 +58,34 @@ export const GanttChart = createAnimatedIcon({
           ),
         ),
     },
+    // the plan is stacked up: the bars drop in from above the frame, the lowest first so none passes
+    // another, and each lands with a squash
+    drop: {
+      clip: true,
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          BARS.map(({ part, y }, i) => {
+            const start = (BARS.length - 1 - i) * 0.2
+            return animate(
+              sel(part),
+              { y: [-y - 3, -y - 3, 0, 0, 0], scaleY: [1, 1, 1, 0.45, 1], scaleX: [1, 1, 1, 1.12, 1] },
+              {
+                duration: seconds,
+                times: [0, start, start + 0.32, start + 0.42, start + 0.6],
+                ease: ["linear", "easeIn", "easeOut", ease.overshoot],
+              },
+            )
+          }),
+        ),
+    },
   },
   render: () => (
     <>
       <path d="M3 3v18h18" />
       <g fill={slot.accent} stroke="none">
         {BARS.map(({ part, x, y, width }) => (
-          <rect key={part} data-part={part} x={x} y={y} width={width} height="2" style={pivot("0% 50%")} />
+          <rect key={part} data-part={part} x={x} y={y} width={width} height="2" style={pivot("0% 100%")} />
         ))}
       </g>
     </>

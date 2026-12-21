@@ -38,12 +38,23 @@ export const CheckCheck = createAnimatedIcon({
           ]),
         ),
     },
-    // the second tick pops on the first, like a message being read. It grows from the tip of its short
-    // leg, so the gap to the first tick never narrows and its long leg stays inside the frame
+    // the second tick springs out of the first, like a message being read, and the first rocks back from
+    // it. It grows from the tip of its short leg, so the gap to the first tick never narrows
     pop: {
-      duration: 550,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate("[data-part=second]", { scale: [1, 1.15, 0.96, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate(
+            "[data-part=second]",
+            { scale: [1, 0.35, 1.18, 1] },
+            { duration: seconds, times: [0, 0.3, 0.62, 1], ease: ["easeInOut", ease.out, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=first]",
+            { rotate: [0, 0, -10, 0] },
+            { duration: seconds, times: [0, 0.3, 0.55, 1], ease: ["linear", ease.out, "easeInOut"] },
+          ),
+        ]),
     },
     // both lift, then stamp down with a little squash
     stamp: {
@@ -60,7 +71,7 @@ export const CheckCheck = createAnimatedIcon({
     <g data-part="ticks" style={pivot("50% 100%")}>
       {/* two parallel ticks; the second sits 2 lower and its 2-unit short leg stops 2px clear of the
           first's long leg */}
-      <path data-part="first" d="M2 11l5 5L17 6" />
+      <path data-part="first" d="M2 11l5 5L17 6" style={pivot("33.3% 100%")} />
       <path data-part="second" d="M13 16l2 2 6-6" stroke={slot.accent} style={pivot("0% 67%")} />
     </g>
   ),

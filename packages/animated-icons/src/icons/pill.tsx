@@ -17,16 +17,15 @@ export const Pill = createAnimatedIcon({
   slots: { primary: "shell", accent: "filled half + granules" },
   defaultVariant: "tumble",
   variants: {
-    // tossed up, it tumbles end over end, its coloured half swapping ends as it comes toward you at the
-    // top, and lands with a squash
+    // tossed up, it tumbles end over end, its coloured half swapping ends at the top, and lands with a
+    // squash
     tumble: {
       duration: 1200,
-      clip: false,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=toss]",
-            { y: [0, -5, 0, 0], scale: [1, 1.15, 1, 1] },
+            { y: [0, -4, 0, 0], scale: [1, 0.88, 1, 1] },
             { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeOut", "easeIn", "linear"] },
           ),
           animate(

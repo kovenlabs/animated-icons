@@ -1,7 +1,8 @@
 # Releasing
 
-`@kovenlabs/animated-icons` is versioned with [Changesets](https://github.com/changesets/changesets) and is in
-**alpha prerelease mode** (`.changeset/pre.json`): versions come out as `0.x.y-alpha.n` under the `alpha` npm tag.
+`@kovenlabs/animated-icons` is versioned with [Changesets](https://github.com/changesets/changesets). Since 1.0.0,
+versions are regular releases on the `latest` npm tag and follow semver: removing or renaming an icon, a variant or a
+prop is a major, a new icon or variant is a minor, and a fix to a drawing or a move is a patch.
 
 ## Every change
 
@@ -36,17 +37,17 @@ Then revoke the old token on npmjs.com.
 package → Settings → Trusted publishing → GitHub Actions, `kovenlabs/animated-icons`, `ci.yml`, allow
 `npm publish`), delete the `NPM_TOKEN` secret, and revoke the token. The workflow already has `id-token: write`.
 
-Changesets v3 keeps prerelease state in `.changeset/pre.json` and applied changesets in `.changeset/pre/`. It pairs
-with `changesets/action@v2`; v1 can't read that layout.
+The workflow pairs Changesets v3 with `changesets/action@v2`; v1 can't read v3's prerelease layout.
 
 ## Before every release
 
 - `pnpm turbo run lint typecheck test build` is green (CI runs it).
 - The site is deployed: the registry (`/r/*.json`) lives there, and items point at `apps/web/site.config.json`'s URL.
 
-## Leaving alpha
+## Trying a prerelease
 
-`pnpm changeset pre exit`, then the next version PR produces a regular release on the `latest` tag.
+`pnpm changeset pre enter next` makes the following version PRs come out as `x.y.z-next.n` under the `next` tag.
+`pnpm changeset pre exit` goes back to regular releases.
 
 ## If a release is bad
 

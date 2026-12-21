@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, flash, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -26,12 +26,18 @@ export const Hourglass = createAnimatedIcon({
           animate(
             "[data-part=hourglass]",
             { rotate: [0, 180, 0] },
-            { duration: seconds, times: [0, 0.5, 0.5], ease: ["easeInOut", "linear"] },
+            { duration: seconds, times: [0, 0.499, 0.5], ease: ["easeInOut", snap] },
+          ),
+          // drawn in a little as it goes over, so its corners stay in the frame
+          animate(
+            "[data-part=hourglass]",
+            { scale: [1, 0.84, 1, 1] },
+            { duration: seconds, times: [0, 0.25, 0.5, 1], ease: "easeInOut" },
           ),
           animate(
             "[data-part=sand]",
             { y: [0, 0, -3, -3, 0] },
-            { duration: seconds, times: [0, 0.5, 0.5, 0.6, 1], ease: ["linear", "linear", "linear", ease.in] },
+            { duration: seconds, times: [0, 0.499, 0.5, 0.6, 1], ease: ["linear", snap, "linear", ease.in] },
           ),
         ]),
     },

@@ -62,8 +62,6 @@ export const Film = createAnimatedIcon({
   },
   render: () => (
     <g data-part="film" style={pivot("50% 50%")}>
-      {/* four rails run the full height: the strip carries on past the frame */}
-      <path d="M3 2v20M7 2v20M17 2v20M21 2v20" />
       {/* rungs every 5 (gaps of 3), a frame line every 10 */}
       <g data-part="stay">
         <path d={`${rungs(2)}${rungs(7)}${rungs(12)}`} stroke={slot.accent} />
@@ -79,6 +77,9 @@ export const Film = createAnimatedIcon({
         <path d={`${rungs(2 - FRAME)}${rungs(7 - FRAME)}`} stroke={slot.accent} />
         <path d={divider(7 - FRAME)} />
       </g>
+      {/* four rails run the full height: the strip carries on past the frame. Drawn over the rungs, so the
+          accent only shows between them, as holes punched in the edge */}
+      <path d="M3 2v20M7 2v20M17 2v20M21 2v20" />
     </g>
   ),
 })

@@ -33,8 +33,8 @@ function twist(dx: number) {
   const depth = THETA.map((t) => dx * Math.sin(rad(t)))
   return {
     x: THETA.map((t) => dx * (Math.cos(rad(t)) - 1)),
-    scale: depth.map((z) => 1 + 0.035 * z),
-    opacity: depth.map((z) => 1 + 0.06 * Math.min(0, z)),
+    scale: depth.map((z) => 1 + 0.075 * z),
+    opacity: depth.map((z) => 1 + 0.12 * Math.min(0, z)),
   }
 }
 const OFFSETS = [-6, -3, 3, 6] as const
@@ -47,15 +47,16 @@ export const Grape = createAnimatedIcon({
   slots: { primary: "stem + leaf", accent: "grapes" },
   defaultVariant: "twist",
   variants: {
-    // the bunch twists on its stem one way and the other: grapes coming round to the front swell, those
-    // going round the back shrink and dim, and the leaf foreshortens with the turn
+    // the bunch twists on its stem one way and the other, tipping with the turn: grapes coming round to the
+    // front swell, those going round the back shrink and dim, and the leaf flips over to the other side
     twist: {
       duration: 1400,
       run: ({ animate, seconds }) => {
         const options = { duration: seconds, times: TWIST_TIMES, ease: "easeInOut" as const }
         return Promise.all([
           ...OFFSETS.map((dx) => animate(`[data-part=grape][data-dx="${dx}"]`, twist(dx), options)),
-          animate("[data-part=leaf]", { scaleX: THETA.map((t) => Math.cos(rad(t))) }, options),
+          animate("[data-part=bunch]", { skewY: THETA.map((t) => t * 0.3) }, options),
+          animate("[data-part=leaf]", { scaleX: [1, -1, 1, 0.6, 1, 1] }, options),
         ])
       },
     },

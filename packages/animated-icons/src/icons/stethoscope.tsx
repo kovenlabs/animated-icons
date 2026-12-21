@@ -44,13 +44,18 @@ export const Stethoscope = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the chest piece is flipped over twice like a coin, showing its bell then its diaphragm
+    // the chest piece is held up to you and flipped over twice like a coin, showing its bell then its diaphragm
     flip: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=chest]",
-          { scaleX: [1, 0, -1, 0, 1, 0, -1, 0, 1], scale: [1, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3, 1] },
+          {
+            scaleX: [1, 0, -1, 0, 1, 0, -1, 0, 1],
+            scale: [1, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1.5, 1],
+            x: [0, -0.75, -0.75, -0.75, -0.75, -0.75, -0.75, -0.75, 0],
+            y: [0, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, -1.5, 0],
+          },
           { duration: seconds, ease: "easeInOut" },
         ),
     },

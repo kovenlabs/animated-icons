@@ -34,7 +34,7 @@ export const Dessert = createAnimatedIcon({
           ),
         ]),
     },
-    // the cherry is flicked up out of view and drops back on top; the pudding squashes under the hit
+    // the cherry is flicked up, only just out of view, and drops back on top; the pudding squashes under the hit
     drop: {
       duration: 1300,
       clip: true,
@@ -42,7 +42,7 @@ export const Dessert = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=cherry]",
-            { y: [0, 0, -14, 0, 0, 0], scaleY: [1, 0.8, 1.2, 1.1, 0.7, 1] },
+            { y: [0, 0, -8, 0, 0, 0], scaleY: [1, 0.8, 1.2, 1.1, 0.7, 1] },
             {
               duration: seconds,
               times: [0, 0.1, 0.38, 0.62, 0.7, 1],
@@ -56,15 +56,16 @@ export const Dessert = createAnimatedIcon({
           ),
         ]),
     },
-    // the whole dessert hops; the cherry is thrown clean out of view, spinning, and lands back on top
+    // the whole dessert crouches and hops, stretching as it leaves the table; the cherry turns a somersault on
+    // top and lands a beat after the dish
     hop: {
-      duration: 1300,
+      duration: 1200,
       clip: true,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=dessert]",
-            { y: [0, 0.8, -3, 0, 0.6, 0, 0], scaleY: [1, 0.92, 1.05, 1, 0.94, 1, 1] },
+            { y: [0, 0, -2.5, 0, 0, 0, 0], scaleY: [1, 0.8, 0.98, 1, 0.84, 1.03, 1], scaleX: [1, 1.06, 0.94, 1, 1.05, 0.99, 1] },
             {
               duration: seconds,
               times: [0, 0.12, 0.35, 0.55, 0.62, 0.75, 1],
@@ -73,7 +74,7 @@ export const Dessert = createAnimatedIcon({
           ),
           animate(
             "[data-part=cherry]",
-            { y: [0, 0, -11, 0, 0] },
+            { y: [0, 0, -2.5, 0, 0] },
             { duration: seconds, times: [0, 0.18, 0.5, 0.82, 1], ease: ["linear", ease.out, ease.in, "linear"] },
           ),
           animate(

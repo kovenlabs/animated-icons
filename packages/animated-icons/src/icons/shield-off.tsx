@@ -13,7 +13,7 @@ declare module "../lib/types" {
 }
 
 /**
- * The `shield`, cut 2px clear of the slash: a 6px band along the slash masks it out. The centre line is
+ * The `shield`, cut 2px clear of the slash: a 6px band along the slash masks it out. The gleam is
  * left out, since the band would cut it into stubs. The band is a `slash` part too, so it draws on, pops
  * and fades with the slash, and the shield only ever moves behind it.
  */
@@ -84,11 +84,22 @@ export const ShieldOff = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate("[data-part=shield]", { x: [0, -1.5, 1.5, -1, 0.5, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
-    // the slash presses in from its middle
+    // the slash draws back to its middle and punches out past full length; the shield is knocked back by it
     pop: {
-      duration: 450,
+      duration: 600,
       run: ({ animate, seconds }) =>
-        animate("[data-part=slash]", { scale: [1, 1.08, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate("[data-part=slash]", { scale: [1, 0.7, 1.12, 1] }, {
+            duration: seconds,
+            times: [0, 0.3, 0.6, 1],
+            ease: ["easeInOut", ease.out, "easeInOut"],
+          }),
+          animate(
+            "[data-part=shield]",
+            { scale: [1, 1.06, 0.86, 1] },
+            { duration: seconds, times: [0, 0.35, 0.6, 1], ease: ["easeInOut", ease.out, ease.overshoot] },
+          ),
+        ]),
     },
   },
   render: () => <Drawing />,

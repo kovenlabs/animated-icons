@@ -77,21 +77,21 @@ export const HandCoins = createAnimatedIcon({
           ),
         ),
     },
-    // held out toward you: the whole offer swells closer, and each coin pops after it, one by one
+    // held out toward you: the whole offer draws back, then comes closer, and each coin pops after it, one by one
     offer: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=offer]",
-            { scale: [1, 1.15, 0.97, 1], y: [0, -1, 0, 0] },
-            { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
+            { scale: [1, 0.82, 1.03, 1] },
+            { duration: seconds, times: [0, 0.3, 0.5, 0.7], ease: "easeInOut" },
           ),
           ...COINS.map(({ part }, i) =>
             animate(
               `[data-part=${part}]`,
-              { scale: [1, 1, 1.3, 0.9, 1] },
-              { duration: seconds, times: [0, 0.25 + i * 0.12, 0.45 + i * 0.12, 0.65 + i * 0.12, 1], ease: "easeInOut" },
+              { scale: [1, 1, 1.2, 0.85, 1] },
+              { duration: seconds, times: [0, 0.4 + i * 0.12, 0.56 + i * 0.12, 0.72 + i * 0.12, 1], ease: "easeInOut" },
             ),
           ),
         ]),

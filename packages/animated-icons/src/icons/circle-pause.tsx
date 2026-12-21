@@ -22,30 +22,44 @@ export const CirclePause = createAnimatedIcon({
   slots: { primary: "ring", accent: "bars" },
   defaultVariant: "bounce",
   variants: {
-    // the bars hop one after the other, like a beat of hesitation
+    // the bars hop one after the other, like a beat of hesitation, and the badge squashes as each one lands
     bounce: {
+      duration: 900,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=bar]",
+            { y: [0, -3.5, 1, 0], scaleY: [1, 1.1, 0.8, 1] },
+            {
+              duration: seconds * 0.6,
+              times: [0, 0.4, 0.75, 1],
+              delay: stagger(seconds * 0.35),
+              ease: "easeInOut",
+            },
+          ),
+          animate(
+            "[data-part=badge]",
+            { scaleY: [1, 1, 0.92, 1, 0.92, 1], scaleX: [1, 1, 1.04, 1, 1.04, 1] },
+            { duration: seconds, times: [0, 0.32, 0.45, 0.64, 0.8, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
+    // the badge is pinched from the sides as both bars squash toward the middle, then springs back
+    squeeze: {
       duration: 700,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=bar]",
-          { y: [0, -2.5, 0.5, 0] },
-          {
-            duration: seconds * 0.65,
-            times: [0, 0.4, 0.75, 1],
-            delay: stagger(seconds * 0.35),
-            ease: "easeInOut",
-          },
-        ),
-    },
-    // both bars squash toward the middle and spring back
-    squeeze: {
-      duration: 550,
-      run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=bar]",
-          { scaleY: [1, 0.6, 1.1, 1] },
-          { duration: seconds, times: [0, 0.35, 0.7, 1], ease: ease.out },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=bar]",
+            { scaleY: [1, 0.45, 1.2, 1] },
+            { duration: seconds, times: [0, 0.35, 0.7, 1], ease: ease.out },
+          ),
+          animate(
+            "[data-part=badge]",
+            { scaleX: [1, 0.84, 1.04, 1], scaleY: [1, 1.04, 0.96, 1] },
+            { duration: seconds, times: [0, 0.35, 0.7, 1], ease: ease.out },
+          ),
+        ]),
     },
     // the whole badge breathes in and out once
     pulse: {

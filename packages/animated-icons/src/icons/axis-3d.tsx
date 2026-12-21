@@ -18,8 +18,8 @@ const fmt = (n: number) => Number(n.toFixed(2))
  * A 3D axes gizmo: y stands straight up from the origin, x and z lie flat, seen from 30° above with the
  * floor turned 45°, so x runs off to the lower right and z to the lower left. Each axis ends in a chevron.
  */
-const VIEW = { x: 12, y: 13.5, tilt: 30 }
-const FLAT = 9.5
+const VIEW = { x: 12, y: 15.5, tilt: 30 }
+const FLAT = 10
 const REST = -45
 
 /** An axis from the origin to `tip`, with a chevron 2.5 long aimed along it. */

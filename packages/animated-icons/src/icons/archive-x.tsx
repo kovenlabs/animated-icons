@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "archive-x": "cross" | "shake"
+    "archive-x": "cross" | "shake" | "lid"
   }
 }
 
@@ -61,14 +61,31 @@ export const ArchiveX = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
+    // the lid is prised up on its left hinge to check inside, the X jumps at being caught, and it slams shut
+    lid: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=lid]",
+            { rotate: [0, -7, -7, 0, -1.5, 0] },
+            { duration: seconds, times: [0, 0.3, 0.55, 0.72, 0.85, 1], ease: [ease.out, "linear", "easeIn", "easeOut", "easeIn"] },
+          ),
+          animate(
+            "[data-part=mark]",
+            { scale: [1, 1, 1.2, 0.85, 1], rotate: [0, 0, 12, 0, 0] },
+            { duration: seconds, times: [0, 0.2, 0.42, 0.74, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     <g data-part="archive" style={pivot("50% 100%")}>
       {/* archive's box, open on top: the lid's bottom edge closes it */}
       <path d="M4 9v12h16V9" />
       {/* archive's lid, overhanging the box by 2 each side */}
-      <path d="M2 4h20v5H2z" />
-      <g stroke={slot.accent}>
+      <path data-part="lid" d="M2 4h20v5H2z" style={pivot("0% 100%")} />
+      <g data-part="mark" stroke={slot.accent} style={pivot("50% 50%")}>
         {STROKES.map(({ part, d }) => (
           <path key={part} data-part={part} d={d} />
         ))}

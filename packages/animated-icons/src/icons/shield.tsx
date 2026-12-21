@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { blink, flash, pivot, slot } from "../lib/motion"
+import { pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -9,34 +9,39 @@ declare module "../lib/types" {
   }
 }
 
-/** 2 colors: shield (primary), centre line and shine (accent). */
+/** 2 colors: shield (primary), the gleam on its face (accent). */
 export const Shield = createAnimatedIcon({
   name: "shield",
   family: "shield",
   category: "security",
   keywords: ["protection", "secure", "safe", "guard", "defense", "security", "privacy"],
-  slots: { primary: "shield", accent: "centre line + shine" },
+  slots: { primary: "shield", accent: "gleam" },
   defaultVariant: "shine",
   variants: {
-    // the centre line dims, a glint sweeps across the face, and the line redraws from the top once the
-    // glint has passed, so the two accents never cross
+    // light runs over the metal: the gleam slides across the face and thins out at the far edge, comes round
+    // again from the near one, and the shield turns a touch to catch it
     shine: {
       duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
-            "[data-part=line]",
-            { opacity: [1, 0, 0, 1], pathLength: [1, 1, 0, 1] },
-            { duration: seconds, times: [0, 0.15, 0.6, 1], ease: "easeInOut" },
+            "[data-part=gleam]",
+            { x: [0, 4.5, -1, 0], scaleX: [1, 0.3, 0.3, 1] },
+            { duration: seconds, times: [0, 0.5, 0.6, 1], ease: ["easeInOut", snap, "easeOut"] },
           ),
           animate(
-            "[data-part=glint]",
-            { ...blink, x: [0, 5] },
-            { duration: seconds * 0.55, delay: seconds * 0.1, ease: "easeInOut" },
+            "[data-part=gleam]",
+            { opacity: [1, 1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.32, 0.5, 0.6, 0.72, 1], ease: "linear" },
+          ),
+          animate(
+            "[data-part=guard]",
+            { scaleX: [1, 0.86, 1.04, 1], skewY: [0, 4, -2, 0] },
+            { duration: seconds, times: [0, 0.4, 0.8, 1], ease: "easeInOut" },
           ),
         ]),
     },
-    // shield and line pulse together, like a heartbeat
+    // shield and gleam pulse together, like a heartbeat
     pulse: {
       duration: 700,
       run: ({ animate, seconds }) =>
@@ -61,11 +66,8 @@ export const Shield = createAnimatedIcon({
     <g data-part="guard" style={pivot("50% 100%")}>
       {/* the shield family's faceted outline: flat shoulders, straight sides, three facets down to the point */}
       <path d="M12 2l8 3v7l-3 5-5 4-5-4-3-5V5z" />
-      <g stroke={slot.accent}>
-        {/* splits the face in two, stopping 2px short of the shoulders and the point */}
-        <path data-part="line" d="M12 6v9.5" style={pivot("50% 0%")} />
-        <path data-part="glint" d="M8 13l3-4.5" style={flash()} />
-      </g>
+      {/* a gleam following the near shoulder, 2px inside the rim */}
+      <path data-part="gleam" d="M8 13V8l4-1.5" stroke={slot.accent} style={pivot("50% 50%")} />
     </g>
   ),
 })

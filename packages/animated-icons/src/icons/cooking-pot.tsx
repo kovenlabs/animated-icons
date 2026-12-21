@@ -11,7 +11,7 @@ declare module "../lib/types" {
   }
 }
 
-const puff = { ...blink, y: [0, -0.5] }
+const puff = { ...blink, scale: [0.6, 1, 1] }
 
 /** 2 colors: pot (primary), lid and steam (accent). */
 export const CookingPot = createAnimatedIcon({
@@ -28,7 +28,7 @@ export const CookingPot = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=lid]",
-            { y: [0, -1.5, 0, -1.2, 0, -1.5, 0], rotate: [0, -5, 0, 5, 0, -4, 0] },
+            { y: [0, -1, 0, -1, 0, -1, 0], rotate: [0, -5, 0, 5, 0, -4, 0] },
             { duration: seconds, ease: "easeInOut" },
           ),
           animate("[data-part=pot]", { x: [0, -0.6, 0.6, -0.6, 0.6, -0.4, 0] }, { duration: seconds, ease: "linear" }),
@@ -99,17 +99,17 @@ export const CookingPot = createAnimatedIcon({
   render: () => (
     <>
       <g stroke={slot.accent}>
-        <path data-part="steam" d="M6 6.5 4.5 5 6 3.5 4.5 2" style={flash("50% 100%")} />
-        <path data-part="steam" d="M18 6.5 19.5 5 18 3.5 19.5 2" style={flash("50% 100%")} />
+        <path data-part="steam" d="M5.5 5 4.5 4 5.5 3 4.5 2" style={flash("50% 100%")} />
+        <path data-part="steam" d="M18.5 5 19.5 4 18.5 3 19.5 2" style={flash("50% 100%")} />
       </g>
       <g data-part="pot" style={pivot("50% 100%")}>
         {/* the rim overhangs the belly as handles; the belly is chamfered at its base */}
-        <path d="M3 15h18" />
-        <path data-part="belly" d="M4 15v5l2 2h12l2-2v-5" style={pivot("50% 50%")} />
+        <path d="M3 13h18" />
+        <path data-part="belly" d="M4 13v6l2 2h12l2-2v-6" style={pivot("50% 50%")} />
         {/* a flat lid with a square knob, resting 4px above the rim */}
         <g data-part="lid" stroke={slot.accent} style={pivot("50% 100%")}>
-          <path d="M4 11h16" />
-          <path d="M10 11V9h4v2" />
+          <path d="M4 9h16" />
+          <path d="M10 9V7h4v2" />
         </g>
       </g>
     </>

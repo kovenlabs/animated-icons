@@ -19,6 +19,13 @@ enforces the mechanical ones on every file in `src/icons/` automatically.
 - **Align to the grid.** Prefer integer or .5 coordinates so 2px strokes land crisply.
 - Fills (`fill={slot.x}` with `stroke="none"`) are for solid accents: badges, levels, dots.
 - Keep shapes legible at 16px: no detail smaller than 2px, no gaps narrower than 2px.
+- **Share the frame.** A round frame is a circle of radius 10, a square one runs 3..21, and most icons
+  span 18–20 units on their longer side, so neighbours look the same size.
+- **Siblings share their base exactly.** The same head (`user-plus`), page (`file-text`), folder
+  (`folder-plus`) or cloud (`cloud-rain`), with the modifier in the badge zone or the open corner; an
+  `-off` icon is the base masked by the `SLASH` (see `pin-off`).
+- **No near-twins.** Two icons someone could mix up at 24px (`ban` and `circle-slash`, `bolt` and
+  `hexagon`) each need a silhouette or an accent of their own.
 
 ## Color slots
 
@@ -45,7 +52,7 @@ enforces the mechanical ones on every file in `src/icons/` automatically.
 - **Square caps paint a dot at `pathLength: 0`.** When a stroke draws on, hide it with `opacity` until
   it starts moving (see `check.tsx` `draw`).
 - Pivot with `pivot("x% y%")` relative to the part's own box (a swinging part pivots at its hinge).
-- 2–3 variants per icon, each a distinct idea (ring vs shake vs hop), not the same motion at another speed.
+- 3 variants per icon, each a distinct idea (ring vs shake vs hop), not the same motion at another speed.
 - Animate only `[data-part=…]` selectors that exist in the drawing.
 - **Never leave the frame by accident.** A part that slips out and back in (arrow `through`, mail
   `send`) sets `clip: true` on its variant, so it exits through the 24px box like through a window.

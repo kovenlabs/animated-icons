@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { flash, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    pilcrow: "ink" | "hop"
+    pilcrow: "ink" | "hop" | "turn"
   }
 }
 
@@ -39,6 +39,31 @@ export const Pilcrow = createAnimatedIcon({
           { y: [0, -3, 0, 0], scaleY: [1, 1.04, 0.92, 1] },
           { duration: seconds, times: [0, 0.4, 0.65, 1], ease: "easeInOut" },
         ),
+    },
+    // crouches, leaps and turns right round in the air in 3D, then lands with a squash
+    turn: {
+      duration: 1150,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=mark]",
+            { y: [0, 0, -1.5, -1.5, 0, 0], scaleY: [1, 0.86, 1.04, 1.04, 0.86, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.16, 0.36, 0.56, 0.8, 1],
+              ease: ["easeOut", "easeOut", "linear", ease.in, ease.overshoot],
+            },
+          ),
+          animate(
+            "[data-part=mark]",
+            { scaleX: [1, 1.08, 0, -1, 0, 1.1, 1], skewY: [0, 0, 8, 0, -8, 0, 0] },
+            {
+              duration: seconds,
+              times: [0, 0.16, 0.33, 0.48, 0.63, 0.8, 1],
+              ease: ["easeOut", "easeIn", "easeOut", "easeIn", "easeOut", "easeInOut"],
+            },
+          ),
+        ]),
     },
   },
   render: () => (

@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -17,20 +17,31 @@ export const GraduationCap = createAnimatedIcon({
   slots: { primary: "board + cap", accent: "cord + tassel" },
   defaultVariant: "toss",
   variants: {
-    // tossed up and caught with a little bounce, the tassel swinging behind it
+    // thrown up on graduation day: a crouch, a full turn in the air (smaller as it climbs away from you),
+    // and a squashed landing with the tassel whipping round after it
     toss: {
-      duration: 850,
+      duration: 1100,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=cap]",
-            { y: [0, -2, 0, 0] },
-            { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeOut", ease.overshoot, "linear"] },
+            { scaleY: [1, 0.85, 1, 1, 0.85, 1] },
+            { duration: seconds, times: [0, 0.14, 0.24, 0.72, 0.82, 1], ease: "easeOut" },
+          ),
+          animate(
+            "[data-part=flight]",
+            { y: [0, 0, -4, 0, 0], scale: [1, 1, 0.72, 1, 1] },
+            { duration: seconds, times: [0, 0.14, 0.44, 0.74, 1], ease: ["linear", "easeOut", "easeIn", "linear"] },
+          ),
+          animate(
+            "[data-part=flight]",
+            { rotate: [0, 0, 360, 360] },
+            { duration: seconds, times: [0, 0.14, 0.74, 1], ease: ["linear", "easeInOut", "linear"] },
           ),
           animate(
             "[data-part=tassel]",
-            { rotate: [0, 12, -10, 5, 0] },
-            { duration: seconds, delay: seconds * 0.1, ease: "easeInOut" },
+            { rotate: [0, 0, 35, 20, -22, 10, 0] },
+            { duration: seconds, times: [0, 0.14, 0.35, 0.7, 0.82, 0.92, 1], ease: "easeInOut" },
           ),
         ]),
     },
@@ -70,14 +81,16 @@ export const GraduationCap = createAnimatedIcon({
     },
   },
   render: () => (
-    <g data-part="cap" style={pivot("50% 100%")}>
-      {/* the board is a diamond seen from the front, x 3..21: its acute side corners stay inside the frame
-          even mitered, and its apex sits low enough for the toss; the cap hangs from its lower edges in a V */}
-      <path d="M12 4l9 4.5-9 4.5-9-4.5z" />
-      <path d="M7 10.5V16l5 3 5-3v-5.5" />
-      {/* the cord runs from the button to the corner, the tassel hangs from there */}
-      <path d="M12 8.5h9" stroke={slot.accent} />
-      <path data-part="tassel" d="M21 8.5v7" stroke={slot.accent} style={pivot("50% 0%")} />
+    <g data-part="flight" style={pivot("50% 50%")}>
+      <g data-part="cap" style={pivot("50% 100%")}>
+        {/* the board is a diamond seen from the front, x 3..21: its acute side corners stay inside the frame
+            even mitered, and its apex sits low; the cap hangs from its lower edges in a V */}
+        <path d="M12 4l9 4.5-9 4.5-9-4.5z" />
+        <path d="M7 10.5V16l5 3 5-3v-5.5" />
+        {/* the cord runs from the button to the corner, the tassel hangs from there */}
+        <path d="M12 8.5h9" stroke={slot.accent} />
+        <path data-part="tassel" d="M21 8.5v7" stroke={slot.accent} style={pivot("50% 0%")} />
+      </g>
     </g>
   ),
 })

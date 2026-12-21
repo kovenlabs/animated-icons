@@ -7,7 +7,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    layout: "resize" | "stretch"
+    layout: "resize" | "stretch" | "build"
   }
 }
 
@@ -45,12 +45,30 @@ export const Layout = createAnimatedIcon({
         ])
       },
     },
+    // the window empties, then the layout is built again: the header shoots across, and the column grows
+    // up from the floor to meet it
+    build: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=header]",
+            { scaleX: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.22, 0.34, 0.62, 1], ease: ["easeIn", "linear", ease.out, "linear"] },
+          ),
+          animate(
+            "[data-part=column]",
+            { scaleY: [1, 0, 0, 1] },
+            { duration: seconds, times: [0, 0.2, 0.56, 1], ease: ["easeIn", "linear", ease.out] },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       <rect x="3" y="3" width="18" height="18" />
       <g stroke={slot.accent}>
-        <path data-part="header" d="M4 9h16" />
+        <path data-part="header" d="M4 9h16" style={pivot("0% 50%")} />
         <path data-part="column" d={`M9 9v${COLUMN}`} style={pivot("50% 100%")} />
       </g>
     </>

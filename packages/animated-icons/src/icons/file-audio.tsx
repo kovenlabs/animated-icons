@@ -5,7 +5,7 @@ import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "file-audio": "bounce" | "sway"
+    "file-audio": "bounce" | "sway" | "beat"
   }
 }
 
@@ -32,13 +32,30 @@ export const FileAudio = createAnimatedIcon({
     sway: {
       duration: 900,
       run: ({ animate, seconds }) =>
-        animate("[data-part=note]", { rotate: [0, -14, 10, -5, 0] }, { duration: seconds, ease: "easeInOut" }),
+        animate("[data-part=note]", { rotate: [0, -20, 14, -8, 0] }, { duration: seconds, ease: "easeInOut" }),
+    },
+    // the page thumps like a speaker on two beats, the note jumping out of time with it
+    beat: {
+      duration: 900,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=file]",
+            { scale: [1, 0.9, 1.05, 0.92, 1.03, 1] },
+            { duration: seconds, times: [0, 0.14, 0.32, 0.56, 0.76, 1], ease: "easeOut" },
+          ),
+          animate(
+            "[data-part=note]",
+            { y: [0, 0, -1.5, 0, -1, 0], rotate: [0, -8, 8, -8, 5, 0] },
+            { duration: seconds, times: [0, 0.14, 0.36, 0.56, 0.8, 1], ease: "easeOut" },
+          ),
+        ]),
     },
   },
   render: () => (
     // the page spans x 4..18: shifted 1 right so the family sits centred in the 24 grid
     <g transform="translate(1 0)">
-      <>
+      <g data-part="file" style={pivot("50% 50%")}>
         {/* the file page, as in `file` */}
         <path d="M18 7v15H4V2h9z" />
         <path d="M13 2v5h5" />
@@ -48,7 +65,7 @@ export const FileAudio = createAnimatedIcon({
           <path d="M11 17v-7l3 1.5" stroke={slot.accent} />
           <circle cx="9" cy="17" r="2" fill={slot.accent} stroke="none" />
         </g>
-      </>
+      </g>
     </g>
   ),
 })

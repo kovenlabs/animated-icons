@@ -26,7 +26,7 @@ export const AlarmClock = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=alarm]",
-            { y: [0, -2.5, 0, -2.5, 0, -1.5, 0], scaleY: [1, 1.04, 0.9, 1.04, 0.9, 1.02, 1] },
+            { y: [0, -1.5, 0, -1.5, 0, -1, 0], scaleY: [1, 1.02, 0.9, 1.02, 0.9, 1.01, 1] },
             { duration: seconds, ease: "easeInOut" },
           ),
           animate(
@@ -37,12 +37,12 @@ export const AlarmClock = createAnimatedIcon({
           // each bell is struck away from the case, never into it
           animate(
             "[data-part=bell-left]",
-            { x: [0, -1, 0, -1, 0, -1, 0, -1, 0], y: [0, -1, 0, -1, 0, -1, 0, -1, 0] },
+            { x: [0, -0.7, 0, -0.7, 0, -0.7, 0, -0.7, 0], y: [0, -0.7, 0, -0.7, 0, -0.7, 0, -0.7, 0] },
             { duration: seconds * 0.9, ease: "easeInOut" },
           ),
           animate(
             "[data-part=bell-right]",
-            { x: [0, 0, 1, 0, 1, 0, 1, 0, 1, 0], y: [0, 0, -1, 0, -1, 0, -1, 0, -1, 0] },
+            { x: [0, 0, 0.7, 0, 0.7, 0, 0.7, 0, 0.7, 0], y: [0, 0, -0.7, 0, -0.7, 0, -0.7, 0, -0.7, 0] },
             { duration: seconds * 0.9, ease: "easeInOut" },
           ),
         ]),
@@ -83,17 +83,17 @@ export const AlarmClock = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=alarm]",
-            { scaleY: [1, 0.72, 1.08, 0.96, 1], scaleX: [1, 1.15, 0.95, 1.02, 1] },
+            { scaleY: [1, 0.72, 1.04, 0.97, 1], scaleX: [1, 1.15, 0.95, 1.02, 1] },
             { duration: seconds, times: [0, 0.15, 0.45, 0.7, 1], ease: ["easeOut", "easeOut", "easeInOut", "easeInOut"] },
           ),
           animate(
             "[data-part=bell-left]",
-            { x: [0, 0, -1.5, 0], y: [0, 0, -2, 0] },
+            { x: [0, 0, -0.8, 0], y: [0, 0, -0.8, 0] },
             { duration: seconds, times: [0, 0.2, 0.5, 1], ease: ["linear", "easeOut", "easeInOut"] },
           ),
           animate(
             "[data-part=bell-right]",
-            { x: [0, 0, 1.5, 0], y: [0, 0, -2, 0] },
+            { x: [0, 0, 0.8, 0], y: [0, 0, -0.8, 0] },
             { duration: seconds, times: [0, 0.25, 0.55, 1], ease: ["linear", "easeOut", "easeInOut"] },
           ),
         ]),

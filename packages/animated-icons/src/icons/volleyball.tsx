@@ -23,10 +23,14 @@ function turn(x: number, y: number, deg: number) {
 const SEAM_POINTS = [0, 120, 240].map((deg) => [turn(0, -5.5, deg), turn(-4.2, -9.07, deg)] as const)
 const SEAMS = SEAM_POINTS.map(([kink, rim]) => `M12 12L${kink.x} ${kink.y}L${rim.x} ${rim.y}`)
 
+/** Each panel's second seam: a straight run off the next seam, 2.5 clear of the one it follows, out to the rim. */
+const PANEL_POINTS = [0, 120, 240].map((deg) => [turn(4.5, 2.6, deg), turn(4.5, -8.93, deg)] as const)
+const PANELS = PANEL_POINTS.map(([seam, rim]) => `M${seam.x} ${seam.y}L${rim.x} ${rim.y}`)
+
 /** The seams' own box is off-centre, so their pivot is placed on the ball's centre explicitly. */
 const SEAM_PIVOT = (() => {
-  const xs = [12, ...SEAM_POINTS.flatMap(([a, b]) => [a.x, b.x])]
-  const ys = [12, ...SEAM_POINTS.flatMap(([a, b]) => [a.y, b.y])]
+  const xs = [12, ...[...SEAM_POINTS, ...PANEL_POINTS].flatMap(([a, b]) => [a.x, b.x])]
+  const ys = [12, ...[...SEAM_POINTS, ...PANEL_POINTS].flatMap(([a, b]) => [a.y, b.y])]
   const at = (values: number[]) => {
     const min = Math.min(...values)
     return `${(((12 - min) / (Math.max(...values) - min)) * 100).toFixed(2)}%`
@@ -94,11 +98,7 @@ export const Volleyball = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         Promise.all([
           animate("[data-part=seams]", { scaleX: [1, -1, 1] }, { duration: seconds, ease: ease.inOut }),
-          animate(
-            "[data-part=ball]",
-            { scale: [1, 1.08, 1], rotate: [0, -10, 0] },
-            { duration: seconds, ease: "easeInOut" },
-          ),
+          animate("[data-part=ball]", { scale: [1, 1.06, 1] }, { duration: seconds, ease: "easeInOut" }),
         ]),
     },
   },
@@ -107,7 +107,7 @@ export const Volleyball = createAnimatedIcon({
       {/* a ball is round, so it gets a true circle */}
       <circle cx="12" cy="12" r="10" />
       <g data-part="seams" stroke={slot.accent} style={pivot(SEAM_PIVOT)}>
-        {SEAMS.map((d) => (
+        {[...SEAMS, ...PANELS].map((d) => (
           <path key={d} d={d} />
         ))}
       </g>

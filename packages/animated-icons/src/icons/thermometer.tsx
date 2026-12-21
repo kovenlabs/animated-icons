@@ -22,15 +22,23 @@ export const Thermometer = createAnimatedIcon({
   slots: { primary: "glass", accent: "mercury + heat lines" },
   defaultVariant: "rise",
   variants: {
-    // the mercury drains into the bulb, then climbs past its mark and settles back on it
+    // the mercury drains into the bulb, which squashes under it, then shoots up to the top of the tube,
+    // stretching the glass, and settles back on its mark
     rise: {
       duration: 1000,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=column]",
-          { scaleY: [1, 0.2, 1.15, 1] },
-          { duration: seconds, times: [0, 0.25, 0.75, 1], ease: ["easeIn", ease.out, "easeInOut"] },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=column]",
+            { scaleY: [1, 0.1, 1.4, 1] },
+            { duration: seconds, times: [0, 0.3, 0.65, 1], ease: ["easeIn", ease.out, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=thermometer]",
+            { scaleX: [1, 1.1, 0.95, 1], scaleY: [1, 0.9, 1.03, 1] },
+            { duration: seconds, times: [0, 0.3, 0.6, 1], ease: ["easeIn", ease.out, "easeInOut"] },
+          ),
+        ]),
     },
     // it heats up: the mercury runs up the tube while heat lines float up off its side
     heat: {
@@ -39,7 +47,7 @@ export const Thermometer = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=column]",
-            { scaleY: [1, 1.2, 1.2, 1] },
+            { scaleY: [1, 1.4, 1.4, 1] },
             { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
           ),
           animate(

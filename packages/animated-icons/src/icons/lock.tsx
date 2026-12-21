@@ -17,13 +17,13 @@ export const Lock = createAnimatedIcon({
   slots: { primary: "body", accent: "shackle + keyhole" },
   defaultVariant: "unlock",
   variants: {
-    // the shackle lifts clear of the body, holds, then drops back in
+    // the shackle springs up and tips open on its left leg, holds, then drops back in
     unlock: {
       duration: 800,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=shackle]",
-          { y: [0, -3, -3, 0] },
+          { y: [0, -1.5, -1.5, 0], rotate: [0, -16, -16, 0] },
           { duration: seconds, times: [0, 0.3, 0.7, 1], ease: "easeInOut" },
         ),
     },
@@ -54,7 +54,7 @@ export const Lock = createAnimatedIcon({
   render: () => (
     <g data-part="lock">
       {/* a squared-off shackle whose legs sink into the body */}
-      <path data-part="shackle" d="M8 11V5h8v6" stroke={slot.accent} />
+      <path data-part="shackle" d="M8 11V5h8v6" stroke={slot.accent} style={pivot("0% 100%")} />
       <path d="M5 11h14v10H5z" />
       <path data-part="keyhole" d="M12 15v2" stroke={slot.accent} style={pivot("50% 50%")} />
     </g>

@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "external-link": "nudge" | "launch"
+    "external-link": "nudge" | "launch" | "draw"
   }
 }
 
@@ -39,15 +39,44 @@ export const ExternalLink = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.45, 1], ease: "easeInOut" },
         ),
     },
+    // the box crouches as the arrow folds away, then the shaft shoots out through the open corner, the head
+    // snaps open on its point and the box kicks back up
+    draw: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=shaft]",
+            { pathLength: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.25, 0.4, 0.66, 1], ease: ["easeIn", "linear", ease.out, "linear"] },
+          ),
+          // hidden while too short to read: the cap would leave a dot
+          animate(
+            "[data-part=shaft]",
+            { opacity: [1, 1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.18, 0.23, 0.41, 0.43, 1], ease: "linear" },
+          ),
+          animate(
+            "[data-part=head]",
+            { scale: [1, 0, 0, 1.15, 1], opacity: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.18, 0.5, 0.74, 1], ease: ["easeIn", "linear", ease.out, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=box]",
+            { scale: [1, 0.82, 0.82, 1.04, 1] },
+            { duration: seconds, times: [0, 0.3, 0.42, 0.7, 1], ease: ["easeInOut", "linear", ease.out, "easeInOut"] },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       {/* the top-right corner stays open for the arrow to leave through */}
-      <path data-part="box" d="M10 6H3v15h15v-7" />
+      <path data-part="box" d="M10 6H3v15h15v-7" style={pivot("0% 100%")} />
       {/* pivots on its tail, inside the box */}
       <g data-part="arrow" stroke={slot.accent} style={pivot("0% 100%")}>
-        <path d="M10 14 20 4" />
-        <path d="M14 3h7v7" />
+        <path data-part="shaft" d="M10 14 20 4" />
+        <path data-part="head" d="M14 3h7v7" style={pivot("100% 0%")} />
       </g>
     </>
   ),

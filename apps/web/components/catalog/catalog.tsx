@@ -1,8 +1,8 @@
 "use client"
 
 import type { IconCategory, Trigger } from "@kovenlabs/animated-icons"
-import { Search, SlidersHorizontal, X } from "lucide-react"
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { PenLine, Search, SlidersHorizontal, X } from "lucide-react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 import { InstallMenu } from "@/components/install-menu"
 import { Button } from "@/components/ui/button"
@@ -10,26 +10,20 @@ import { Input } from "@/components/ui/input"
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { icons, iconsByName, searchIcons, type CatalogIcon } from "@/lib/catalog"
+import type { Stroke } from "@/lib/draw-search"
+import { useDrawSearch } from "@/lib/use-draw-search"
+import { useMedia } from "@/lib/use-media"
 
+import { DrawButton } from "./draw-button"
 import { CategoryList, ColorsFilter, PREVIEWS, PreviewPicker, SizePicker, TriggerPicker, type Preview } from "./filters"
 import { IconDetail, StylePanel } from "./inspector"
 import { IconTile } from "./icon-tile"
 
 const CYCLE_MS = 2200
+/** How many icons a drawing brings up: past this they stop looking like it. */
+const CLOSEST = 48
+/** From here the inspector has room to sit beside the grid; below it opens as a sheet. */
 const WIDE = "(min-width: 1280px)"
-
-/** Whether the inspector has room to sit beside the grid; below that it opens as a sheet. */
-function useWide() {
-  return useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia(WIDE)
-      query.addEventListener("change", onChange)
-      return () => query.removeEventListener("change", onChange)
-    },
-    () => window.matchMedia(WIDE).matches,
-    () => true,
-  )
-}
 
 function Inspector({
   icon,
@@ -81,11 +75,17 @@ export function Catalog() {
   const [variant, setVariant] = useState<string | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
   const [browsing, setBrowsing] = useState(false)
+  const [drawing, setDrawing] = useState(false)
+  const [strokes, setStrokes] = useState<readonly Stroke[]>([])
   const search = useRef<HTMLInputElement>(null)
-  const wide = useWide()
+  const wide = useMedia(WIDE, true)
+  const { places, status } = useDrawSearch(drawing, strokes)
 
   // the colors filter counts against what the other filters leave
-  const pool = searchIcons({ query, category, colors: null })
+  const matches = searchIcons({ query, category, colors: null })
+  const pool = places
+    ? matches.sort((a, b) => (places.get(a.meta.name) ?? CLOSEST) - (places.get(b.meta.name) ?? CLOSEST)).slice(0, CLOSEST)
+    : matches
   const results = colors === null ? pool : pool.filter((icon) => icon.meta.colors === colors)
 
   const variantIndex = preview === "cycle" ? step : PREVIEWS.indexOf(preview)
@@ -111,11 +111,17 @@ export function Catalog() {
     return () => clearInterval(id)
   }, [preview])
 
-  // deep link: /icons?icon=bell opens on that icon (read after mount: the page is static)
+  // deep links: /icons?icon=bell opens on that icon, /icons?draw on the drawing sheet (read after mount:
+  // the page is static)
   useEffect(() => {
-    const name = new URLSearchParams(window.location.search).get("icon")
+    const params = new URLSearchParams(window.location.search)
+    const name = params.get("icon")
     // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from the URL once, on mount
     if (name && iconsByName.has(name)) setSelected(name)
+    if (!params.has("draw")) return
+    // an open sheet marks the rest of the page, so let the rest of the page finish hydrating first
+    const id = setTimeout(() => setDrawing(true), 300)
+    return () => clearTimeout(id)
   }, [])
 
   // "/" focuses the search
@@ -131,8 +137,16 @@ export function Catalog() {
     return () => window.removeEventListener("keydown", onKey)
   }, [])
 
-  const filtered = Boolean(query || category || colors !== null)
+  // a new drawing previews its closest icon, whatever was picked before
+  const draw = useCallback((next: readonly Stroke[]) => {
+    setStrokes(next)
+    setSelected(null)
+    setVariant(null)
+  }, [])
+
+  const filtered = Boolean(query || category || colors !== null || places)
   const clear = () => {
+    setStrokes([])
     setQuery("")
     setCategory(null)
     setColors(null)
@@ -166,7 +180,7 @@ export function Catalog() {
                 <p className="text-sm text-muted-foreground">
                   {filtered ? (
                     <>
-                      of {icons.length}
+                      {places ? "closest to your drawing" : <>of {icons.length}</>}
                       {category && <span className="capitalize">, in {category}</span>}
                       {query && <>, matching “{query}”</>}
                     </>
@@ -178,22 +192,40 @@ export function Catalog() {
               <InstallMenu name="all" />
             </div>
 
-            <label className="relative">
-              <span className="sr-only">Search icons</span>
-              <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                ref={search}
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                onKeyDown={(event) => event.key === "Escape" && setQuery("")}
-                placeholder="Search by name, meaning or move: bell, unread, shake"
-                className="h-12 bg-background pr-12 pl-12 text-base md:text-base"
+            {/* two ways to search, side by side: type it or draw it */}
+            <div className="flex gap-2">
+              <label className="relative min-w-0 flex-1">
+                <span className="sr-only">Search icons</span>
+                <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  ref={search}
+                  type="search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  onKeyDown={(event) => event.key === "Escape" && setQuery("")}
+                  placeholder="Search by name, meaning or move: bell, unread, shake"
+                  className="h-12 bg-background pr-4 pl-12 text-base sm:pr-14 md:text-base"
+                />
+                <kbd
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 right-4 hidden -translate-y-1/2 border px-1.5 font-mono text-xs text-muted-foreground sm:block"
+                >
+                  /
+                </kbd>
+              </label>
+              <DrawButton
+                open={drawing}
+                onOpenChange={setDrawing}
+                strokes={strokes}
+                onStrokes={draw}
+                onPick={(name) => {
+                  select(name)
+                  if (!wide) setDrawing(false) // the icon opens in a sheet of its own
+                }}
+                matches={places ? results : []}
+                status={status}
               />
-              <kbd className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 border px-1.5 font-mono text-xs text-muted-foreground">
-                /
-              </kbd>
-            </label>
+            </div>
 
             <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
               <ColorsFilter value={colors} onChange={setColors} pool={pool} />
@@ -236,9 +268,20 @@ export function Catalog() {
                 <p className="max-w-sm text-sm text-muted-foreground">
                   Try a broader word, like the object (arrow, chat, file) or what it means (alert, success, unread).
                 </p>
-                <Button variant="outline" size="sm" onClick={clear}>
-                  Clear filters
-                </Button>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      clear() // the words found nothing, so the drawing searches every icon
+                      setDrawing(true)
+                    }}
+                  >
+                    <PenLine /> Draw it instead
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={clear}>
+                    Clear filters
+                  </Button>
+                </div>
               </div>
             )}
           </div>

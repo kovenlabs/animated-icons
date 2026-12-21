@@ -5,7 +5,7 @@ import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    bike: "pedal" | "hop"
+    bike: "pedal" | "hop" | "wheelie"
   }
 }
 
@@ -42,6 +42,28 @@ export const Bike = createAnimatedIcon({
           { y: [0, -0.5, -3, 0, 0], rotate: [0, -8, -3, 1, 0] },
           { duration: seconds, times: [0, 0.25, 0.5, 0.75, 1], ease: ["easeOut", "easeOut", "easeIn", ease.out] },
         ),
+    },
+    // reared up on the back wheel and held there, teetering, with both wheels spinning, then dropped
+    // back onto the front one with a bounce
+    wheelie: {
+      duration: 1300,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=bike]",
+            { rotate: [0, -28, -22, -27, 0, -4, 0], x: [0, 1.5, 1.5, 1.5, 0, 0, 0] },
+            {
+              duration: seconds,
+              times: [0, 0.25, 0.42, 0.58, 0.8, 0.9, 1],
+              ease: [ease.out, "easeInOut", "easeInOut", "easeIn", "easeOut", "easeIn"],
+            },
+          ),
+          animate(
+            "[data-part=spokes]",
+            { rotate: [0, 540], opacity: [0, 1, 1, 0] },
+            { duration: seconds * 0.85, ease: "easeOut" },
+          ),
+        ]),
     },
   },
   render: () => (

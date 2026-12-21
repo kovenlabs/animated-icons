@@ -44,11 +44,22 @@ export const MailCheck = createAnimatedIcon({
           animate("[data-part=envelope]", { y: [0, 0, 1, 0] }, { duration: seconds, times: [0, 0.5, 0.75, 1], ease: "easeInOut" }),
         ]),
     },
-    // the check pops from its elbow, the way `mail`'s badge lands
+    // the check swings in from its elbow, the way `mail`'s badge lands, and the letter squashes under it
     pop: {
-      duration: 500,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate("[data-part=check]", { scale: [0, 1.15, 1] }, { duration: seconds, ease: ease.overshoot }),
+        Promise.all([
+          animate(
+            "[data-part=check]",
+            { scale: [0, 1.3, 1], rotate: [-60, 0, 0] },
+            { duration: seconds * 0.75, ease: ease.overshoot },
+          ),
+          animate(
+            "[data-part=mail]",
+            { scaleY: [1, 1, 0.88, 1.03, 1] },
+            { duration: seconds, times: [0, 0.2, 0.42, 0.7, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
     // the whole letter lifts a touch and presses down like a stamp; a full hop would lift the check out of the frame
     stamp: {

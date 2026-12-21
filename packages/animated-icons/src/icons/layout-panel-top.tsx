@@ -7,7 +7,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "layout-panel-top": "pop" | "drop"
+    "layout-panel-top": "pop" | "drop" | "flip"
   }
 }
 
@@ -51,6 +51,20 @@ export const LayoutPanelTop = createAnimatedIcon({
             { duration: seconds, times: [0, 0.3, 0.45, 0.7, 1], ease: "easeOut" },
           ),
         ]),
+    },
+    // the panels turn over in 3D like cards, the top one first
+    flip: {
+      duration: 1150,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=panel]",
+          { scaleX: [1, 0, -1, 0, 1], scaleY: [1, 1.1, 1, 1.1, 1] },
+          {
+            duration: seconds * 0.66,
+            ease: ["easeIn", "easeOut", "easeIn", "easeOut"],
+            delay: stagger(seconds * 0.17),
+          },
+        ),
     },
   },
   render: () => (

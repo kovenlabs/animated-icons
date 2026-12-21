@@ -5,7 +5,7 @@ import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "signal-high": "climb" | "fluctuate"
+    "signal-high": "climb" | "fluctuate" | "wave"
   }
 }
 
@@ -62,6 +62,25 @@ export const SignalHigh = createAnimatedIcon({
         Promise.all(
           BARS.map(({ part }, i) =>
             animate(sel(part), { scaleY: WAVER[i]! }, { duration: seconds, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "easeInOut" }),
+          ),
+        ),
+    },
+    // a wave runs through the bars: each crouches, jumps clear of the baseline and lands with a squash
+    wave: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          BARS.map(({ part }, i) =>
+            animate(
+              sel(part),
+              { y: [0, 0, -4, 0, 0], scaleY: [1, 0.75, 1.08, 0.8, 1] },
+              {
+                duration: seconds * 0.64,
+                delay: seconds * 0.18 * i,
+                times: [0, 0.2, 0.5, 0.78, 1],
+                ease: ["easeOut", "easeOut", "easeIn", "easeOut"],
+              },
+            ),
           ),
         ),
     },

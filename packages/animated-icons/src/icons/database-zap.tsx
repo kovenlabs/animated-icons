@@ -101,7 +101,6 @@ export const DatabaseZap = createAnimatedIcon({
       <g data-part="drum" style={pivot("50% 100%")}>
         <ellipse data-part="lid" cx="12" cy="5" rx="9" ry="3" style={pivot("50% 50%")} />
         <path d="M3 5v13A9 3 0 0 0 13 20.98" />
-        <path d="M21 5v2" />
         <path data-part="ring" d="M3 12A9 3 0 0 0 13 14.98" stroke={slot.accent} />
       </g>
       <path data-part="bolt" d="M20 11l-3 5h4l-3 5" stroke={slot.accent} style={pivot("50% 50%")} />

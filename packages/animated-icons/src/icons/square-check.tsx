@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -43,11 +43,11 @@ export const SquareCheck = createAnimatedIcon({
           ),
         ]),
     },
-    // the tick punches out from its elbow and settles
+    // the tick shrinks back, then punches out and settles
     pop: {
-      duration: 500,
+      duration: 600,
       run: ({ animate, seconds }) =>
-        animate("[data-part=tick]", { scale: [1, 1.2, 0.95, 1] }, { duration: seconds, ease: ease.out }),
+        animate("[data-part=tick]", { scale: [1, 0.5, 1.22, 1], rotate: [0, -14, 4, 0] }, { duration: seconds, times: [0, 0.35, 0.65, 1], ease: "easeInOut" }),
     },
     // the whole box is pressed like a clicked checkbox and springs back
     press: {
@@ -64,7 +64,7 @@ export const SquareCheck = createAnimatedIcon({
     <g data-part="box" style={pivot("50% 50%")}>
       <path d="M3 3h18v18H3z" />
       {/* a short 45° leg and a long, steeper one meeting in a hard mitered elbow, 2px+ clear of the box */}
-      <path d="M7 12.5 10.5 16 17 8.5" data-part="tick" stroke={slot.accent} style={pivot("40% 100%")} />
+      <path d="M7 12.5 10.5 16 17 8.5" data-part="tick" stroke={slot.accent} style={pivot("50% 50%")} />
     </g>
   ),
 })

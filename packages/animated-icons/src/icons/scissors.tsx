@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    scissors: "snip" | "cut"
+    scissors: "snip" | "cut" | "twirl"
   }
 }
 
@@ -50,9 +50,29 @@ export const Scissors = createAnimatedIcon({
         ])
       },
     },
+    // snapped shut and twirled a full turn round the finger, then flicked open again
+    twirl: {
+      duration: 1200,
+      run: ({ animate, seconds }) => {
+        const blades = {
+          duration: seconds,
+          times: [0, 0.15, 0.7, 0.85, 1],
+          ease: ["easeIn" as const, "linear" as const, ease.out, "easeInOut" as const],
+        }
+        return Promise.all([
+          animate(
+            "[data-part=scissors]",
+            { rotate: [0, -15, 360, 360], scale: [1, 0.92, 0.92, 1] },
+            { duration: seconds, times: [0, 0.15, 0.72, 1], ease: ["easeOut", ease.inOut, "easeOut"] },
+          ),
+          animate("[data-part=upper]", { rotate: [0, -SHUT, -SHUT, 5, 0] }, blades),
+          animate("[data-part=lower]", { rotate: [0, SHUT, SHUT, -5, 0] }, blades),
+        ])
+      },
+    },
   },
   render: () => (
-    <g data-part="scissors">
+    <g data-part="scissors" style={pivot("50% 50%")}>
       {/* each blade is a ring and a straight edge through the screw; they cross in an open X */}
       <g data-part="upper" style={UPPER_PIVOT}>
         <circle cx="6" cy="6" r="3" stroke={slot.accent} />

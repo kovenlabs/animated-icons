@@ -15,14 +15,14 @@ declare module "../lib/types" {
 }
 
 /** The reply, in front (top-right, tail right): wide enough for three dots 2px clear of its sides. */
-const REPLY = bubble(6, 2, 16, 8, "right")
+const REPLY = bubble(6, 4, 16, 8, "right")
 /** The first message behind it (bottom-left, tail left): its tail stays clear of the reply and rakes like the reply's. */
-const BACK = bubble(2, 6, 16, 9)
-/** The reply grows from the tip of its tail: (19, 14) in its 16 × 12 box. */
+const BACK = bubble(2, 8, 16, 9)
+/** The reply grows from the tip of its tail: (19, 16) in its 16 × 12 box. */
 const REPLY_PIVOT = pivot("81.25% 100%")
 
-/** One typing beat: a dot dims and lifts 1px (its bubble is too short for the 2px hop of `message`). */
-const TYPE = { opacity: [1, 0.35, 1], y: [0, -1, 0] }
+/** One typing beat: a dot shrinks back, then swells and lifts 1px (its bubble is too short for `message`'s hop). */
+const TYPE = { opacity: [1, 0.35, 1, 1], scale: [1, 0.5, 1.6, 1], y: [0, 0.5, -1, 0] }
 
 /**
  * The back bubble is masked by a 6px band around the reply, so its lines stop 2px short of the reply's
@@ -46,7 +46,7 @@ function Drawing() {
       <g data-part="reply" stroke={slot.secondary} style={REPLY_PIVOT}>
         <path d={REPLY} />
         <g fill={slot.accent} stroke="none">
-          {dots(14, 6).map(({ x, y }) => (
+          {dots(14, 8).map(({ x, y }) => (
             <rect key={x} data-part="dot" x={x} y={y} width="2" height="2" style={pivot("50% 50%")} />
           ))}
         </g>
@@ -77,11 +77,15 @@ export const Messages = createAnimatedIcon({
           }),
         ]),
     },
-    // the dots dim and lift one after another, like someone typing
+    // the dots shrink and swell up one after another, like someone typing, the reply pulling in a little on each
+    // beat (never past full size, so it stays clear of the back bubble)
     typing: {
       duration: 800,
       run: ({ animate, seconds }) =>
-        animate("[data-part=dot]", TYPE, { duration: seconds * 0.6, delay: stagger(seconds * 0.2), ease: "easeInOut" }),
+        Promise.all([
+          animate("[data-part=dot]", TYPE, { duration: seconds * 0.6, delay: stagger(seconds * 0.2), ease: "easeInOut" }),
+          animate("[data-part=reply]", { scale: [1, 0.94, 1, 0.94, 1, 0.94, 1] }, { duration: seconds, ease: "easeInOut" }),
+        ]),
     },
     // the first message bobs up and settles, sliding behind the reply: the mask keeps it cut 2px clear
     nudge: {

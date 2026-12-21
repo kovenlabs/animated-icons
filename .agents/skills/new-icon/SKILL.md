@@ -35,7 +35,7 @@ before drawing. This skill is the process around it.
   `blink`, `ease`, `radial`) and `src/lib/parts.ts` (`bubble`, `dots`, `BADGE`, `badgeGlyph`, `SLASH`).
 
 ## 3. Animate it (STYLE.md → Motion)
-- 2–3 variants, each a distinct idea that suits the object (ring vs shake vs jump), with a one-line
+- 3 variants, each a distinct idea that suits the object (ring vs shake vs jump), with a one-line
   comment above it saying what happens. One meaningful moving part per variant.
 - Calm amplitudes (swing ≈ ±14°, hop 2–3px, pop 1.05–1.2), 400–900ms (loops ≤ ~1400ms), `easeInOut` /
   `easeOut`, `ease.overshoot` only for landings.

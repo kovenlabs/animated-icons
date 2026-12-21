@@ -7,7 +7,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "layout-grid": "pop" | "shuffle"
+    "layout-grid": "pop" | "shuffle" | "flip"
   }
 }
 
@@ -61,11 +61,11 @@ export const LayoutGrid = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=tile]",
-          { scale: [1, 0, 0, 1.15, 1] },
+          { scale: [1, 0, 0, 1.14, 1] },
           {
             duration: seconds * 0.6,
             times: [0, 0.2, 0.35, 0.75, 1],
-            ease: ["easeIn", "linear", ease.overshoot, "easeOut"],
+            ease: ["easeIn", "linear", "easeOut", "easeInOut"],
             delay: stagger(seconds * 0.13),
           },
         ),
@@ -88,6 +88,22 @@ export const LayoutGrid = createAnimatedIcon({
             return animate(`[data-part=tile][data-index="${i}"]`, { x, y }, { duration: seconds, times, ease: "easeInOut" })
           }),
         ]),
+    },
+    // the tiles flip over like cards in a wave across the grid, from the lead tile to the far corner: each
+    // narrows to its edge, shows its back, and comes round again with a little swell
+    flip: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          // diagonals from the lead tile: itself, its two neighbours together, the opposite corner
+          [0, 1, 2, 1].map((diagonal, i) =>
+            animate(
+              `[data-part=tile][data-index="${i}"]`,
+              { scaleX: [1, 0, -1, 0, 1], scaleY: [1, 1.12, 1, 1.12, 1] },
+              { duration: seconds * 0.64, delay: seconds * 0.18 * diagonal, ease: ["easeIn", "easeOut", "easeIn", "easeOut"] },
+            ),
+          ),
+        ),
     },
   },
   render: () => (

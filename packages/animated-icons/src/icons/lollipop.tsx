@@ -30,7 +30,7 @@ export const Lollipop = createAnimatedIcon({
           ),
         ]),
     },
-    // twirled between the fingers: the whole lollipop spins on its axis twice like a coin, narrowing to
+    // twirled between the fingers: the whole lollipop spins on its stick twice like a coin, narrowing to
     // an edge and showing its mirrored back, then settles
     twirl: {
       duration: 1100,
@@ -76,19 +76,21 @@ export const Lollipop = createAnimatedIcon({
     },
   },
   render: () => (
-    // the lollipop's box runs 3..21 × 3..21, so it twirls about its middle
-    <g data-part="lollipop" style={pivot("50% 50%")}>
-      <path d="M16.5 16.5 21 21" />
-      {/* the candy (box 3..19) hangs on its stick at (16.66, 16.66): 85.36% of the way across */}
-      <g data-part="head" style={pivot("85.36% 85.36%")}>
-        <circle cx="11" cy="11" r="8" />
-        {/* two half-turns of a spiral (box 7..15 × 9..15) round the candy's centre at 50% 33.33% */}
-        <path
-          data-part="swirl"
-          d="M11 11a2 2 0 0 1 4 0 4 4 0 0 1-8 0"
-          stroke={slot.accent}
-          style={pivot("50% 33.333%")}
-        />
+    // held upright, so it never reads as a magnifying glass; it twirls about its stick
+    <g data-part="lollipop" style={pivot("50% 100%")}>
+      <path d="M12 17v5" />
+      {/* the candy sits on top of its stick */}
+      <g data-part="head" style={pivot("50% 100%")}>
+        <circle cx="12" cy="9.5" r="7.5" />
+        {/* two half-turns of a spiral (box 8.5..15.5 × 7.75..13) round the candy's centre at 50% 33.33% */}
+        <g transform="rotate(-90 12 9.5)">
+          <path
+            data-part="swirl"
+            d="M12 9.5a1.75 1.75 0 0 1 3.5 0 3.5 3.5 0 0 1-7 0"
+            stroke={slot.accent}
+            style={pivot("50% 33.333%")}
+          />
+        </g>
       </g>
     </g>
   ),

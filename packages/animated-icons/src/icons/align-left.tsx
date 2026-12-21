@@ -5,7 +5,7 @@ import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "align-left": "align" | "justify"
+    "align-left": "align" | "justify" | "write"
   }
 }
 
@@ -22,6 +22,7 @@ const LINES = [
 /** 1 color. */
 export const AlignLeft = createAnimatedIcon({
   name: "align-left",
+  family: "align",
   category: "text",
   keywords: ["align left", "text align", "left align", "paragraph", "alignment", "format", "flush left"],
   slots: { primary: "lines" },
@@ -58,6 +59,29 @@ export const AlignLeft = createAnimatedIcon({
               },
             ),
           ),
+        ),
+    },
+    // the paragraph is wiped back to the margin and typed out again, line after line
+    write: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          LINES.map(({ part }, i) => {
+            const start = 0.2 + i * 0.22
+            return Promise.all([
+              animate(
+                `[data-part=${part}]`,
+                { pathLength: [1, 0, 0, 1, 1] },
+                { duration: seconds, times: [0, 0.15, start, start + 0.3, 1], ease: ["easeIn", "linear", "easeOut", "linear"] },
+              ),
+              // hidden while it has no length: a square cap paints a dot at 0
+              animate(
+                `[data-part=${part}]`,
+                { opacity: [1, 1, 0, 0, 1, 1] },
+                { duration: seconds, times: [0, 0.14, 0.15, start, start + 0.01, 1], ease: "linear" },
+              ),
+            ])
+          }),
         ),
     },
   },

@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "text-select": "select" | "grab"
+    "text-select": "select" | "grab" | "lift"
   }
 }
 
@@ -29,6 +29,7 @@ const LINES = [
 /** 2 colors: text lines (primary), selection frame (accent). */
 export const TextSelect = createAnimatedIcon({
   name: "text-select",
+  family: "text",
   category: "text",
   keywords: ["text select", "select text", "selection", "highlight", "marquee", "text box", "cursor"],
   slots: { primary: "lines", accent: "selection frame" },
@@ -59,13 +60,33 @@ export const TextSelect = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.7, 1], ease: ["easeInOut", ease.out, "easeInOut"] },
         ),
     },
+    // the selected text is picked up: it rises toward you while the frame dims behind it, hangs, and is
+    // set down with a bounce
+    lift: {
+      duration: 1050,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=text]",
+            { scale: [1, 1.2, 1.2, 0.92, 1], y: [0, -1, -1, 0, 0] },
+            { duration: seconds, times: [0, 0.32, 0.5, 0.74, 1], ease: [ease.out, "linear", "easeIn", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=frame]",
+            { opacity: [1, 0.35, 0.35, 1, 1] },
+            { duration: seconds, times: [0, 0.32, 0.5, 0.78, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       <path data-part="frame" d={FRAME} stroke={slot.accent} style={pivot("50% 50%")} />
-      {LINES.map(({ part, d }) => (
-        <path key={part} data-part={part} d={d} style={pivot("0% 50%")} />
-      ))}
+      <g data-part="text" style={pivot("50% 50%")}>
+        {LINES.map(({ part, d }) => (
+          <path key={part} data-part={part} d={d} style={pivot("0% 50%")} />
+        ))}
+      </g>
     </>
   ),
 })

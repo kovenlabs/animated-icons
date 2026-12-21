@@ -22,6 +22,7 @@
       "outputs": [
         "../../apps/web/public/r/**",
         "../../apps/web/public/icons.json",
+        "../../apps/web/public/sketches.json",
         "registry.json",
         "catalog.json",
         "src/icons/index.ts"

@@ -16,4 +16,5 @@ npm-debug.log*
 pnpm-debug.log*
 apps/web/public/r
 apps/web/public/icons.json
+apps/web/public/sketches.json
 .pack

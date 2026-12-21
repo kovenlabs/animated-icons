@@ -16,11 +16,11 @@ declare module "../lib/types" {
  * the funnel snakes. Each band sways further than the one above it in `twist`.
  */
 const BANDS = [
-  { d: "M3 4h18", sway: 0.5 },
-  { d: "M5 8h12", sway: 1 },
-  { d: "M9 12h10", sway: 1.5 },
-  { d: "M8 16h7", sway: 2 },
-  { d: "M10 20h3", sway: 2.5 },
+  { d: "M3 4h18", sway: 1 },
+  { d: "M5 8h12", sway: 1.8 },
+  { d: "M9 12h10", sway: 2.6 },
+  { d: "M8 16h7", sway: 3.4 },
+  { d: "M10 20h3", sway: 4.2 },
 ]
 
 /** 1 color: funnel. */
@@ -39,7 +39,7 @@ export const Tornado = createAnimatedIcon({
           BANDS.map(({ sway }, i) =>
             animate(
               `[data-part=band-${i}]`,
-              { x: [0, sway, -sway, 0] },
+              { x: [0, sway, -sway, sway * 0.4, 0] },
               { duration: seconds * 0.7, delay: seconds * 0.075 * i, ease: "easeInOut" },
             ),
           ),

@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "wrap-text": "flow" | "carry"
+    "wrap-text": "flow" | "carry" | "return"
   }
 }
 
@@ -54,13 +54,30 @@ export const WrapText = createAnimatedIcon({
           ),
         ]),
     },
+    // the arrow is a carriage return: it draws back, slams left and shunts the short line against the margin
+    return: {
+      duration: 900,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=arrow]",
+            { scaleX: [1, 0.75, 1.04, 1] },
+            { duration: seconds, times: [0, 0.32, 0.54, 1], ease: ["easeInOut", ease.in, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=carried]",
+            { scaleX: [1, 1, 0.4, 1.08, 1] },
+            { duration: seconds, times: [0, 0.46, 0.6, 0.82, 1], ease: ["linear", "easeOut", "easeInOut", "easeInOut"] },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       <path d="M3 5h18" />
       {/* the carried short line stops 2 clear of the arrowhead's tip */}
-      <path data-part="carried" d="M3 19h6" />
-      <g stroke={slot.accent}>
+      <path data-part="carried" d="M3 19h6" style={pivot("0% 50%")} />
+      <g data-part="arrow" stroke={slot.accent} style={pivot("100% 50%")}>
         {/* the middle line turns down in a faceted loop at the margin and runs back left */}
         <path data-part="wrap" d="M3 12h15l3 3v1l-3 3h-5" />
         <path data-part="head" d="M16 16l-3 3 3 3" style={pivot("0% 50%")} />

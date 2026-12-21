@@ -3,11 +3,11 @@
 import { stagger } from "motion/react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "folder-tree": "branch" | "expand"
+    "folder-tree": "branch" | "expand" | "flip"
   }
 }
 
@@ -58,12 +58,26 @@ export const FolderTree = createAnimatedIcon({
           { duration: seconds * 0.8, times: [0, 0.35, 0.55, 1], ease: "easeInOut", delay: stagger(seconds * 0.2) },
         ),
     },
+    // the two folders turn over in 3D one after the other, as if each were opened in turn
+    flip: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part^=node]",
+          { scaleX: [1, 0, -1, 0, 1], skewY: [0, 10, 0, -10, 0] },
+          {
+            duration: seconds * 0.7,
+            ease: ["easeIn", "easeOut", "easeIn", "easeOut"],
+            delay: stagger(seconds * 0.3),
+          },
+        ),
+    },
   },
   render: () => (
     <>
       {/* two small folders, each the folder's back panel and tab at a smaller size */}
-      <path data-part="node-0" d="M12 10V3h3l1 2h5v5z" />
-      <path data-part="node-1" d="M12 21v-7h3l1 2h5v5z" />
+      <path data-part="node-0" d="M12 10V3h3l1 2h5v5z" style={pivot("50% 50%")} />
+      <path data-part="node-1" d="M12 21v-7h3l1 2h5v5z" style={pivot("50% 50%")} />
       {/* the tree: a trunk that turns into the lower folder, and a branch to the upper one; both
           stop 4 short of their folder */}
       <g stroke={slot.accent}>

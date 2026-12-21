@@ -5,7 +5,7 @@ import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    strikethrough: "strike" | "tilt"
+    strikethrough: "strike" | "tilt" | "axle"
   }
 }
 
@@ -41,11 +41,25 @@ export const Strikethrough = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
         ),
     },
+    // the strike is an axle: the letter tumbles head over heels round it in 3D and rocks to a stop
+    axle: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=letter]",
+          { scaleY: [1, 0, -1, 0, 1, 0.8, 1] },
+          {
+            duration: seconds,
+            times: [0, 0.18, 0.34, 0.5, 0.68, 0.84, 1],
+            ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeInOut", "easeInOut"],
+          },
+        ),
+    },
   },
   render: () => (
     <>
       {/* a faceted S: the upper half stops 2 clear of the strike, the lower half grows out of it */}
-      <path d="M17 4H9L6 7v1M14 12l3 3v2l-3 3H6" />
+      <path data-part="letter" d="M17 4H9L6 7v1M14 12l3 3v2l-3 3H6" style={pivot("50% 50%")} />
       <path data-part="strike" d="M4 12h16" stroke={slot.accent} style={pivot("50% 50%")} />
     </>
   ),

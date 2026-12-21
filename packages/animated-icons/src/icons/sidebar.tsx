@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    sidebar: "toggle" | "resize"
+    sidebar: "toggle" | "resize" | "swap"
   }
 }
 
@@ -52,13 +52,31 @@ export const Sidebar = createAnimatedIcon({
           ),
         ]),
     },
+    // the panel changes sides: the window turns over on its middle like a page, holds with the panel docked on
+    // the right, then turns back
+    swap: {
+      duration: 1300,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=window]",
+            { scaleX: [1, 0, -1, -1, 0, 1] },
+            { duration: seconds, times: [0, 0.2, 0.38, 0.6, 0.78, 1], ease: ["easeIn", ease.out, "linear", "easeIn", ease.out] },
+          ),
+          animate(
+            "[data-part=window]",
+            { scaleY: [1, 1.08, 1, 1, 1.08, 1] },
+            { duration: seconds, times: [0, 0.2, 0.38, 0.6, 0.78, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
-    <>
+    <g data-part="window" style={pivot("50% 50%")}>
       <rect x="3" y="3" width="18" height="18" />
       <path data-part="edge" d="M9 4v16" stroke={slot.secondary} />
       {/* centred in the main area, pointing at the panel: "collapse" */}
       <path data-part="chevron" d="M16.5 9l-3 3 3 3" stroke={slot.accent} style={pivot("50% 50%")} />
-    </>
+    </g>
   ),
 })

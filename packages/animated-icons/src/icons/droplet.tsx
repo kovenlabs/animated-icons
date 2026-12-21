@@ -1,11 +1,13 @@
 "use client"
 
+import { stagger } from "motion/react"
+
 import { createAnimatedIcon } from "../lib/create-icon"
 import { blink, ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    droplet: "fall" | "wobble"
+    droplet: "fall" | "wobble" | "ripple"
   }
 }
 
@@ -18,12 +20,12 @@ const SPLASH = [
   { d: "M20 19l1.5-1.5", origin: "0% 100%" },
 ]
 
-/** 2 colors: drop (primary), shine and splash (accent). */
+/** 2 colors: drop (primary), shine, splash and ripples (accent). */
 export const Droplet = createAnimatedIcon({
   name: "droplet",
   category: "nature",
   keywords: ["water", "drop", "liquid", "rain", "humidity", "fluid", "hydrate", "ink"],
-  slots: { primary: "drop", accent: "shine + splash" },
+  slots: { primary: "drop", accent: "shine + splash + ripples" },
   defaultVariant: "fall",
   variants: {
     // the drop falls out through the bottom, drops back in from the top, lands with a squash and splashes
@@ -55,12 +57,37 @@ export const Droplet = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
+    // it stretches, sinks flat into the water, rings spread across the surface, and it wells back up
+    ripple: {
+      duration: 1300,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=drop]",
+            { scaleY: [1, 1.03, 0, 0, 1.03, 0.94, 1], scaleX: [1, 0.88, 1.15, 1.15, 0.88, 1.04, 1], opacity: [1, 1, 0, 0, 1, 1, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.14, 0.28, 0.62, 0.8, 0.91, 1],
+              ease: ["easeOut", ease.in, "linear", ease.out, "easeInOut", "easeInOut"],
+            },
+          ),
+          animate(
+            "[data-part=ripple]",
+            { scale: [0.2, 1], opacity: [0, 1, 1, 0] },
+            { duration: seconds * 0.32, delay: stagger(seconds * 0.11, { startDelay: seconds * 0.25 }), ease: "easeOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       <g stroke={slot.accent}>
         {SPLASH.map(({ d, origin }) => (
           <path key={d} data-part="splash" d={d} style={flash(origin)} />
+        ))}
+        {/* rings on water, seen at an angle: true ellipses */}
+        {[0, 1].map((i) => (
+          <ellipse key={i} data-part="ripple" cx="12" cy="18.5" rx="9.5" ry="3.5" style={flash()} />
         ))}
       </g>
       <g data-part="drop" style={pivot("50% 100%")}>

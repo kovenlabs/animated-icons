@@ -32,7 +32,7 @@ export const LockKeyhole = createAnimatedIcon({
           animate(
             "[data-part=shackle]",
             {
-              y: [0, 0, -3, -3, -3, -3, 0, 0],
+              y: [0, 0, -2, -2, -2, -2, 0, 0],
               scaleX: [1, 1, 1, -0.55, -0.55, 1, 1, 1],
             },
             {
@@ -93,8 +93,8 @@ export const LockKeyhole = createAnimatedIcon({
         <path d="M5 11h14v10H5z" />
         {/* a keyhole: a round head over a flared foot */}
         <g data-part="keyhole" fill={slot.accent} stroke="none" style={pivot("50% 50%")}>
-          <circle cx="12" cy="15.5" r="1.5" />
-          <path d="M11.25 16.5h1.5l.75 1.5h-3z" />
+          <circle cx="12" cy="15" r="2" />
+          <path d="M11 15.5h2l1 3h-4z" />
         </g>
       </g>
     </g>

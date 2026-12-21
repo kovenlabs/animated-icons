@@ -17,12 +17,12 @@ const RAYS = [
   { d: "M18.5 3.5 20 2", origin: "0% 100%" },
 ]
 
-/** 2 colors: bulb (primary), light rays (accent). */
+/** 2 colors: bulb (primary), filament and light rays (accent). The rays only exist in motion. */
 export const Lightbulb = createAnimatedIcon({
   name: "lightbulb",
   category: "education",
   keywords: ["idea", "tip", "hint", "insight", "light", "bulb", "innovation", "creative"],
-  slots: { primary: "bulb", accent: "light rays" },
+  slots: { primary: "bulb", accent: "filament + light rays" },
   defaultVariant: "glow",
   variants: {
     // switched on: the glass swells a touch from its neck and the rays burst out around it
@@ -30,6 +30,7 @@ export const Lightbulb = createAnimatedIcon({
       duration: 800,
       run: ({ animate, seconds }) =>
         Promise.all([
+          animate("[data-part=filament]", { scale: [1, 1.35, 1] }, { duration: seconds * 0.7, ease: "easeInOut" }),
           animate("[data-part=glass]", { scale: [1, 1.08, 1] }, { duration: seconds * 0.7, ease: "easeInOut" }),
           animate("[data-part=ray]", blink, { duration: seconds * 0.8, delay: seconds * 0.15, ease: "easeOut" }),
         ]),
@@ -42,6 +43,11 @@ export const Lightbulb = createAnimatedIcon({
           animate(
             "[data-part=glass]",
             { opacity: [1, 0.2, 1, 0.5, 0.15, 1] },
+            { duration: seconds * 0.6, times: [0, 0.15, 0.35, 0.55, 0.75, 1], ease: "linear" },
+          ),
+          animate(
+            "[data-part=filament]",
+            { opacity: [1, 0, 1, 0.4, 0, 1] },
             { duration: seconds * 0.6, times: [0, 0.15, 0.35, 0.55, 0.75, 1], ease: "linear" },
           ),
           animate("[data-part=ray]", blink, { duration: seconds * 0.4, delay: seconds * 0.6, ease: "easeOut" }),
@@ -68,6 +74,8 @@ export const Lightbulb = createAnimatedIcon({
       <g data-part="bulb" style={pivot("50% 100%")}>
         {/* the glass is round: a true arc over the top, straight flanks down to a flat neck */}
         <path data-part="glass" d="M9 14v-2A5 5 0 1 1 15 12v2Z" style={pivot("50% 100%")} />
+        {/* the filament hangs in the middle of the glass, 2 clear of it all round */}
+        <path data-part="filament" d="M12 7v3" stroke={slot.accent} style={pivot("50% 50%")} />
         {/* the screw base: a collar and a narrower tip */}
         <path d="M9 18h6M10 22h4" />
       </g>

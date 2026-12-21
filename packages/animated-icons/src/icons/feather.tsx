@@ -23,21 +23,23 @@ export const Feather = createAnimatedIcon({
   slots: { primary: "vane", accent: "shaft" },
   defaultVariant: "float",
   variants: {
-    // caught by a breath of air: it lifts and rocks from side to side like a falling feather, then settles
+    // caught by a breath of air: it lifts away from you and rocks from side to side like a falling feather,
+    // growing again as it settles
     float: {
       duration: 1400,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=feather]",
           {
-            x: [0, -3, 2.5, -1.5, 0.5, 0],
-            y: [0, -3.5, -1.5, -2.5, -0.5, 0],
-            rotate: [0, -22, 16, -9, 3, 0],
+            x: [0, -3, 2, -1.5, 0.5, 0],
+            y: [0, -2, 1, -1, 0.5, 0],
+            rotate: [0, -24, 20, -12, 4, 0],
+            scale: [1, 0.82, 0.8, 0.88, 0.96, 1],
           },
           { duration: seconds, times: [0, 0.22, 0.46, 0.66, 0.84, 1], ease: "easeInOut" },
         ),
     },
-    // spins a full turn about a vertical axis as it rises, and drifts back down
+    // spins a full turn about a vertical axis as it rises, shrinking away, and drifts back down
     twirl: {
       duration: 1200,
       run: ({ animate, seconds }) =>
@@ -49,7 +51,7 @@ export const Feather = createAnimatedIcon({
           ),
           animate(
             "[data-part=feather]",
-            { y: [0, -3, 0], scale: [1, 1.12, 1] },
+            { y: [0, -2.5, 0], scale: [1, 0.84, 1] },
             { duration: seconds, times: [0, 0.4, 1], ease: ["easeOut", ease.inOut] },
           ),
         ]),
@@ -60,7 +62,7 @@ export const Feather = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=quill]",
-          { rotate: [0, -12, 10, -10, 8, -5, 0], skewX: [0, 6, -6, 5, -4, 2, 0] },
+          { rotate: [0, -12, 4, -10, 3, -5, 0], skewX: [0, 8, -1, 6, -1, 2, 0] },
           { duration: seconds, ease: "easeInOut" },
         ),
     },

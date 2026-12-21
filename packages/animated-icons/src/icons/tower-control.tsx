@@ -38,19 +38,25 @@ export const TowerControl = createAnimatedIcon({
           ),
         ]),
     },
-    // the beacon throbs twice and the whole cab lights up behind its frames with each flash
+    // the beacon throbs twice, throwing a beam to either side, and the whole cab lights up behind its
+    // frames with each flash
     beacon: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=beacon]",
-            { scale: [1, 1.8, 1, 1.8, 1] },
+            { scale: [1, 2, 1, 2, 1] },
             { duration: seconds, ease: "easeInOut" },
           ),
           animate(
             "[data-part=glass]",
-            { opacity: [0, 0.35, 0, 0.35, 0] },
+            { opacity: [0, 0.6, 0, 0.6, 0] },
+            { duration: seconds, ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=beam]",
+            { opacity: [0, 1, 0, 1, 0], scaleX: [0.3, 1, 0.3, 1, 0.3] },
             { duration: seconds, ease: "easeInOut" },
           ),
         ]),
@@ -83,6 +89,10 @@ export const TowerControl = createAnimatedIcon({
         {/* two window frames, 2px clear of each other and of the raked sides, their ends tucked into the cab */}
         <g data-part="mullions" stroke={slot.accent} style={pivot("50% 50%")}>
           <path d="M10 8v4M14 8v4" />
+        </g>
+        <g stroke={slot.accent}>
+          <path data-part="beam" d="M8 3H4" style={flash("100% 50%")} />
+          <path data-part="beam" d="M16 3h4" style={flash("0% 50%")} />
         </g>
         <path d="M12 7V5" />
         <rect

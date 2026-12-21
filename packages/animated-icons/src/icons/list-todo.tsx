@@ -49,7 +49,7 @@ export const ListTodo = createAnimatedIcon({
           ),
         ]),
     },
-    // the tick is wiped and redrawn, then pops big and its line stretches out in sympathy
+    // the tick is wiped and redrawn while its line draws back, then it pops big and the line shoots out again
     tick: {
       duration: 1000,
       run: ({ animate, seconds }) =>
@@ -67,13 +67,13 @@ export const ListTodo = createAnimatedIcon({
           ),
           animate(
             "[data-part=tick]",
-            { scale: [1, 1, 1.25, 0.92, 1], rotate: [0, 0, -10, 4, 0] },
+            { scale: [1, 1, 1.45, 0.88, 1], rotate: [0, 0, -14, 6, 0] },
             { duration: seconds, times: [0, 0.55, 0.7, 0.85, 1], ease: "easeOut" },
           ),
           animate(
             "[data-part=line-2]",
-            { scaleX: [1, 1, 1.06, 0.94, 1] },
-            { duration: seconds, times: [0, 0.6, 0.72, 0.86, 1], ease: "easeOut" },
+            { scaleX: [1, 0.4, 0.4, 1.06, 1] },
+            { duration: seconds, times: [0, 0.2, 0.55, 0.78, 1], ease: "easeInOut" },
           ),
         ]),
     },

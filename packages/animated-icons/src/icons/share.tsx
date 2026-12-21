@@ -1,7 +1,5 @@
 "use client"
 
-import { stagger } from "motion/react"
-
 import { createAnimatedIcon } from "../lib/create-icon"
 import { ease, pivot, slot } from "../lib/motion"
 
@@ -46,10 +44,15 @@ export const Share = createAnimatedIcon({
     pulse: {
       duration: 900,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=source], [data-part=receiver]",
-          { scale: [1, 1.2, 1] },
-          { duration: seconds * 0.5, delay: stagger(seconds * 0.22), ease: "easeInOut" },
+        Promise.all(
+          ["[data-part=source]", "[data-part=upper] [data-part=receiver]", "[data-part=lower] [data-part=receiver]"].map(
+            (node, i) =>
+              animate(
+                node,
+                { scale: [1, 1.2, 1] },
+                { duration: seconds * 0.5, delay: seconds * 0.22 * i, ease: "easeInOut" },
+              ),
+          ),
         ),
     },
     // both branches flex in towards each other on the source and spring back
@@ -64,8 +67,6 @@ export const Share = createAnimatedIcon({
   },
   render: () => (
     <>
-      {/* nodes are round, so they get true circles: the source on the left, two receivers on the right */}
-      <circle data-part="source" cx="6" cy="12" r="3" style={pivot("50% 50%")} />
       {/* each branch pivots where its link leaves the source */}
       <g data-part="upper" style={pivot("0% 100%")}>
         <path data-part="link" d="M8.5 10.5l7-4" stroke={slot.accent} />
@@ -75,6 +76,9 @@ export const Share = createAnimatedIcon({
         <path data-part="link" d="M8.5 13.5l7 4" stroke={slot.accent} />
         <circle data-part="receiver" cx="18" cy="19" r="3" style={pivot("50% 50%")} />
       </g>
+      {/* nodes are round, so they get true circles: two receivers on the right, the source on the left, all
+          drawn over the links' ends */}
+      <circle data-part="source" cx="6" cy="12" r="3" style={pivot("50% 50%")} />
     </>
   ),
 })

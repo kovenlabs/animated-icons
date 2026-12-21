@@ -51,11 +51,17 @@ export const Battery = createAnimatedIcon({
           { duration: seconds, times: [0, 0.3, 0.45, 0.6, 1], ease: "easeInOut" },
         ),
     },
+    // the bolt strikes: it swells and kicks over, sparks fly off it, and the level jolts under the surge
     zap: {
-      duration: 550,
+      duration: 700,
       run: ({ animate, seconds }) =>
         Promise.all([
-          animate("[data-part=bolt]", { scale: [1, 1.2, 1], rotate: [0, -8, 0] }, { duration: seconds, ease: ease.out }),
+          animate("[data-part=bolt]", { scale: [1, 1.3, 1], rotate: [0, -14, 0] }, { duration: seconds, ease: ease.out }),
+          animate(
+            "[data-part=level]",
+            { scaleX: [1, 0.45, 1.06, 1] },
+            { duration: seconds, times: [0, 0.3, 0.65, 1], ease: "easeInOut" },
+          ),
           animate("[data-part=spark]", blink, { duration: seconds, delay: stagger(seconds * 0.06), ease: "easeOut" }),
         ]),
     },

@@ -4,7 +4,7 @@ import { useId } from "react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
 import { useShapedDrawing } from "../lib/shape"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 import { SLASH } from "../lib/parts"
 
 declare module "../lib/types" {
@@ -76,11 +76,11 @@ export const PinOff = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate("[data-part=pin]", { rotate: [0, -10, 8, -4, 1.5, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
-    // the slash presses in from its middle
+    // the slash shrinks to its middle, letting the pin show through, and springs back across
     pop: {
-      duration: 450,
+      duration: 600,
       run: ({ animate, seconds }) =>
-        animate("[data-part=slash]", { scale: [1, 1.08, 1] }, { duration: seconds, ease: ease.out }),
+        animate("[data-part=slash]", { scale: [1, 0.45, 1.08, 1] }, { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" }),
     },
   },
   render: () => <Drawing />,

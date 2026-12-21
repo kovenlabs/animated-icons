@@ -36,16 +36,16 @@ export const Ellipsis = createAnimatedIcon({
           ),
         ),
     },
-    // each dot dims and comes back in turn, left to right
+    // the dots blink like eyes: they squeeze flat to a line almost together, twice
     blink: {
-      duration: 900,
+      duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all(
           PARTS.map((part, i) =>
             animate(
               `[data-part=${part}]`,
-              { opacity: [1, 0.2, 1] },
-              { duration: seconds * 0.5, delay: seconds * 0.25 * i, ease: "easeInOut" },
+              { scaleY: [1, 0.1, 1.15, 0.1, 1], scaleX: [1, 1.25, 0.95, 1.25, 1] },
+              { duration: seconds * 0.84, delay: seconds * 0.08 * i, times: [0, 0.2, 0.48, 0.7, 1], ease: "easeInOut" },
             ),
           ),
         ),

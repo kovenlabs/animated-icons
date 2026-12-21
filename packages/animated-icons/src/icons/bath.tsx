@@ -18,7 +18,7 @@ const BUBBLES = [
   { x: 17, y: 7 },
 ]
 
-/** 2 colors: tub and tap (primary), water, drip and bubbles (accent). */
+/** 2 colors: tub and tap (primary), water, running tap and bubbles (accent). */
 export const Bath = createAnimatedIcon({
   name: "bath",
   category: "home",
@@ -44,22 +44,32 @@ export const Bath = createAnimatedIcon({
           ),
         ]),
     },
-    // the tap drips three times, each drop stretching as it falls, and the water swells up to meet them
+    // the tub drains, the tap runs, and the water rises from the bottom until it fills the basin to its line,
+    // then stills
     fill: {
       duration: 1200,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
-            "[data-part=drip]",
-            { opacity: [0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0], y: [0, 0, 0.3, 0.3, 0, 0, 0.3, 0.3, 0, 0, 0.3, 0.3], scaleY: [0.4, 1, 1.3, 1.3, 0.4, 1, 1.3, 1.3, 0.4, 1, 1.3, 1.3] },
-            { duration: seconds * 0.8, ease: "easeIn" },
+            "[data-part=water]",
+            { opacity: [1, 0, 0, 1], scaleX: [1, 0.3, 1, 1] },
+            { duration: seconds, times: [0, 0.18, 0.78, 0.9], ease: "easeInOut" },
           ),
           animate(
-            "[data-part=water]",
-            { y: [0, -0.25, -0.4, -0.5, 0.3, 0], scaleX: [1, 1.04, 1.08, 1.12, 0.96, 1] },
-            { duration: seconds, times: [0, 0.27, 0.54, 0.8, 0.9, 1], ease: "easeOut" },
+            "[data-part=drip]",
+            { opacity: [0, 0, 1, 1, 0, 0], scaleY: [0, 0, 1.25, 1.25, 0.5, 0] },
+            { duration: seconds, times: [0, 0.16, 0.24, 0.66, 0.74, 1], ease: "easeIn" },
           ),
-          animate("[data-part=tap]", { scaleY: [1, 0.9, 1] }, { duration: seconds * 0.3, ease: "easeOut" }),
+          animate(
+            "[data-part=pool]",
+            { opacity: [0, 0, 1, 1, 0], scaleY: [0, 0, 0.2, 1, 1] },
+            { duration: seconds, times: [0, 0.22, 0.24, 0.74, 1], ease: ["linear", "linear", "easeInOut", "easeIn"] },
+          ),
+          animate(
+            "[data-part=tap]",
+            { scaleY: [1, 1.08, 0.94, 1.04, 1] },
+            { duration: seconds, times: [0, 0.18, 0.3, 0.68, 0.8], ease: "easeInOut" },
+          ),
         ]),
     },
     // the tub rocks on its feet and the water sloshes the other way, tilting against the swing
@@ -95,6 +105,8 @@ export const Bath = createAnimatedIcon({
         <path d="M2 12h20" />
         <path d="M4 12v4l2 3h12l2-3v-4" />
         <path d="M7 19v2M17 19v2" />
+        {/* the basin's inside below the water line, filled only while the tap runs */}
+        <path data-part="pool" d="M6 14h12v1.5L16.8 17H7.2L6 15.5z" fill={slot.accent} stroke="none" style={flash("50% 100%")} />
         <path data-part="water" d="M7 15h10" stroke={slot.accent} style={pivot("50% 50%")} />
       </g>
     </>

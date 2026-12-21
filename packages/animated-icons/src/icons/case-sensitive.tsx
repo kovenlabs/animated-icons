@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "case-sensitive": "swap" | "bounce"
+    "case-sensitive": "swap" | "bounce" | "flip"
   }
 }
 
@@ -42,6 +42,25 @@ export const CaseSensitive = createAnimatedIcon({
               `[data-part=${part}]`,
               { y: [0, -3, 0] },
               { duration: seconds * 0.6, delay: seconds * 0.3 * i, ease: ["easeOut", "easeIn"] },
+            ),
+          ),
+        ),
+    },
+    // the two letters turn over in 3D in opposite directions, like tiles on a word game's board
+    flip: {
+      duration: 1150,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          ["capital", "small"].map((part, i) =>
+            animate(
+              `[data-part=${part}]`,
+              { scaleX: [1, 0, -1, 0, 1], skewY: i ? [0, -10, 0, 10, 0] : [0, 10, 0, -10, 0], y: [0, -1.5, -2, -1.5, 0] },
+              {
+                duration: seconds * 0.8,
+                delay: seconds * 0.2 * i,
+                times: [0, 0.25, 0.5, 0.75, 1],
+                ease: ["easeIn", "easeOut", "easeIn", "easeOut"],
+              },
             ),
           ),
         ),

@@ -5,7 +5,7 @@ import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    paperclip: "wiggle" | "attach"
+    paperclip: "wiggle" | "attach" | "bend"
   }
 }
 
@@ -37,6 +37,29 @@ export const Paperclip = createAnimatedIcon({
           { scaleY: [1, 0.88, 1.03, 1] },
           { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ease.out },
         ),
+    },
+    // a length of wire is bent into the clip: it runs round both loops from the inner end to the outer one,
+    // and the finished clip springs. Hidden while too short to read: a square cap paints a dot at length 0
+    bend: {
+      duration: 1300,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=clip]",
+            { opacity: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.12, 0.26, 0.27, 1], ease: "linear" },
+          ),
+          animate(
+            "[data-part=clip]",
+            { pathLength: [1, 1, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.15, 0.17, 0.78, 1], ease: ["linear", "linear", "easeInOut", "linear"] },
+          ),
+          animate(
+            "[data-part=clip]",
+            { scale: [1, 1, 0.92, 1] },
+            { duration: seconds, times: [0, 0.76, 0.86, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (

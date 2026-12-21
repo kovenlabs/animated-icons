@@ -11,11 +11,11 @@ declare module "../lib/types" {
 
 /** The light rays around the dome, each with the unit direction it bursts out along. */
 const RAYS = [
-  { part: "ray-l", d: "M2 12h2", x: -1, y: 0, origin: "100% 50%" },
-  { part: "ray-tl", d: "M4.5 4.5 6 6", x: -0.7, y: -0.7, origin: "100% 100%" },
-  { part: "ray-t", d: "M12 2v2", x: 0, y: -1, origin: "50% 100%" },
-  { part: "ray-tr", d: "M19.5 4.5 18 6", x: 0.7, y: -0.7, origin: "0% 100%" },
-  { part: "ray-r", d: "M20 12h2", x: 1, y: 0, origin: "0% 50%" },
+  { part: "ray-l", d: "M2 12h1", x: -1, y: 0, origin: "100% 50%" },
+  { part: "ray-tl", d: "M4.5 4.5l1 1", x: -0.7, y: -0.7, origin: "100% 100%" },
+  { part: "ray-t", d: "M12 2v1", x: 0, y: -1, origin: "50% 100%" },
+  { part: "ray-tr", d: "M19.5 4.5l-1 1", x: 0.7, y: -0.7, origin: "0% 100%" },
+  { part: "ray-r", d: "M21 12h1", x: 1, y: 0, origin: "0% 50%" },
 ] as const
 
 /** 2 colors: dome and base (primary), lamp and light rays (accent). */
@@ -35,7 +35,7 @@ export const Siren = createAnimatedIcon({
           animate(
             "[data-part=lamp]",
             {
-              x: [0, 2.2, -2.2, 0, 2.2, -2.2, 0],
+              x: [0, 3, -3, 0, 3, -3, 0],
               scaleX: [1, 0.3, 0.3, 1, 0.3, 0.3, 1],
               opacity: [1, 0, 0, 1, 0, 0, 1],
             },
@@ -106,8 +106,8 @@ export const Siren = createAnimatedIcon({
       </g>
       <g data-part="siren" style={pivot("50% 100%")}>
         {/* a siren's dome is round: a true arc on straight legs */}
-        <path d="M8 17v-5a4 4 0 0 1 8 0v5" />
-        <path d="M5 17h14v4H5z" />
+        <path d="M7 17v-5a5 5 0 0 1 10 0v5" />
+        <path d="M3 17h18v4H3z" />
         <path data-part="lamp" d="M12 12v5" stroke={slot.accent} style={pivot("50% 50%")} />
       </g>
     </>

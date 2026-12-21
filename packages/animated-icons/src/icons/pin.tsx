@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -24,14 +24,19 @@ export const Pin = createAnimatedIcon({
   slots: { primary: "pin", accent: "needle" },
   defaultVariant: "push",
   variants: {
-    // lifts, then pushes down into the board with a little squash
+    // pulled out of the board and up, smaller as it draws away and tipping in the hand, then driven back in with a squash
     push: {
-      duration: 600,
+      duration: 700,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=pin]",
-          { y: [0, -2.5, 0, 0], scaleY: [1, 1.03, 0.93, 1] },
-          { duration: seconds, times: [0, 0.4, 0.65, 1], ease: "easeInOut" },
+          {
+            y: [0, -4, -4, 0, 0],
+            rotate: [0, 9, 9, 0, 0],
+            scaleX: [1, 0.86, 0.86, 1.1, 1],
+            scaleY: [1, 0.86, 0.86, 0.86, 1],
+          },
+          { duration: seconds, times: [0, 0.35, 0.45, 0.65, 1], ease: ["easeOut", "linear", ease.in, "easeOut"] },
         ),
     },
     // stuck in the board, it wobbles on its needle tip and settles
@@ -40,13 +45,13 @@ export const Pin = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate("[data-part=pin]", { rotate: [0, -12, 9, -5, 2, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
-    // the head swells from the collar, as if pressed by a thumb, while the needle stays put
+    // the head squashes wide on its collar, as if pressed by a thumb, and springs back tall; the needle stays put
     pop: {
-      duration: 450,
+      duration: 500,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=head]",
-          { scale: [1, 1.1, 0.97, 1] },
+          { scaleX: [1, 1.18, 0.94, 1], scaleY: [1, 0.8, 1.04, 1] },
           { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeOut" },
         ),
     },

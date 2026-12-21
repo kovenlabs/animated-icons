@@ -36,39 +36,65 @@ export const Keyboard = createAnimatedIcon({
   slots: { primary: "case", accent: "keys + space bar" },
   defaultVariant: "type",
   variants: {
-    // keys are struck one after another in a typing rhythm, each sinking and dimming as it is pressed
+    // keys are struck one after another in a typing rhythm, each driven right down and springing back
+    // fat, while the board rocks under the hands
     type: {
       duration: 1100,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=key]",
-          { scale: [1, 0.5, 1], opacity: [1, 0.35, 1] },
-          { duration: seconds * 0.28, delay: (i: number) => TYPED[i]! * seconds * 0.1, ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=key]",
+            { scale: [1, 0, 1.5, 1] },
+            {
+              duration: seconds * 0.4,
+              times: [0, 0.3, 0.65, 1],
+              delay: (i: number) => TYPED[i]! * seconds * 0.1,
+              ease: "easeInOut",
+            },
+          ),
+          animate(
+            "[data-part=board]",
+            { rotate: [0, -2.5, 2.5, -2.5, 2.5, -1.5, 0] },
+            { duration: seconds, ease: "easeInOut" },
+          ),
+        ]),
     },
-    // the space bar is thumped: it dips and squeezes, then springs back
+    // the space bar is thumped: it dips and squeezes, the board flattens under the blow, and the keys
+    // jump off it
     space: {
-      duration: 600,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=space]",
-          { y: [0, 1, 0], scaleX: [1, 0.85, 1] },
-          { duration: seconds, times: [0, 0.3, 1], ease: ["easeOut", ease.overshoot] },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=space]",
+            { y: [0, 1, 0], scaleX: [1, 0.55, 1] },
+            { duration: seconds, times: [0, 0.25, 0.8], ease: ["easeOut", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=board]",
+            { scaleY: [1, 0.86, 1.04, 1], scaleX: [1, 1.04, 0.99, 1] },
+            { duration: seconds, times: [0, 0.25, 0.6, 1], ease: ["easeOut", "easeInOut", "easeInOut"] },
+          ),
+          animate(
+            "[data-part=key]",
+            { y: [0, 0, -1.5, 0] },
+            { duration: seconds, times: [0, 0.2, 0.45, 0.8], ease: ["linear", "easeOut", "easeIn"] },
+          ),
+        ]),
     },
-    // a wave runs across the keys from left to right, each hopping up and settling
+    // a wave runs across the keys from left to right, each dipping, then cresting big before it settles
     wave: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=key]",
-          { y: [0, -1.5, 0], scale: [1, 1.2, 1] },
-          { duration: seconds * 0.4, delay: stagger(seconds * 0.09), ease: "easeInOut" },
+          { y: [0, 0.75, -1, 0], scale: [1, 0.4, 1.7, 1] },
+          { duration: seconds * 0.46, times: [0, 0.3, 0.65, 1], delay: stagger(seconds * 0.09), ease: "easeInOut" },
         ),
     },
   },
   render: () => (
-    <>
+    <g data-part="board" style={pivot("50% 100%")}>
       <path d="M2 4h20v16H2Z" />
       <g fill={slot.accent} stroke="none">
         {KEYS.map(({ x, y }) => (
@@ -76,6 +102,6 @@ export const Keyboard = createAnimatedIcon({
         ))}
       </g>
       <path data-part="space" d="M8 16h8" stroke={slot.accent} style={pivot("50% 50%")} />
-    </>
+    </g>
   ),
 })

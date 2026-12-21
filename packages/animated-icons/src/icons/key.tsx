@@ -12,9 +12,9 @@ declare module "../lib/types" {
 /**
  * The key is drawn lying flat (bow left, bit hanging below the shaft) and the whole drawing is laid on
  * the diagonal, so its moves stay simple in its own frame: `x` slides along the shaft, `scaleY` turns
- * it over around the shaft. Its box is 1.5..21.5 × 7.5..16.5; the bow's centre (6, 12) sits at 22.5% 50%.
+ * it over around the shaft. Its box is 2..21.5 × 8..16; the bow's centre (6, 12) sits at 20.5% 50%.
  */
-const BOW = pivot("22.5% 50%")
+const BOW = pivot("20.5% 50%")
 
 /** 2 colors: key (primary), bit (accent). */
 export const Key = createAnimatedIcon({
@@ -56,12 +56,12 @@ export const Key = createAnimatedIcon({
       <g data-part="key" style={BOW}>
         {/* the teeth start under the shaft, so their square caps hide beneath it */}
         <g stroke={slot.accent}>
-          <path d="M16.5 13v3.5" />
+          <path d="M16.5 13v3" />
           <path d="M20.5 13v2.5" />
         </g>
-        {/* a key's bow is round: a true circle */}
-        <circle cx="6" cy="12" r="4.5" />
-        <path d="M10.5 12h11" />
+        {/* a square bow, where `key-round` has a round one */}
+        <path d="M2 8h8v8H2z" />
+        <path d="M10 12h11.5" />
       </g>
     </g>
   ),

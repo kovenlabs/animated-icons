@@ -68,13 +68,14 @@ export const Cone = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.62, 0.82, 1], ease: ["easeOut", "easeIn", "easeInOut", "easeInOut"] },
         ),
     },
-    // crouches, springs up stretched tall, and lands with a wide squash
+    // crouches, springs up slim (and a little smaller, so its point stays in the frame), and lands with a wide
+    // squash
     bounce: {
       duration: 900,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=cone]",
-          { y: [0, 0, -4, 0, 0, 0], scaleY: [1, 0.86, 1.12, 1, 0.88, 1], scaleX: [1, 1.08, 0.94, 1, 1.08, 1] },
+          { y: [0, 0, -3, 0, 0, 0], scaleY: [1, 0.78, 0.95, 1, 0.8, 1], scaleX: [1, 1.1, 0.84, 0.95, 1.1, 1] },
           { duration: seconds, times: [0, 0.18, 0.45, 0.68, 0.8, 1], ease: "easeInOut" },
         ),
     },

@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { blink, flash, pivot, slot } from "../lib/motion"
+import { blink, ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "thumbs-up": "pump" | "flip"
+    "thumbs-up": "pump" | "flip" | "spin"
   }
 }
 
@@ -25,7 +25,7 @@ export const ThumbsUp = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=hand]",
-            { y: [0, -2.5, 0, 0], rotate: [0, -10, 3, 0] },
+            { y: [0, -1.5, 0, 0], rotate: [0, -10, 3, 0] },
             { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
           ),
           animate("[data-part=line]", blink, { duration: seconds * 0.6, delay: seconds * 0.15, ease: "easeOut" }),
@@ -42,6 +42,23 @@ export const ThumbsUp = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.65, 1], ease: "easeInOut" },
         ),
     },
+    // crouches, then springs up and whirls a full turn on its upright axis, landing with a squash
+    spin: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=stand]",
+            { y: [0, 0, -1.5, 0, 0], scaleY: [1, 0.84, 1.04, 0.88, 1], scaleX: [1, 1.05, 1, 1.05, 1] },
+            { duration: seconds, times: [0, 0.18, 0.45, 0.76, 1], ease: ["easeOut", "easeOut", "easeIn", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=thumb]",
+            { scaleX: [1, -1, 1] },
+            { duration: seconds * 0.6, delay: seconds * 0.16, ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
@@ -49,11 +66,13 @@ export const ThumbsUp = createAnimatedIcon({
         <path data-part="line" d="M18 5l2-2" style={flash("0% 100%")} />
         <path data-part="line" d="M19 8h2" style={flash("0% 50%")} />
       </g>
-      <g data-part="thumb" style={pivot("50% 50%")}>
-        <g data-part="hand" style={pivot("0% 100%")}>
-          {/* the cuff, and a faceted hand that shares its right edge: thumb raised, flat knuckles */}
-          <path d="M3 10h4v11H3Z" stroke={slot.accent} />
-          <path d="M7 10l4-7.5h1.5L14.5 5 14 10h6l1 1.5L19 21H7" />
+      <g data-part="stand" style={pivot("50% 100%")}>
+        <g data-part="thumb" style={pivot("50% 50%")}>
+          <g data-part="hand" style={pivot("0% 100%")}>
+            {/* the cuff, and a faceted hand that shares its right edge: thumb raised, flat knuckles */}
+            <path d="M3 10h4v11H3Z" stroke={slot.accent} />
+            <path d="M7 10l4-7.5h1.5L14.5 5 14 10h6l1 1.5L19 21H7" />
+          </g>
         </g>
       </g>
     </>

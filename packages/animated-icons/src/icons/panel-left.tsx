@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "panel-left": "toggle" | "resize"
+    "panel-left": "toggle" | "resize" | "flip"
   }
 }
 
@@ -38,11 +38,25 @@ export const PanelLeft = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" },
         ),
     },
+    // the window turns round in 3D to show the panel docked on the right, then turns back
+    flip: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=window]",
+          { scaleX: [1, 0, -1, -1, 0, 1], skewY: [0, 6, 0, 0, -6, 0] },
+          {
+            duration: seconds,
+            times: [0, 0.2, 0.4, 0.55, 0.75, 1],
+            ease: ["easeIn", "easeOut", "linear", "easeIn", "easeOut"],
+          },
+        ),
+    },
   },
   render: () => (
-    <>
+    <g data-part="window" style={pivot("50% 50%")}>
       <rect x="3" y="3" width="18" height="18" />
       <path data-part="edge" d="M9 4v16" stroke={slot.accent} />
-    </>
+    </g>
   ),
 })

@@ -26,7 +26,7 @@ export const ThumbsDown = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=hand]",
-            { y: [0, -1.5, 3, 0, 1.5, 0], rotate: [0, -4, 10, -2, 5, 0] },
+            { y: [0, -1.5, 1.5, 0, 1, 0], rotate: [0, -4, 10, -2, 5, 0] },
             { duration: seconds, times: [0, 0.2, 0.4, 0.6, 0.75, 1], ease: ["easeOut", "easeIn", "easeOut", "easeIn", "easeOut"] },
           ),
           animate("[data-part=line]", blink, { duration: seconds * 0.55, delay: seconds * 0.35, ease: "easeOut" }),

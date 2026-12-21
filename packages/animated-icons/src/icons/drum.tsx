@@ -77,7 +77,7 @@ export const Drum = createAnimatedIcon({
           ),
           animate(
             "[data-part=drum]",
-            { scaleY: [1, 1, 0.75, 1.12, 0.92, 1], scaleX: [1, 1, 1.12, 0.94, 1.04, 1], y: [0, 0, 0, -3, 0, 0] },
+            { scaleY: [1, 1, 0.72, 0.98, 0.9, 1], scaleX: [1, 1, 1.08, 0.88, 1.04, 1], y: [0, 0, 0, -1.8, 0, 0] },
             { duration: seconds, times: [0, 0.4, 0.46, 0.66, 0.84, 1], ease: ["linear", "easeOut", "easeOut", "easeIn", ease.overshoot] },
           ),
         ]),

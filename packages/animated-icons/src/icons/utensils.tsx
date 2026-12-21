@@ -67,15 +67,15 @@ export const Utensils = createAnimatedIcon({
       <g data-part="fork" style={pivot("50% 100%")}>
         <g data-part="fork-turn" style={pivot("50% 50%")}>
           {/* three tines: a chamfered cup with the handle running up its middle */}
-          <path d="M3 2v6l2 3h4l2-3V2" />
-          <path d="M7 2v20" />
+          <path d="M4 2v6l2 3h4l2-3V2" />
+          <path d="M8 2v20" />
         </g>
       </g>
       <g data-part="knife" stroke={slot.accent} style={pivot("50% 100%")}>
         <g data-part="knife-turn" style={pivot("50% 50%")}>
           {/* a blade with a straight spine and a raked tip, on a handle under its middle */}
-          <path d="M19 2v13h-4V6Z" />
-          <path d="M17 15v7" />
+          <path d="M20 2v13h-4V6Z" />
+          <path d="M18 15v7" />
         </g>
       </g>
     </>

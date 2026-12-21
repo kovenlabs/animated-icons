@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -24,13 +24,13 @@ export const CircleX = createAnimatedIcon({
   slots: { primary: "ring", accent: "cross" },
   defaultVariant: "shake",
   variants: {
-    // a quick no-no shake on its centre
+    // a quick no-no shake: it twists on its centre and knocks from side to side
     shake: {
       duration: 550,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=badge]",
-          { rotate: [0, -12, 10, -7, 4, 0] },
+          { rotate: [0, -20, 16, -11, 6, 0], x: [0, -1, 1, -0.7, 0.4, 0] },
           { duration: seconds, ease: "easeInOut" },
         ),
     },
@@ -56,17 +56,28 @@ export const CircleX = createAnimatedIcon({
           }),
         ),
     },
-    // the cross punches out from the middle and settles
+    // the cross pulls in, then punches out from the middle and the ring gives with it
     pop: {
-      duration: 500,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate("[data-part=cross]", { scale: [1, 1.2, 0.95, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate(
+            "[data-part=cross]",
+            { scale: [1, 0.55, 1.4, 0.94, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.75, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=ring]",
+            { scale: [1, 0.93, 1.04, 0.99, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.75, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (
     <g data-part="badge" style={pivot("50% 50%")}>
       {/* a ring is round, so it gets a true circle */}
-      <circle cx="12" cy="12" r="10" />
+      <circle data-part="ring" cx="12" cy="12" r="10" style={pivot("50% 50%")} />
       <g data-part="cross" stroke={slot.accent} style={pivot("50% 50%")}>
         {STROKES.map(({ part, d }) => (
           <path key={part} data-part={part} d={d} />

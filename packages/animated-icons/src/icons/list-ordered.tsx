@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "list-ordered": "count" | "slide"
+    "list-ordered": "count" | "slide" | "race"
   }
 }
 
@@ -72,6 +72,34 @@ export const ListOrdered = createAnimatedIcon({
           }),
         ),
     },
+    // the lines race each other like a bar chart; the first row wins, and its 1 jumps for it
+    race: {
+      duration: 1250,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          ...[
+            { scaleX: [1, 0.15, 0.4, 0.55, 1.08, 1], times: [0, 0.18, 0.34, 0.48, 0.66, 1] },
+            { scaleX: [1, 0.15, 0.6, 0.7, 0.7, 1], times: [0, 0.18, 0.34, 0.5, 0.72, 1] },
+            { scaleX: [1, 0.15, 0.25, 0.5, 0.5, 1], times: [0, 0.18, 0.34, 0.52, 0.78, 1] },
+          ].map(({ scaleX, times }, i) =>
+            animate(`[data-part=line-${i}]`, { scaleX }, { duration: seconds, times, ease: "easeInOut" }),
+          ),
+          animate(
+            "[data-part=numeral-0]",
+            { y: [0, 0, 0.5, -1.5, 0, 0], scaleY: [1, 1, 0.8, 1.1, 0.88, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.46, 0.56, 0.7, 0.84, 1],
+              ease: ["linear", "easeOut", "easeOut", "easeIn", "easeOut"],
+            },
+          ),
+          animate(
+            "[data-part=numeral-2]",
+            { rotate: [0, 0, -14, 0] },
+            { duration: seconds, times: [0, 0.5, 0.7, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
@@ -80,7 +108,7 @@ export const ListOrdered = createAnimatedIcon({
           {numeral && (
             <path data-part={`numeral-${i}`} d={numeral} stroke={slot.accent} style={pivot("50% 50%")} />
           )}
-          <path d={`M11 ${y}h9`} />
+          <path data-part={`line-${i}`} d={`M11 ${y}h9`} style={pivot("0% 50%")} />
         </g>
       ))}
     </>

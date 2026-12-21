@@ -22,8 +22,8 @@ const TILES = [
   { cx: 5.5, cy: 12, main: false },
 ] as const
 
-/** Where each tile heads when they burst apart: straight out from the middle. */
-const OUT = 2.5
+/** How far each tile goes when they burst apart, straight out from the middle; they huddle in as far first. */
+const OUT = 1.5
 
 /** 2 colors: tiles (primary), main component and the tiles' backs (accent). */
 export const Component = createAnimatedIcon({
@@ -72,14 +72,14 @@ export const Component = createAnimatedIcon({
           ),
         ]),
     },
-    // the tiles burst out towards you, swelling, then snap back together with a small overshoot
+    // the tiles huddle in small, burst out towards you, swelling, then settle back into place
     burst: {
       duration: 900,
       run: ({ animate, seconds }) => {
-        const timing = { duration: seconds, times: [0, 0.35, 0.7, 1], ease: [ease.out, ease.in, "easeOut"] satisfies Easing[] }
-        const push = (dx: number, dy: number) => ({ x: [0, dx * OUT, -dx * 0.4, 0], y: [0, dy * OUT, -dy * 0.4, 0] })
+        const timing = { duration: seconds, times: [0, 0.3, 0.6, 1], ease: ["easeInOut", ease.out, "easeInOut"] satisfies Easing[] }
+        const push = (dx: number, dy: number) => ({ x: [0, -dx * OUT, dx * OUT, 0], y: [0, -dy * OUT, dy * OUT, 0] })
         return Promise.all([
-          animate("[data-part=tile]", { scale: [1, 1.25, 0.95, 1] }, timing),
+          animate("[data-part=tile]", { scale: [1, 0.7, 1.15, 1] }, timing),
           animate("[data-part=place-top]", push(0, -1), timing),
           animate("[data-part=place-right]", push(1, 0), timing),
           animate("[data-part=place-bottom]", push(0, 1), timing),

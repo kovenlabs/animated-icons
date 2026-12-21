@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "file-cog": "spin" | "tune"
+    "file-cog": "spin" | "tune" | "install"
   }
 }
 
@@ -34,6 +34,23 @@ export const FileCog = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate("[data-part=cog]", { rotate: [0, -40, 20, -8, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
+    // the cog is pulled out, and a new one is screwed in with a jolt that runs through the page
+    install: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=cog]",
+            { scale: [1, 0, 0, 1.04, 1], rotate: [0, -120, 240, 380, 360] },
+            { duration: seconds, times: [0, 0.25, 0.35, 0.75, 1], ease: ["easeIn", "linear", ease.out, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=page]",
+            { scaleY: [1, 1.04, 1, 0.95, 1] },
+            { duration: seconds, times: [0, 0.25, 0.4, 0.62, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     // the page spans x 4..18: shifted 1 right so the family sits centred in the 24 grid
@@ -41,8 +58,10 @@ export const FileCog = createAnimatedIcon({
       <>
         {/* file-search's page, opened wider: the right edge keeps only a stub under the fold and the bottom
             edge stops short, so the cog's spinning teeth stay clear of both */}
-        <path d="M18 9V7l-5-5H4v20h5" />
-        <path d="M13 2v5h5" />
+        <g data-part="page" style={pivot("50% 100%")}>
+          <path d="M18 9V7l-5-5H4v20h5" />
+          <path d="M13 2v5h5" />
+        </g>
         {/* the hub is round, so it gets a true circle; the teeth are short spokes off it */}
         <g data-part="cog" stroke={slot.accent} style={pivot("50% 50%")}>
           <circle cx="16" cy="17" r="2.5" />

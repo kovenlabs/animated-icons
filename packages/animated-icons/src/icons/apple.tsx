@@ -52,21 +52,23 @@ export const Apple = createAnimatedIcon({
           ),
         ]),
     },
-    // the leaf flutters on its stalk as if caught by a breeze, the stalk bending with it
+    // a gust catches the leaf: it flaps hard on its stalk, the stalk bending with it, and the apple rocks
+    // the other way on its base
     flutter: {
-      duration: 1000,
+      duration: 1100,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=leaf]",
-            { rotate: [0, -24, 14, -14, 6, 0], scaleX: [1, 0.7, 1.05, 0.8, 1, 1] },
+            { rotate: [0, -36, 25, -28, 14, 0], scaleX: [1, 0.7, 1.15, 0.8, 1.05, 1] },
             { duration: seconds, ease: "easeInOut" },
           ),
           animate(
             "[data-part=sprig]",
-            { rotate: [0, 8, -6, 4, 0] },
+            { rotate: [0, 16, -12, 8, 0] },
             { duration: seconds, delay: seconds * 0.05, ease: "easeInOut" },
           ),
+          animate("[data-part=apple]", { rotate: [0, -7, 6, -4, 2, 0] }, { duration: seconds, ease: "easeInOut" }),
         ]),
     },
     // rolls off to the right, out of the frame, and rolls back in from the left (a 20px roll is about

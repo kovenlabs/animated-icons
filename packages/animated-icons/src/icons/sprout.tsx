@@ -17,24 +17,24 @@ export const Sprout = createAnimatedIcon({
   slots: { primary: "stem + soil", accent: "leaves" },
   defaultVariant: "grow",
   variants: {
-    // ducks into the soil and shoots back up past its height, the leaves unfurling late with a flick
+    // ducks into the soil and shoots back up, stretched thin, the leaves unfurling late with a flick
     grow: {
       duration: 1300,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=plant]",
-            { scaleY: [1, 0, 0, 1.2, 0.93, 1], scaleX: [1, 1.25, 1.25, 0.9, 1.03, 1] },
+            { scaleY: [1, 0, 0, 1.06, 0.94, 1], scaleX: [1, 1.25, 1.25, 0.9, 1.02, 1] },
             { duration: seconds, times: [0, 0.16, 0.24, 0.58, 0.8, 1], ease: [ease.in, "linear", ease.out, "easeInOut", "easeInOut"] },
           ),
           animate(
             "[data-part=leaf-left]",
-            { scale: [1, 0, 0, 1.35, 1], rotate: [0, 0, 0, -16, 0] },
+            { scale: [1, 0, 0, 1.12, 1], rotate: [0, 0, 0, -18, 0] },
             { duration: seconds, times: [0, 0.16, 0.42, 0.72, 1], ease: [ease.in, "linear", ease.out, ease.overshoot] },
           ),
           animate(
             "[data-part=leaf-right]",
-            { scale: [1, 0, 0, 1.35, 1], rotate: [0, 0, 0, 16, 0] },
+            { scale: [1, 0, 0, 1.12, 1], rotate: [0, 0, 0, 14, 0] },
             { duration: seconds, times: [0, 0.16, 0.48, 0.78, 1], ease: [ease.in, "linear", ease.out, ease.overshoot] },
           ),
         ]),

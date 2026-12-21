@@ -18,8 +18,9 @@ const CLOUD = "M5 21l-3-3v-2l2-2h1l1.5-3 2.5-1.5h2l2.5 1.5 1.5 3h1l2 2v2l-3 3z"
 /**
  * A crescent from two true arcs (a moon is round), upper right, its bite facing the cloud: three
  * quarters of a circle round (15, 9) from its top horn to its left horn, then back through the bite.
+ * It is solid: half hidden, an outlined one falls apart into two loose arcs.
  */
-const CRESCENT = "M15 3A6 6 0 1 1 9 9A4.472 4.472 0 1 0 15 3Z"
+const CRESCENT = "M15 2A7 7 0 1 1 8 9A5.217 5.217 0 1 0 15 2Z"
 
 /** 2 colors: cloud (primary), moon (accent). */
 function Drawing() {
@@ -34,7 +35,7 @@ function Drawing() {
       </mask>
       <g mask={`url(#${behind})`}>
         <g data-part="lift" style={pivot("50% 50%")}>
-          <path data-part="moon" d={CRESCENT} stroke={slot.accent} style={pivot("50% 50%")} />
+          <path data-part="moon" d={CRESCENT} fill={slot.accent} stroke="none" style={pivot("50% 50%")} />
         </g>
       </g>
       <path data-part="cloud" d={CLOUD} style={pivot("50% 100%")} />

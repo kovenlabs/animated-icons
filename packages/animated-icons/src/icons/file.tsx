@@ -5,7 +5,7 @@ import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    file: "fold" | "lift"
+    file: "fold" | "lift" | "flip"
   }
 }
 
@@ -35,6 +35,16 @@ export const File = createAnimatedIcon({
           "[data-part=file]",
           { y: [0, -2, 0, 0], scaleY: [1, 1, 0.95, 1] },
           { duration: seconds, times: [0, 0.4, 0.7, 1], ease: "easeOut" },
+        ),
+    },
+    // the page is turned over to check its back, and round again, dipping as it goes edge-on
+    flip: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=file]",
+          { scaleX: [1, 0, -1, 0, 1], scaleY: [1, 0.92, 1, 0.92, 1] },
+          { duration: seconds, ease: ["easeIn", "easeOut", "easeIn", "easeOut"] },
         ),
     },
   },

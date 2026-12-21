@@ -3,7 +3,7 @@
 import { stagger } from "motion/react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -21,6 +21,8 @@ const BANDS = [
   { r: 2, color: slot.accent },
 ]
 
+const arc = (r: number) => `M${12 - r} 17a${r} ${r} 0 0 1 ${2 * r} 0`
+
 /** 3 colors: outer band (primary), middle band (secondary), inner band (accent). */
 export const Rainbow = createAnimatedIcon({
   name: "rainbow",
@@ -30,28 +32,34 @@ export const Rainbow = createAnimatedIcon({
   defaultVariant: "arc",
   variants: {
     // the bands fade out, then paint across the sky from left to right, outside in, each giving a
-    // little bounce as its right foot lands
+    // little bounce as its right foot lands. A stand-in paints each band and hands over to the real one
+    // when it is done: a small arc dashed to its full `pathLength` still stops short of its end
     arc: {
       duration: 1300,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=band]",
-            { opacity: [1, 0, 0, 1, 1] },
-            { duration: seconds * 0.7, times: [0, 0.15, 0.31, 0.42, 1], delay: stagger(seconds * 0.15), ease: "easeOut" },
+            { opacity: [1, 0, 0, 1] },
+            { duration: seconds * 0.7, times: [0, 0.15, 0.999, 1], delay: stagger(seconds * 0.15), ease: ["easeOut", "linear", snap] },
           ),
           animate(
-            "[data-part=band]",
-            { pathLength: [1, 1, 0, 1] },
-            { duration: seconds * 0.7, times: [0, 0.29, 0.3, 1], delay: stagger(seconds * 0.15), ease: ["linear", "linear", "easeOut"] },
+            "[data-part=paint]",
+            { opacity: [0, 0, 1, 1, 0] },
+            { duration: seconds * 0.7, times: [0, 0.31, 0.42, 0.999, 1], delay: stagger(seconds * 0.15), ease: ["linear", "easeOut", "linear", snap] },
           ),
           animate(
-            "[data-part=band]",
+            "[data-part=paint]",
+            { pathLength: [0, 0, 1.1] },
+            { duration: seconds * 0.7, times: [0, 0.3, 1], delay: stagger(seconds * 0.15), ease: ["linear", "easeOut"] },
+          ),
+          animate(
+            "[data-part=arch]",
             { scale: [1, 1, 1.08, 1] },
             {
               duration: seconds * 0.45,
-              times: [0, 0.4, 0.7, 1],
-              delay: stagger(seconds * 0.15, { startDelay: seconds * 0.4 }),
+              times: [0, 0.55, 0.8, 1],
+              delay: stagger(seconds * 0.15, { startDelay: seconds * 0.25 }),
               ease: "easeOut",
             },
           ),
@@ -79,7 +87,7 @@ export const Rainbow = createAnimatedIcon({
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
-          "[data-part=band]",
+          "[data-part=arch]",
           { scale: [1, 1.12, 1] },
           { duration: seconds * 0.6, delay: stagger(seconds * 0.2, { from: "last" }), ease: "easeInOut" },
         ),
@@ -89,13 +97,10 @@ export const Rainbow = createAnimatedIcon({
     <g data-part="rainbow" style={pivot("50% 100%")}>
       <g data-part="turn" style={pivot("50% 50%")}>
         {BANDS.map(({ r, color }) => (
-          <path
-            key={r}
-            data-part="band"
-            d={`M${12 - r} 17a${r} ${r} 0 0 1 ${2 * r} 0`}
-            stroke={color}
-            style={pivot("50% 100%")}
-          />
+          <g key={r} data-part="arch" stroke={color} style={pivot("50% 100%")}>
+            <path data-part="band" d={arc(r)} />
+            <path data-part="paint" d={arc(r)} style={flash()} />
+          </g>
         ))}
       </g>
     </g>

@@ -44,7 +44,7 @@ export const Highlighter = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=pen]",
-            { y: [0, -3, 0, 0], scale: [1, 1.2, 0.94, 1] },
+            { y: [0, -1.5, 0, 0], scale: [1, 1.05, 0.9, 1] },
             { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeOut", ease.in, ease.overshoot] },
           ),
           animate("[data-part=turn]", { scaleX: [1, -1, 1] }, { duration: seconds * 0.75, ease: "easeInOut" }),

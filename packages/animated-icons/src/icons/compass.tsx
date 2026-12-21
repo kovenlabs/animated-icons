@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    compass: "swing" | "spin"
+    compass: "swing" | "spin" | "tilt"
   }
 }
 
@@ -33,9 +33,27 @@ export const Compass = createAnimatedIcon({
           { duration: seconds, times: [0, 0.45, 0.7, 0.85, 1], ease: "easeInOut" },
         ),
     },
+    // laid flat in the hand: the case tips back into perspective, the needle floats round on it, and the
+    // compass stands up again
+    tilt: {
+      duration: 1400,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=compass]",
+            { scaleY: [1, 0.5, 0.5, 1], skewX: [0, -14, -14, 0], y: [0, 2, 2, 0] },
+            { duration: seconds, times: [0, 0.25, 0.72, 1], ease: ["easeInOut", "linear", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=needle]",
+            { rotate: [0, -20, 200, 160, 180, 360] },
+            { duration: seconds, times: [0, 0.15, 0.45, 0.58, 0.7, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
-    <>
+    <g data-part="compass" style={pivot("50% 50%")}>
       {/* the case is round, so it gets a true circle */}
       <circle cx="12" cy="12" r="10" />
       {/* the needle rests pointing north-east; it turns on the centre of the case */}
@@ -45,6 +63,6 @@ export const Compass = createAnimatedIcon({
           <path d="M9 12h6l-3 7.5Z" fill={slot.secondary} />
         </g>
       </g>
-    </>
+    </g>
   ),
 })

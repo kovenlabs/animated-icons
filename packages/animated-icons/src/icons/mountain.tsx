@@ -8,7 +8,7 @@ import { useShapedDrawing } from "../lib/shape"
 
 declare module "../lib/types" {
   interface IconVariants {
-    mountain: "rise" | "glint"
+    mountain: "rise" | "glint" | "quake"
   }
 }
 
@@ -30,9 +30,11 @@ function Drawing() {
         {/* the sun is round, so it gets a true circle */}
         <circle data-part="sun" cx="16.5" cy="4.5" r="2" fill={slot.accent} stroke="none" style={pivot("50% 50%")} />
       </g>
-      <path data-part="glint" d="M4.5 3.5l.75 1.75L7 6l-1.75.75L4.5 8.5l-.75-1.75L2 6l1.75-.75z" fill={slot.accent} stroke="none" style={flash()} />
-      <path d={RANGE} />
-      <path data-part="snow" d="M6.8 9 8.5 10.5 10 9l2 1" stroke={slot.secondary} style={pivot("50% 50%")} />
+      <path data-part="glint" d="M4 2l.9 2.1L7 5l-2.1.9L4 8l-.9-2.1L1 5l2.1-.9z" fill={slot.accent} stroke="none" style={flash()} />
+      <g data-part="range" style={pivot("50% 100%")}>
+        <path d={RANGE} />
+        <path data-part="snow" d="M6.8 9 8.5 10.5 10 9l2 1" stroke={slot.secondary} style={pivot("50% 0%")} />
+      </g>
     </>,
   )
 }
@@ -55,17 +57,44 @@ export const Mountain = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.45, 1], ease: "easeInOut" },
         ),
     },
-    // light catches the snow: the cap swells as a glint flares by the summit, turning as it fades
+    // the sun flares and its light catches the snow: the cap stretches as a glint flares by the summit,
+    // turning as it fades
     glint: {
-      duration: 800,
+      duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=glint]",
-            { opacity: [0, 1, 1, 0], scale: [0.4, 1.2, 1, 0.6], rotate: [0, 45, 60, 90] },
-            { duration: seconds, times: [0, 0.35, 0.6, 1], ease: "easeOut" },
+            { opacity: [0, 0, 1, 1, 0], scale: [0.3, 0.3, 1, 0.9, 0.4], rotate: [0, 0, 60, 90, 180] },
+            { duration: seconds, times: [0, 0.2, 0.45, 0.65, 1], ease: "easeOut" },
           ),
-          animate("[data-part=snow]", { scale: [1, 1.2, 1] }, { duration: seconds * 0.6, ease: "easeInOut" }),
+          animate(
+            "[data-part=sun]",
+            { scale: [1, 1.7, 1.35, 1.6, 1] },
+            { duration: seconds, times: [0, 0.25, 0.45, 0.62, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=snow]",
+            { scaleY: [1, 1, 1.5, 1] },
+            { duration: seconds, times: [0, 0.2, 0.5, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
+    // the ground shakes: the range lurches from side to side on its base and the snow jumps on the peak
+    quake: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=range]",
+            { skewX: [0, -9, 9, -7, 5, -2, 0], scaleY: [1, 0.92, 1, 0.94, 1, 0.98, 1] },
+            { duration: seconds, ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=sun]",
+            { y: [0, -1, 0.5, -0.8, 0], scale: [1, 0.8, 1.1, 0.9, 1] },
+            { duration: seconds, ease: "easeInOut" },
+          ),
         ]),
     },
   },

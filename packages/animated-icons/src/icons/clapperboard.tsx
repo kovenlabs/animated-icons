@@ -53,21 +53,21 @@ export const Clapperboard = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // thrust at the camera: it comes forward, tilted, the stick claps shut at the closest point, and
-    // it springs back into place
+    // thrust at the camera: it is drawn back small, thrown forward tilted until it fills the frame, the
+    // stick claps shut at the closest point, and it settles
     action: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=clapperboard]",
-            { scale: [1, 1.3, 1.3, 1], rotate: [0, -8, -8, 0], y: [0, -1, -1, 0] },
-            { duration: seconds, times: [0, 0.35, 0.6, 1], ease: ["easeOut", "linear", ease.overshoot] },
+            { scale: [1, 0.72, 1.04, 1.04, 1], rotate: [0, 6, -5, -5, 0], y: [0, -2, 0, 0, 0] },
+            { duration: seconds, times: [0, 0.25, 0.48, 0.68, 1], ease: ["easeOut", ease.in, "linear", "easeInOut"] },
           ),
           animate(
             "[data-part=stick]",
             { rotate: [0, -6, OPEN, OPEN, 0] },
-            { duration: seconds, times: [0, 0.3, 0.42, 0.65, 1], ease: ["easeOut", ease.in, "linear", "easeInOut"] },
+            { duration: seconds, times: [0, 0.25, 0.52, 0.7, 1], ease: ["easeOut", ease.in, "linear", "easeInOut"] },
           ),
         ]),
     },

@@ -20,11 +20,21 @@ export const Watch = createAnimatedIcon({
   slots: { primary: "case + straps", accent: "hands + buzz ticks + face light" },
   defaultVariant: "sweep",
   variants: {
-    // the minute hand sweeps one unhurried hour round the dial
+    // the hours fly by: the minute hand laps the dial three times while the hour hand goes round once, the
+    // face lighting up and the watch swelling a touch at full speed
     sweep: {
-      duration: 1200,
+      duration: 1400,
       run: ({ animate, seconds }) =>
-        animate("[data-part=minute]", { rotate: [0, 360] }, { duration: seconds, ease: "easeInOut" }),
+        Promise.all([
+          animate("[data-part=minute]", { rotate: [0, 1080] }, { duration: seconds, ease: "easeInOut" }),
+          animate("[data-part=hour]", { rotate: [0, 360] }, { duration: seconds, ease: "easeInOut" }),
+          animate("[data-part=glow]", { opacity: [0, 1, 0] }, { duration: seconds, ease: "easeInOut" }),
+          animate(
+            "[data-part=watch]",
+            { scale: [1, 1.08, 0.97, 1] },
+            { duration: seconds, times: [0, 0.5, 0.85, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
     // a notification buzzes it side to side while the ticks flicker either side
     buzz: {
@@ -67,9 +77,9 @@ export const Watch = createAnimatedIcon({
         {/* a watch face is round, so it gets a true circle */}
         <circle cx="12" cy="12" r="6" />
         <g stroke={slot.accent}>
-          {/* the minute hand turns on its foot, the centre of the dial; the hour hand stays put */}
+          {/* both hands turn on their foot, the centre of the dial */}
           <path data-part="minute" d="M12 12V9" style={pivot("50% 100%")} />
-          <path d="M12 12h2" />
+          <path data-part="hour" d="M12 12h2" style={pivot("0% 50%")} />
         </g>
       </g>
     </>

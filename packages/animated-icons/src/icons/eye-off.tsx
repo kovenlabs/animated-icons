@@ -77,11 +77,22 @@ export const EyeOff = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 1], ease: "easeInOut" },
         ),
     },
-    // the slash presses in from its middle
+    // the slash draws back to its middle and punches out past full length; the eye is knocked back by it
     pop: {
-      duration: 450,
+      duration: 600,
       run: ({ animate, seconds }) =>
-        animate("[data-part=slash]", { scale: [1, 1.08, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate("[data-part=slash]", { scale: [1, 0.7, 1.12, 1] }, {
+            duration: seconds,
+            times: [0, 0.3, 0.6, 1],
+            ease: ["easeInOut", ease.out, "easeInOut"],
+          }),
+          animate(
+            "[data-part=eye]",
+            { scale: [1, 1.06, 0.82, 1] },
+            { duration: seconds, times: [0, 0.35, 0.6, 1], ease: ["easeInOut", ease.out, ease.overshoot] },
+          ),
+        ]),
     },
   },
   render: () => <Drawing />,

@@ -16,7 +16,7 @@ const FLECKS = [
 ] as const
 
 /** The bristles' root, where they meet the ferrule, as a pivot inside their own box. */
-const ROOT = "84% 16%"
+const ROOT = "86% 14%"
 
 /** 2 colors: handle and ferrule (primary), bristles and paint (accent). */
 export const Paintbrush = createAnimatedIcon({
@@ -93,7 +93,7 @@ export const Paintbrush = createAnimatedIcon({
         {/* the loaded bristles: a solid tuft that swells and tapers to a point */}
         <path
           data-part="bristles"
-          d="M10.5 10.5 8 12l-4 8 8-4 1.5-2.5Z"
+          d="M10.5 10.5 7 12.5 3 21l8.5-4 2-3.5Z"
           fill={slot.accent}
           stroke="none"
           style={pivot(ROOT)}

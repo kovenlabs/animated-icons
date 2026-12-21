@@ -36,20 +36,21 @@ export const Search = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=glass]",
-          { x: [0, -2, 0, 2, 0], y: [0, -1.5, -2.5, -1.5, 0], rotate: [0, -6, 0, 6, 0] },
+          { x: [0, -2, 0, 2, 0], y: [0, -1.2, -2, -1.2, 0], rotate: [0, -6, 0, 6, 0] },
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the lens magnifies and the glint redraws
+    // the lens magnifies and the glint fades, then redraws; it stays hidden while it is too short to read,
+    // so its round caps never leave stray dots
     zoom: {
-      duration: 650,
+      duration: 700,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate("[data-part=glass]", { scale: [1, 1.12, 1] }, { duration: seconds, ease: ease.out }),
           animate(
             "[data-part=glint]",
-            { pathLength: [0, 1] },
-            { duration: seconds * 0.6, delay: seconds * 0.3, ease: "easeOut" },
+            { opacity: [1, 0, 0, 1, 1], pathLength: [1, 1, 0, 0.25, 1] },
+            { duration: seconds, times: [0, 0.18, 0.3, 0.45, 0.9], ease: "easeOut" },
           ),
         ]),
     },

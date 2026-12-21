@@ -3,12 +3,12 @@
 import { useId } from "react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot, snap } from "../lib/motion"
+import { ease, pivot, slot, snap } from "../lib/motion"
 import { useShapedDrawing } from "../lib/shape"
 
 declare module "../lib/types" {
   interface IconVariants {
-    ship: "rock" | "bob"
+    ship: "rock" | "bob" | "sail"
   }
 }
 
@@ -65,6 +65,25 @@ export const Ship = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         Promise.all([
           animate("[data-part=ship]", { y: [0, -2, 0, -2, 0] }, { duration: seconds, ease: "easeInOut" }),
+          animate(
+            "[data-part=waves]",
+            { x: [0, -2 * PERIOD, 0] },
+            { duration: seconds, times: [0, 0.995, 1], ease: ["easeInOut", snap] },
+          ),
+        ]),
+    },
+    // steams off through the right edge, bow lifting, and comes in again from the left and slows, while
+    // the swell runs back past it
+    sail: {
+      clip: true,
+      duration: 1400,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=ship]",
+            { x: [0, -1, 24, -24, 0], rotate: [0, 2, -5, -5, 0] },
+            { duration: seconds, times: [0, 0.12, 0.48, 0.481, 1], ease: ["easeOut", "easeIn", snap, ease.out] },
+          ),
           animate(
             "[data-part=waves]",
             { x: [0, -2 * PERIOD, 0] },

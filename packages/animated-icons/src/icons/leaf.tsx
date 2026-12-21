@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    leaf: "sway" | "vein"
+    leaf: "sway" | "vein" | "fall"
   }
 }
 
@@ -46,12 +46,33 @@ export const Leaf = createAnimatedIcon({
           ),
         ]),
     },
+    // it comes loose and rocks down out of the bottom, then another one drifts in from the top and lands
+    fall: {
+      clip: true,
+      duration: 1400,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=fall]",
+          {
+            y: [0, 5, 24, -24, -7, 0],
+            x: [0, 4, -4, 5, -3, 0],
+            rotate: [0, 32, -28, 34, -20, 0],
+          },
+          {
+            duration: seconds,
+            times: [0, 0.22, 0.48, 0.481, 0.76, 1],
+            ease: ["easeInOut", "easeIn", snap, "easeOut", ease.overshoot],
+          },
+        ),
+    },
   },
   render: () => (
-    <g data-part="leaf" style={pivot("0% 100%")}>
-      <path d="M3 21l3-3" />
-      <path d={LEAF} />
-      <path data-part="vein" d="M6 18 16 8" stroke={slot.accent} />
+    <g data-part="fall" style={pivot("50% 50%")}>
+      <g data-part="leaf" style={pivot("0% 100%")}>
+        <path d="M3 21l3-3" />
+        <path d={LEAF} />
+        <path data-part="vein" d="M6 18 16 8" stroke={slot.accent} />
+      </g>
     </g>
   ),
 })

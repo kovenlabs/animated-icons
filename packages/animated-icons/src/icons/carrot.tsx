@@ -68,14 +68,14 @@ export const Carrot = createAnimatedIcon({
     // drawn upright and turned 45°, so every move runs along the root: its tip lands bottom-left
     <g transform="rotate(45 12 12)">
       <g data-part="carrot" style={pivot("50% 100%")}>
-        <path d="M7 9h10l-5 13Z" />
+        <path d="M6.5 8h11L12 24Z" />
         {/* notches into the root from either side; each turns about the root's axis (x 12) */}
-        <path data-part="ridge" d="M8.2 12H11" style={pivot("135.7% 50%")} />
-        <path data-part="ridge" d="M14.5 15.5H12" style={pivot("0% 50%")} />
+        <path data-part="ridge" d="M8 11.5h2.5" style={pivot("160% 50%")} />
+        <path data-part="ridge" d="M15 15h-2" style={pivot("-50% 50%")} />
         <g data-part="leaves" stroke={slot.accent} style={pivot("50% 100%")}>
-          <path data-part="leaf" d="M12 9 8 4" style={pivot("100% 100%")} />
-          <path data-part="leaf" d="M12 9V2" style={pivot("50% 100%")} />
-          <path data-part="leaf" d="M12 9l4-5" style={pivot("0% 100%")} />
+          <path data-part="leaf" d="M12 8 8 2.5" style={pivot("100% 100%")} />
+          <path data-part="leaf" d="M12 8V0" style={pivot("50% 100%")} />
+          <path data-part="leaf" d="M12 8l4-5.5" style={pivot("0% 100%")} />
         </g>
       </g>
     </g>

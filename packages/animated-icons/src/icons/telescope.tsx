@@ -58,7 +58,7 @@ export const Telescope = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=barrel]",
-            { scaleX: [1, 1.25, 0.96, 1] },
+            { scaleX: [1, 1.15, 0.92, 1] },
             { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeOut", "easeInOut", ease.out] },
           ),
           animate(

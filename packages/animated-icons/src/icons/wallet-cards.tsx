@@ -56,8 +56,8 @@ export const WalletCards = createAnimatedIcon({
   slots: { primary: "wallet + flap", accent: "cards" },
   defaultVariant: "deal",
   variants: {
-    // the back card is whipped up out of the pocket and off the top of the frame, then dropped back
-    // in from above; the wallet squashes as it lands and springs back
+    // the back card is whipped up out of the pocket and right off the top of the frame, leaving the front
+    // one, then dropped back in from above; the wallet squashes as it lands and springs back
     deal: {
       duration: 1200,
       clip: true,
@@ -65,8 +65,12 @@ export const WalletCards = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=back]",
-            { y: [0, -8, -8, 0.8, 0], rotate: [0, -8, -8, 2, 0] },
-            { duration: seconds, times: [0, 0.3, 0.45, 0.68, 1], ease: [ease.out, "linear", ease.in, "easeInOut"] },
+            { y: [0, 0.8, -22, -22, 0.8, 0] },
+            {
+              duration: seconds,
+              times: [0, 0.1, 0.38, 0.44, 0.68, 1],
+              ease: ["easeOut", "easeIn", "linear", "easeIn", "easeInOut"],
+            },
           ),
           animate(
             "[data-part=wallet]",

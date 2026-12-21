@@ -5,7 +5,7 @@ import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    bold: "thicken" | "punch"
+    bold: "thicken" | "punch" | "lean"
   }
 }
 
@@ -40,13 +40,25 @@ export const Bold = createAnimatedIcon({
           { duration: seconds, times: [0, 0.3, 0.55, 1], ease: ["easeInOut", ease.out, "easeInOut"] },
         ),
     },
+    // tries on italics: leans hard over from its foot, holds, and twangs back upright
+    lean: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=slant]",
+          { skewX: [0, -20, -20, 10, -4, 0], scaleY: [1, 0.95, 0.95, 1.03, 1, 1] },
+          { duration: seconds, times: [0, 0.25, 0.45, 0.65, 0.82, 1], ease: "easeInOut" },
+        ),
+    },
   },
   render: () => (
-    <g data-part="letter" style={pivot("50% 50%")}>
-      {/* a straight stem with the two faceted bowls opening off it, the lower one a step wider.
-          The bowls start and end on the stem, so its corners stay tight when the rest is rounded */}
-      <path d="M6 4v16" />
-      <path d="M6 4h8l3 3v2l-3 3H6M6 12h9l3 3v2l-3 3H6" />
+    <g data-part="slant" style={pivot("50% 100%")}>
+      <g data-part="letter" style={pivot("50% 50%")}>
+        {/* a straight stem with the two faceted bowls opening off it, the lower one a step wider.
+            The bowls start and end on the stem, so its corners stay tight when the rest is rounded */}
+        <path d="M6 4v16" />
+        <path d="M6 4h8l3 3v2l-3 3H6M6 12h9l3 3v2l-3 3H6" />
+      </g>
     </g>
   ),
 })

@@ -5,7 +5,7 @@ import { ease, flash, pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    list: "slide" | "push"
+    list: "slide" | "push" | "write"
   }
 }
 
@@ -19,8 +19,8 @@ const ROWS = [6, 12, 18] as const
  */
 const row = (part: string, y: number, style: React.CSSProperties) => (
   <g key={part} data-part={part} style={style}>
-    <rect x="3" y={y - 1} width="2" height="2" fill={slot.accent} stroke="none" />
-    <path d={`M8 ${y}h12`} />
+    <rect data-part="bullet" x="3" y={y - 1} width="2" height="2" fill={slot.accent} stroke="none" style={pivot("50% 50%")} />
+    <path data-part="line" d={`M8 ${y}h12`} style={pivot("0% 50%")} />
   </g>
 )
 
@@ -76,6 +76,33 @@ export const List = createAnimatedIcon({
           animate("[data-part=incoming]", { y: [-ROW_GAP, 0, 0, 0], opacity: [0, 1, 1, 0] }, options),
         ])
       },
+    },
+    // the lines are wiped back to their bullets and written out again from the top: each bullet pops, then
+    // its line shoots out of it and springs to length
+    write: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          ROWS.flatMap((_, i) => {
+            const start = 0.26 + i * 0.17
+            return [
+              animate(
+                `[data-part=row-${i}] [data-part=line]`,
+                { scaleX: [1, 0, 0, 1.06, 1, 1] },
+                {
+                  duration: seconds,
+                  times: [0, 0.18, start, start + 0.24, start + 0.34, 1],
+                  ease: ["easeIn", "linear", "easeOut", "easeInOut", "linear"],
+                },
+              ),
+              animate(
+                `[data-part=row-${i}] [data-part=bullet]`,
+                { scale: [1, 1, 2, 1, 1] },
+                { duration: seconds, times: [0, start - 0.08, start, start + 0.2, 1], ease: ["linear", "easeOut", "easeInOut", "linear"] },
+              ),
+            ]
+          }),
+        ),
     },
   },
   render: () => (

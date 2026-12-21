@@ -7,7 +7,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    quote: "pop" | "hop"
+    quote: "pop" | "hop" | "flip"
   }
 }
 
@@ -42,11 +42,35 @@ export const Quote = createAnimatedIcon({
           { duration: seconds * 0.65, times: [0, 0.4, 0.75, 1], ease: "easeOut", delay: stagger(seconds * 0.25) },
         ),
     },
+    // the closing marks turn over into opening ones, one after the other, hold, and turn back. Each tucks
+    // in while it is sideways, to stay clear of its neighbour
+    flip: {
+      duration: 1400,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          ["first", "second"].map((which, i) => {
+            const at = i * 0.18
+            return animate(
+              `[data-mark=${which}]`,
+              { rotate: [0, 0, 90, 180, 180, 270, 360, 360], scale: [1, 1, 0.7, 1, 1, 0.7, 1, 1] },
+              {
+                duration: seconds,
+                times: [0, at, at + 0.11, at + 0.22, at + 0.58, at + 0.69, at + 0.8, 1],
+                ease: ["linear", "easeIn", "easeOut", "linear", "easeIn", "easeOut", "linear"],
+              },
+            )
+          }),
+        ),
+    },
   },
   render: () => (
     <>
-      <path data-part="mark" d={mark(3)} style={pivot("50% 100%")} />
-      <path data-part="mark" d={mark(14)} stroke={slot.accent} style={pivot("50% 100%")} />
+      <g data-mark="first" style={pivot("50% 50%")}>
+        <path data-part="mark" d={mark(3)} style={pivot("50% 100%")} />
+      </g>
+      <g data-mark="second" style={pivot("50% 50%")}>
+        <path data-part="mark" d={mark(14)} stroke={slot.accent} style={pivot("50% 100%")} />
+      </g>
     </>
   ),
 })

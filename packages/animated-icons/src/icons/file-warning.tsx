@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -9,13 +9,13 @@ declare module "../lib/types" {
   }
 }
 
-/** 2 colors: page (primary), exclamation mark (accent). */
+/** 2 colors: page (primary), exclamation mark and warning light (accent). */
 export const FileWarning = createAnimatedIcon({
   name: "file-warning",
   family: "file",
   category: "files",
   keywords: ["file error", "warning", "corrupt file", "invalid document", "alert", "problem", "attention"],
-  slots: { primary: "page", accent: "exclamation mark" },
+  slots: { primary: "page", accent: "exclamation mark + warning light" },
   defaultVariant: "alert",
   variants: {
     // the exclamation mark jumps up and lands back with a little stretch, calling for attention
@@ -38,21 +38,30 @@ export const FileWarning = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the exclamation mark blinks twice, like a warning light
+    // a warning light: the exclamation mark blinks twice, and the whole page lights up each time it comes on
     blink: {
-      duration: 900,
+      duration: 1000,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=mark]",
-          { opacity: [1, 0, 1, 0, 1] },
-          { duration: seconds, times: [0, 0.2, 0.45, 0.65, 0.9], ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=mark]",
+            { opacity: [1, 0, 1, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.15, 0.35, 0.5, 0.7, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=glow]",
+            { opacity: [0, 0, 1, 0, 1, 0] },
+            { duration: seconds, times: [0, 0.15, 0.35, 0.5, 0.7, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (
     // the page spans x 4..18: shifted 1 right so the family sits centred in the 24 grid
     <g transform="translate(1 0)">
       <g data-part="file" style={pivot("50% 100%")}>
+        {/* the light fills the page inside its edges; only exists in motion */}
+        <path data-part="glow" d="M5 3h7v5h5v13H5z" fill={slot.accent} fillOpacity={0.25} stroke="none" style={flash()} />
         {/* the file page, as in `file` */}
         <path d="M18 7v15H4V2h9z" />
         <path d="M13 2v5h5" />

@@ -9,8 +9,8 @@ declare module "../lib/types" {
   }
 }
 
-/** The area under a line that goes up 3, down 4, up 5 (every leg at 45°), closed 4 clear of both axes. */
-const AREA = "M7 17v-5l3-3 4 4 5-5v9z"
+/** The area under a line that goes up 4, down 4, up 6 (every leg at 45°): solid, 2 clear of both axes. */
+const AREA = "M6 18v-7l4-4 4 4 6-6v13z"
 
 /** 2 colors: axes (primary), area (accent). */
 export const AreaChart = createAnimatedIcon({
@@ -61,7 +61,7 @@ export const AreaChart = createAnimatedIcon({
   render: () => (
     <>
       <path d="M3 3v18h18" />
-      <g stroke={slot.accent}>
+      <g fill={slot.accent} stroke="none">
         <path data-part="footprint" d={AREA} style={flash()} />
         <path data-part="area" d={AREA} style={pivot("50% 100%")} />
       </g>

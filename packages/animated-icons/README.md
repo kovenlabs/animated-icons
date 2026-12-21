@@ -4,8 +4,6 @@
 
 # @kovenlabs/animated-icons
 
-> **Alpha.** The API can still change between `0.x` releases. Feedback and bug reports are very welcome.
-
 Animated React icons with one to three color slots that read from your shadcn/ui theme. Every icon has its own
 animations, and you can configure them globally, per subtree or per instance.
 
@@ -22,7 +20,7 @@ import { Bell } from "@kovenlabs/animated-icons"
 ## Install
 
 ```bash
-pnpm add @kovenlabs/animated-icons@alpha motion
+pnpm add @kovenlabs/animated-icons motion
 ```
 
 Then add the three color slots to your CSS (they fall back to `currentColor` without them):

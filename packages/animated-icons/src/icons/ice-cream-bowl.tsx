@@ -18,7 +18,7 @@ export const IceCreamBowl = createAnimatedIcon({
   slots: { primary: "bowl", accent: "scoops" },
   defaultVariant: "plop",
   variants: {
-    // the scoops shoot up out of the bowl and plop back in with a big squash, the bowl giving under them
+    // the scoops jump up out of the bowl and plop back in with a big squash, the bowl giving under them
     plop: {
       duration: 1200,
       clip: true,
@@ -27,9 +27,9 @@ export const IceCreamBowl = createAnimatedIcon({
           animate(
             "[data-part=scoops]",
             {
-              y: [0, 0, -18, 0, 0, 0, 0],
-              scaleY: [1, 0.85, 1.2, 1.1, 0.72, 1.08, 1],
-              scaleX: [1, 1.08, 0.88, 0.92, 1.12, 0.97, 1],
+              y: [0, 0, -5.5, 0, 0, 0, 0],
+              scaleY: [1, 0.75, 0.94, 1.1, 0.66, 1.08, 1],
+              scaleX: [1, 1.1, 0.96, 0.92, 1.12, 0.97, 1],
             },
             {
               duration: seconds,

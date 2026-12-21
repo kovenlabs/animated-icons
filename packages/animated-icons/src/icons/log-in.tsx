@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "log-in": "enter" | "nudge"
+    "log-in": "enter" | "nudge" | "swing"
   }
 }
 
@@ -40,11 +40,28 @@ export const LogIn = createAnimatedIcon({
           { duration: seconds, times: [0, 0.3, 0.55, 0.75, 1], ease: "easeInOut" },
         ),
     },
+    // the door swings open on its hinge in perspective, the arrow draws back and steps in, and the door swings to
+    swing: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=door]",
+            { scaleX: [1, 0.35, 0.35, 1], skewY: [0, 14, 14, 0], scaleY: [1, 0.9, 0.9, 1] },
+            { duration: seconds, times: [0, 0.32, 0.6, 1], ease: ["easeInOut", "linear", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=arrow]",
+            { x: [0, -1, 3, 3, 0] },
+            { duration: seconds, times: [0, 0.25, 0.5, 0.62, 1], ease: ["easeOut", ease.out, "linear", "easeInOut"] },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       {/* log-out's door frame, mirrored: open on the left, the arrow points into it */}
-      <path d="M14 3h6v18h-6" />
+      <path data-part="door" d="M14 3h6v18h-6" style={pivot("100% 50%")} />
       <g data-part="arrow" stroke={slot.accent} style={pivot("50% 50%")}>
         <path d="M4 12h10" />
         {/* a right-angled chevron: its miter makes the point, right at the doorway */}

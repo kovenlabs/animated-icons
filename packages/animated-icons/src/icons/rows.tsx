@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    rows: "resize" | "split"
+    rows: "resize" | "split" | "turn"
   }
 }
 
@@ -44,11 +44,26 @@ export const Rows = createAnimatedIcon({
           ),
         ]),
     },
+    // the frame makes a quarter turn, so the rows stand up as columns, holds, and turns back. It draws in
+    // a little on the way, which keeps its corners inside the 24px box
+    turn: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=frame]",
+          { rotate: [0, 45, 90, 90, 45, 0], scale: [1, 0.8, 1, 1, 0.8, 1] },
+          {
+            duration: seconds,
+            times: [0, 0.2, 0.4, 0.55, 0.77, 1],
+            ease: ["easeIn", "easeOut", "linear", "easeIn", "easeOut"],
+          },
+        ),
+    },
   },
   render: () => (
-    <>
+    <g data-part="frame" style={pivot("50% 50%")}>
       <rect x="3" y="3" width="18" height="18" />
       <path data-part="divider" d="M4 12h16" stroke={slot.accent} style={pivot("50% 50%")} />
-    </>
+    </g>
   ),
 })

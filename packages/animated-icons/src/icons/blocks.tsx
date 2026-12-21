@@ -59,21 +59,21 @@ export const Blocks = createAnimatedIcon({
           { duration: seconds, ease: ["easeIn", "easeOut", "easeIn", "easeOut"] },
         ),
     },
-    // the stack hops; the top block flies a little higher and lands a beat later, each with a squash
+    // the stack crouches and hops; the top block flies a little higher and lands a beat later, each with a squash
     hop: {
       duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=stack]",
-            { y: [0, -2.5, 0, 0], scaleY: [1, 1.06, 0.9, 1] },
-            { duration: seconds, times: [0, 0.35, 0.6, 1], ease: ["easeOut", "easeIn", "easeOut"] },
+            { y: [0, 0, -1.5, 0, 0], scaleY: [1, 0.84, 1, 0.88, 1] },
+            { duration: seconds, times: [0, 0.18, 0.42, 0.64, 1], ease: ["easeOut", "easeOut", "easeIn", "easeOut"] },
           ),
           // always above where it rests, so it never sinks into the base
           animate(
             "[data-part=top]",
-            { y: [0, -2, 0, 0], scaleY: [1, 1, 0.88, 1] },
-            { duration: seconds, times: [0, 0.45, 0.72, 1], ease: ["easeOut", "easeIn", "easeOut"] },
+            { y: [0, 0, -2, 0, 0], scaleY: [1, 1, 0.92, 0.84, 1] },
+            { duration: seconds, times: [0, 0.18, 0.5, 0.74, 1], ease: ["linear", "easeOut", "easeIn", "easeOut"] },
           ),
         ]),
     },
@@ -81,14 +81,15 @@ export const Blocks = createAnimatedIcon({
   render: () => (
     <g data-part="stack" style={pivot("50% 100%")}>
       {/* two blocks side by side, seen from the front with their depth thrown up and to the right; only */}
-      {/* the edges the top block leaves in view are drawn */}
-      <path d="M2 14h16v8H2zM10 14v8M2 14l4-4h4M18 14l4-4v8l-4 4" />
+      {/* the edges the top block leaves in view are drawn. The receding edges start a hair inside the front */}
+      {/* corners, so no cap pokes out where a corner is rounded off */}
+      <path d="M2 14h16v8H2zM10 14v8M2.5 13.5 6 10h4M18 14l4-4v8l-3.5 3.5" />
       {/* the ledge the top block hides: the base's back edge and the seam across its top */}
       <path data-part="under" d="M10 10h12M10 14l4-4" style={flash()} />
       {/* the top block sits on the right one, flush with the base's front and side */}
       <path
         data-part="top"
-        d="M10 6h8v8h-8zM10 6l4-4h8l-4 4M22 2v8l-4 4"
+        d="M10 6h8v8h-8zM10.5 5.5 14 2h8v8l-3.5 3.5M18 6l3-3"
         stroke={slot.accent}
         style={pivot("50% 100%")}
       />

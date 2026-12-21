@@ -7,7 +7,7 @@ import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "folder-kanban": "sort" | "hop"
+    "folder-kanban": "sort" | "hop" | "turn"
   }
 }
 
@@ -46,6 +46,20 @@ export const FolderKanban = createAnimatedIcon({
           "[data-part=folder]",
           { y: [0, -2.5, 0, 0], scaleY: [1, 1.03, 0.96, 1] },
           { duration: seconds, times: [0, 0.4, 0.7, 1], ease: "easeInOut" },
+        ),
+    },
+    // the folder turns right round in 3D, tilting as it goes, and settles with the board facing you
+    turn: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=folder]",
+          { scaleX: [1, 0, -1, 0, 1.06, 1], skewY: [0, 6, 0, -6, 0, 0] },
+          {
+            duration: seconds,
+            times: [0, 0.2, 0.4, 0.6, 0.82, 1],
+            ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeInOut"],
+          },
         ),
     },
   },

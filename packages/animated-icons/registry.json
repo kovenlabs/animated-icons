@@ -90,7 +90,7 @@
       "name": "all",
       "type": "registry:item",
       "title": "All animated icons",
-      "description": "Every icon in the set (659), plus the core.",
+      "description": "Every icon in the set (789), plus the core.",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/accessibility.json",
         "https://animated-icons-nu.vercel.app/r/activity.json",
@@ -99,7 +99,10 @@
         "https://animated-icons-nu.vercel.app/r/alarm-smoke.json",
         "https://animated-icons-nu.vercel.app/r/album.json",
         "https://animated-icons-nu.vercel.app/r/alert-triangle.json",
+        "https://animated-icons-nu.vercel.app/r/align-center.json",
+        "https://animated-icons-nu.vercel.app/r/align-justify.json",
         "https://animated-icons-nu.vercel.app/r/align-left.json",
+        "https://animated-icons-nu.vercel.app/r/align-right.json",
         "https://animated-icons-nu.vercel.app/r/ambulance.json",
         "https://animated-icons-nu.vercel.app/r/anchor.json",
         "https://animated-icons-nu.vercel.app/r/antenna.json",
@@ -112,17 +115,24 @@
         "https://animated-icons-nu.vercel.app/r/archive.json",
         "https://animated-icons-nu.vercel.app/r/area-chart.json",
         "https://animated-icons-nu.vercel.app/r/armchair.json",
+        "https://animated-icons-nu.vercel.app/r/arrow-down-left.json",
+        "https://animated-icons-nu.vercel.app/r/arrow-down-right.json",
+        "https://animated-icons-nu.vercel.app/r/arrow-down-to-line.json",
         "https://animated-icons-nu.vercel.app/r/arrow-down-up.json",
         "https://animated-icons-nu.vercel.app/r/arrow-down.json",
+        "https://animated-icons-nu.vercel.app/r/arrow-left-to-line.json",
         "https://animated-icons-nu.vercel.app/r/arrow-left.json",
         "https://animated-icons-nu.vercel.app/r/arrow-right-left.json",
         "https://animated-icons-nu.vercel.app/r/arrow-right-to-line.json",
         "https://animated-icons-nu.vercel.app/r/arrow-right.json",
+        "https://animated-icons-nu.vercel.app/r/arrow-up-left.json",
         "https://animated-icons-nu.vercel.app/r/arrow-up-right.json",
+        "https://animated-icons-nu.vercel.app/r/arrow-up-to-line.json",
         "https://animated-icons-nu.vercel.app/r/arrow-up.json",
         "https://animated-icons-nu.vercel.app/r/at-sign.json",
         "https://animated-icons-nu.vercel.app/r/atom.json",
         "https://animated-icons-nu.vercel.app/r/audio-lines.json",
+        "https://animated-icons-nu.vercel.app/r/avocado.json",
         "https://animated-icons-nu.vercel.app/r/award.json",
         "https://animated-icons-nu.vercel.app/r/axe.json",
         "https://animated-icons-nu.vercel.app/r/axis-3d.json",
@@ -139,14 +149,21 @@
         "https://animated-icons-nu.vercel.app/r/banknote.json",
         "https://animated-icons-nu.vercel.app/r/bar-chart.json",
         "https://animated-icons-nu.vercel.app/r/barcode.json",
+        "https://animated-icons-nu.vercel.app/r/baseball.json",
+        "https://animated-icons-nu.vercel.app/r/basketball.json",
         "https://animated-icons-nu.vercel.app/r/bath.json",
         "https://animated-icons-nu.vercel.app/r/battery-charging.json",
+        "https://animated-icons-nu.vercel.app/r/battery-full.json",
+        "https://animated-icons-nu.vercel.app/r/battery-low.json",
+        "https://animated-icons-nu.vercel.app/r/battery-warning.json",
         "https://animated-icons-nu.vercel.app/r/battery.json",
         "https://animated-icons-nu.vercel.app/r/bean.json",
         "https://animated-icons-nu.vercel.app/r/bed.json",
+        "https://animated-icons-nu.vercel.app/r/bee.json",
         "https://animated-icons-nu.vercel.app/r/beer.json",
         "https://animated-icons-nu.vercel.app/r/bell-dot.json",
         "https://animated-icons-nu.vercel.app/r/bell-off.json",
+        "https://animated-icons-nu.vercel.app/r/bell-plus.json",
         "https://animated-icons-nu.vercel.app/r/bell-ring.json",
         "https://animated-icons-nu.vercel.app/r/bell.json",
         "https://animated-icons-nu.vercel.app/r/biceps-flexed.json",
@@ -157,7 +174,9 @@
         "https://animated-icons-nu.vercel.app/r/birdhouse.json",
         "https://animated-icons-nu.vercel.app/r/bitcoin.json",
         "https://animated-icons-nu.vercel.app/r/blend.json",
+        "https://animated-icons-nu.vercel.app/r/blender.json",
         "https://animated-icons-nu.vercel.app/r/blocks.json",
+        "https://animated-icons-nu.vercel.app/r/bluetooth-searching.json",
         "https://animated-icons-nu.vercel.app/r/bluetooth.json",
         "https://animated-icons-nu.vercel.app/r/bold.json",
         "https://animated-icons-nu.vercel.app/r/bolt.json",
@@ -166,23 +185,30 @@
         "https://animated-icons-nu.vercel.app/r/book-marked.json",
         "https://animated-icons-nu.vercel.app/r/book-open-check.json",
         "https://animated-icons-nu.vercel.app/r/book-open.json",
+        "https://animated-icons-nu.vercel.app/r/bookmark-check.json",
+        "https://animated-icons-nu.vercel.app/r/bookmark-plus.json",
         "https://animated-icons-nu.vercel.app/r/bookmark.json",
         "https://animated-icons-nu.vercel.app/r/boom-box.json",
+        "https://animated-icons-nu.vercel.app/r/bot-off.json",
         "https://animated-icons-nu.vercel.app/r/bot.json",
+        "https://animated-icons-nu.vercel.app/r/bowling.json",
         "https://animated-icons-nu.vercel.app/r/box.json",
         "https://animated-icons-nu.vercel.app/r/boxes.json",
         "https://animated-icons-nu.vercel.app/r/braces.json",
+        "https://animated-icons-nu.vercel.app/r/brain-circuit.json",
         "https://animated-icons-nu.vercel.app/r/brain.json",
         "https://animated-icons-nu.vercel.app/r/brick-wall.json",
         "https://animated-icons-nu.vercel.app/r/briefcase-business.json",
         "https://animated-icons-nu.vercel.app/r/briefcase.json",
         "https://animated-icons-nu.vercel.app/r/brush.json",
         "https://animated-icons-nu.vercel.app/r/bubbles.json",
+        "https://animated-icons-nu.vercel.app/r/bug-off.json",
         "https://animated-icons-nu.vercel.app/r/bug-play.json",
         "https://animated-icons-nu.vercel.app/r/bug.json",
         "https://animated-icons-nu.vercel.app/r/building.json",
         "https://animated-icons-nu.vercel.app/r/bus-front.json",
         "https://animated-icons-nu.vercel.app/r/bus.json",
+        "https://animated-icons-nu.vercel.app/r/butterfly.json",
         "https://animated-icons-nu.vercel.app/r/cable-car.json",
         "https://animated-icons-nu.vercel.app/r/cable.json",
         "https://animated-icons-nu.vercel.app/r/cactus.json",
@@ -196,7 +222,9 @@
         "https://animated-icons-nu.vercel.app/r/calendar-range.json",
         "https://animated-icons-nu.vercel.app/r/calendar-x.json",
         "https://animated-icons-nu.vercel.app/r/calendar.json",
+        "https://animated-icons-nu.vercel.app/r/camera-off.json",
         "https://animated-icons-nu.vercel.app/r/camera.json",
+        "https://animated-icons-nu.vercel.app/r/candle.json",
         "https://animated-icons-nu.vercel.app/r/candlestick-chart.json",
         "https://animated-icons-nu.vercel.app/r/candy-cane.json",
         "https://animated-icons-nu.vercel.app/r/candy.json",
@@ -213,6 +241,7 @@
         "https://animated-icons-nu.vercel.app/r/cctv.json",
         "https://animated-icons-nu.vercel.app/r/check-check.json",
         "https://animated-icons-nu.vercel.app/r/check.json",
+        "https://animated-icons-nu.vercel.app/r/cheese.json",
         "https://animated-icons-nu.vercel.app/r/chef-hat.json",
         "https://animated-icons-nu.vercel.app/r/cherry.json",
         "https://animated-icons-nu.vercel.app/r/chess-knight.json",
@@ -220,23 +249,30 @@
         "https://animated-icons-nu.vercel.app/r/chevron-left.json",
         "https://animated-icons-nu.vercel.app/r/chevron-right.json",
         "https://animated-icons-nu.vercel.app/r/chevron-up.json",
+        "https://animated-icons-nu.vercel.app/r/chevrons-down.json",
+        "https://animated-icons-nu.vercel.app/r/chevrons-left-right.json",
         "https://animated-icons-nu.vercel.app/r/chevrons-left.json",
         "https://animated-icons-nu.vercel.app/r/chevrons-right.json",
         "https://animated-icons-nu.vercel.app/r/chevrons-up-down.json",
+        "https://animated-icons-nu.vercel.app/r/chevrons-up.json",
         "https://animated-icons-nu.vercel.app/r/church.json",
         "https://animated-icons-nu.vercel.app/r/circle-alert.json",
+        "https://animated-icons-nu.vercel.app/r/circle-arrow-right.json",
         "https://animated-icons-nu.vercel.app/r/circle-check.json",
         "https://animated-icons-nu.vercel.app/r/circle-dashed.json",
         "https://animated-icons-nu.vercel.app/r/circle-dot.json",
         "https://animated-icons-nu.vercel.app/r/circle-help.json",
+        "https://animated-icons-nu.vercel.app/r/circle-minus.json",
         "https://animated-icons-nu.vercel.app/r/circle-off.json",
         "https://animated-icons-nu.vercel.app/r/circle-pause.json",
         "https://animated-icons-nu.vercel.app/r/circle-play.json",
         "https://animated-icons-nu.vercel.app/r/circle-plus.json",
         "https://animated-icons-nu.vercel.app/r/circle-slash.json",
         "https://animated-icons-nu.vercel.app/r/circle-stop.json",
+        "https://animated-icons-nu.vercel.app/r/circle-user.json",
         "https://animated-icons-nu.vercel.app/r/circle-x.json",
         "https://animated-icons-nu.vercel.app/r/circle.json",
+        "https://animated-icons-nu.vercel.app/r/circuit-board.json",
         "https://animated-icons-nu.vercel.app/r/clapperboard.json",
         "https://animated-icons-nu.vercel.app/r/clipboard-check.json",
         "https://animated-icons-nu.vercel.app/r/clipboard-list.json",
@@ -244,11 +280,13 @@
         "https://animated-icons-nu.vercel.app/r/clipboard-pen.json",
         "https://animated-icons-nu.vercel.app/r/clipboard.json",
         "https://animated-icons-nu.vercel.app/r/clock.json",
+        "https://animated-icons-nu.vercel.app/r/cloud-download.json",
         "https://animated-icons-nu.vercel.app/r/cloud-drizzle.json",
         "https://animated-icons-nu.vercel.app/r/cloud-fog.json",
         "https://animated-icons-nu.vercel.app/r/cloud-hail.json",
         "https://animated-icons-nu.vercel.app/r/cloud-lightning.json",
         "https://animated-icons-nu.vercel.app/r/cloud-moon.json",
+        "https://animated-icons-nu.vercel.app/r/cloud-off.json",
         "https://animated-icons-nu.vercel.app/r/cloud-rain.json",
         "https://animated-icons-nu.vercel.app/r/cloud-snow.json",
         "https://animated-icons-nu.vercel.app/r/cloud-sun-rain.json",
@@ -261,6 +299,7 @@
         "https://animated-icons-nu.vercel.app/r/coffee.json",
         "https://animated-icons-nu.vercel.app/r/coins.json",
         "https://animated-icons-nu.vercel.app/r/columns.json",
+        "https://animated-icons-nu.vercel.app/r/comet.json",
         "https://animated-icons-nu.vercel.app/r/command.json",
         "https://animated-icons-nu.vercel.app/r/compass.json",
         "https://animated-icons-nu.vercel.app/r/component.json",
@@ -271,9 +310,13 @@
         "https://animated-icons-nu.vercel.app/r/cookie.json",
         "https://animated-icons-nu.vercel.app/r/cooking-pot.json",
         "https://animated-icons-nu.vercel.app/r/copy.json",
+        "https://animated-icons-nu.vercel.app/r/corn.json",
+        "https://animated-icons-nu.vercel.app/r/corner-down-left.json",
         "https://animated-icons-nu.vercel.app/r/corner-down-right.json",
         "https://animated-icons-nu.vercel.app/r/corner-left-up.json",
+        "https://animated-icons-nu.vercel.app/r/corner-up-left.json",
         "https://animated-icons-nu.vercel.app/r/cpu.json",
+        "https://animated-icons-nu.vercel.app/r/crab.json",
         "https://animated-icons-nu.vercel.app/r/credit-card.json",
         "https://animated-icons-nu.vercel.app/r/croissant.json",
         "https://animated-icons-nu.vercel.app/r/crop.json",
@@ -281,8 +324,10 @@
         "https://animated-icons-nu.vercel.app/r/crown.json",
         "https://animated-icons-nu.vercel.app/r/cuboid.json",
         "https://animated-icons-nu.vercel.app/r/cup-soda.json",
+        "https://animated-icons-nu.vercel.app/r/cupcake.json",
         "https://animated-icons-nu.vercel.app/r/currency.json",
         "https://animated-icons-nu.vercel.app/r/cylinder.json",
+        "https://animated-icons-nu.vercel.app/r/database-backup.json",
         "https://animated-icons-nu.vercel.app/r/database-zap.json",
         "https://animated-icons-nu.vercel.app/r/database.json",
         "https://animated-icons-nu.vercel.app/r/dessert.json",
@@ -293,6 +338,7 @@
         "https://animated-icons-nu.vercel.app/r/dna.json",
         "https://animated-icons-nu.vercel.app/r/dog.json",
         "https://animated-icons-nu.vercel.app/r/dollar.json",
+        "https://animated-icons-nu.vercel.app/r/donut.json",
         "https://animated-icons-nu.vercel.app/r/door-open.json",
         "https://animated-icons-nu.vercel.app/r/download.json",
         "https://animated-icons-nu.vercel.app/r/drama.json",
@@ -300,15 +346,19 @@
         "https://animated-icons-nu.vercel.app/r/drone.json",
         "https://animated-icons-nu.vercel.app/r/droplet.json",
         "https://animated-icons-nu.vercel.app/r/drum.json",
+        "https://animated-icons-nu.vercel.app/r/duck.json",
         "https://animated-icons-nu.vercel.app/r/dumbbell.json",
         "https://animated-icons-nu.vercel.app/r/ear.json",
         "https://animated-icons-nu.vercel.app/r/earth.json",
         "https://animated-icons-nu.vercel.app/r/egg-fried.json",
         "https://animated-icons-nu.vercel.app/r/egg.json",
+        "https://animated-icons-nu.vercel.app/r/eggplant.json",
+        "https://animated-icons-nu.vercel.app/r/elephant.json",
         "https://animated-icons-nu.vercel.app/r/ellipsis-vertical.json",
         "https://animated-icons-nu.vercel.app/r/ellipsis.json",
         "https://animated-icons-nu.vercel.app/r/envelope.json",
         "https://animated-icons-nu.vercel.app/r/eraser.json",
+        "https://animated-icons-nu.vercel.app/r/ethernet-port.json",
         "https://animated-icons-nu.vercel.app/r/euro.json",
         "https://animated-icons-nu.vercel.app/r/expand.json",
         "https://animated-icons-nu.vercel.app/r/external-link.json",
@@ -323,9 +373,12 @@
         "https://animated-icons-nu.vercel.app/r/ferris-wheel.json",
         "https://animated-icons-nu.vercel.app/r/file-archive.json",
         "https://animated-icons-nu.vercel.app/r/file-audio.json",
+        "https://animated-icons-nu.vercel.app/r/file-check.json",
         "https://animated-icons-nu.vercel.app/r/file-code.json",
         "https://animated-icons-nu.vercel.app/r/file-cog.json",
         "https://animated-icons-nu.vercel.app/r/file-image.json",
+        "https://animated-icons-nu.vercel.app/r/file-lock.json",
+        "https://animated-icons-nu.vercel.app/r/file-minus.json",
         "https://animated-icons-nu.vercel.app/r/file-plus.json",
         "https://animated-icons-nu.vercel.app/r/file-question.json",
         "https://animated-icons-nu.vercel.app/r/file-search.json",
@@ -334,6 +387,7 @@
         "https://animated-icons-nu.vercel.app/r/file-type.json",
         "https://animated-icons-nu.vercel.app/r/file-video.json",
         "https://animated-icons-nu.vercel.app/r/file-warning.json",
+        "https://animated-icons-nu.vercel.app/r/file-x.json",
         "https://animated-icons-nu.vercel.app/r/file.json",
         "https://animated-icons-nu.vercel.app/r/files.json",
         "https://animated-icons-nu.vercel.app/r/film.json",
@@ -349,15 +403,20 @@
         "https://animated-icons-nu.vercel.app/r/flask.json",
         "https://animated-icons-nu.vercel.app/r/flower.json",
         "https://animated-icons-nu.vercel.app/r/folder-kanban.json",
+        "https://animated-icons-nu.vercel.app/r/folder-lock.json",
+        "https://animated-icons-nu.vercel.app/r/folder-minus.json",
         "https://animated-icons-nu.vercel.app/r/folder-open.json",
         "https://animated-icons-nu.vercel.app/r/folder-plus.json",
         "https://animated-icons-nu.vercel.app/r/folder-search.json",
         "https://animated-icons-nu.vercel.app/r/folder-tree.json",
         "https://animated-icons-nu.vercel.app/r/folder-up.json",
+        "https://animated-icons-nu.vercel.app/r/folder-x.json",
         "https://animated-icons-nu.vercel.app/r/folder.json",
         "https://animated-icons-nu.vercel.app/r/footprints.json",
         "https://animated-icons-nu.vercel.app/r/forklift.json",
+        "https://animated-icons-nu.vercel.app/r/fox.json",
         "https://animated-icons-nu.vercel.app/r/frame.json",
+        "https://animated-icons-nu.vercel.app/r/frog.json",
         "https://animated-icons-nu.vercel.app/r/fuel.json",
         "https://animated-icons-nu.vercel.app/r/gamepad.json",
         "https://animated-icons-nu.vercel.app/r/gantt-chart.json",
@@ -370,13 +429,18 @@
         "https://animated-icons-nu.vercel.app/r/git-compare.json",
         "https://animated-icons-nu.vercel.app/r/git-fork.json",
         "https://animated-icons-nu.vercel.app/r/git-merge.json",
+        "https://animated-icons-nu.vercel.app/r/git-pull-request-closed.json",
         "https://animated-icons-nu.vercel.app/r/git-pull-request.json",
         "https://animated-icons-nu.vercel.app/r/glasses.json",
         "https://animated-icons-nu.vercel.app/r/globe.json",
+        "https://animated-icons-nu.vercel.app/r/golf.json",
+        "https://animated-icons-nu.vercel.app/r/gpu.json",
         "https://animated-icons-nu.vercel.app/r/graduation-cap.json",
         "https://animated-icons-nu.vercel.app/r/grape.json",
+        "https://animated-icons-nu.vercel.app/r/grip-horizontal.json",
         "https://animated-icons-nu.vercel.app/r/grip-vertical.json",
         "https://animated-icons-nu.vercel.app/r/guitar.json",
+        "https://animated-icons-nu.vercel.app/r/hamburger.json",
         "https://animated-icons-nu.vercel.app/r/hammer.json",
         "https://animated-icons-nu.vercel.app/r/hand-coins.json",
         "https://animated-icons-nu.vercel.app/r/hand-heart.json",
@@ -388,19 +452,26 @@
         "https://animated-icons-nu.vercel.app/r/hard-hat.json",
         "https://animated-icons-nu.vercel.app/r/hash.json",
         "https://animated-icons-nu.vercel.app/r/haze.json",
+        "https://animated-icons-nu.vercel.app/r/hdmi-port.json",
         "https://animated-icons-nu.vercel.app/r/heading-1.json",
         "https://animated-icons-nu.vercel.app/r/heading-2.json",
         "https://animated-icons-nu.vercel.app/r/heading-3.json",
+        "https://animated-icons-nu.vercel.app/r/heading.json",
         "https://animated-icons-nu.vercel.app/r/headphones.json",
         "https://animated-icons-nu.vercel.app/r/headset.json",
+        "https://animated-icons-nu.vercel.app/r/heart-crack.json",
         "https://animated-icons-nu.vercel.app/r/heart-handshake.json",
+        "https://animated-icons-nu.vercel.app/r/heart-off.json",
         "https://animated-icons-nu.vercel.app/r/heart-pulse.json",
         "https://animated-icons-nu.vercel.app/r/heart.json",
+        "https://animated-icons-nu.vercel.app/r/helicopter.json",
         "https://animated-icons-nu.vercel.app/r/hexagon.json",
         "https://animated-icons-nu.vercel.app/r/highlighter.json",
         "https://animated-icons-nu.vercel.app/r/history.json",
         "https://animated-icons-nu.vercel.app/r/home.json",
         "https://animated-icons-nu.vercel.app/r/hospital.json",
+        "https://animated-icons-nu.vercel.app/r/hot-air-balloon.json",
+        "https://animated-icons-nu.vercel.app/r/hotdog.json",
         "https://animated-icons-nu.vercel.app/r/hotel.json",
         "https://animated-icons-nu.vercel.app/r/hourglass.json",
         "https://animated-icons-nu.vercel.app/r/house-plug.json",
@@ -410,15 +481,19 @@
         "https://animated-icons-nu.vercel.app/r/image-plus.json",
         "https://animated-icons-nu.vercel.app/r/image.json",
         "https://animated-icons-nu.vercel.app/r/inbox.json",
+        "https://animated-icons-nu.vercel.app/r/indent.json",
         "https://animated-icons-nu.vercel.app/r/indian-rupee.json",
         "https://animated-icons-nu.vercel.app/r/info.json",
+        "https://animated-icons-nu.vercel.app/r/island.json",
         "https://animated-icons-nu.vercel.app/r/italic.json",
         "https://animated-icons-nu.vercel.app/r/japanese-yen.json",
+        "https://animated-icons-nu.vercel.app/r/jellyfish.json",
         "https://animated-icons-nu.vercel.app/r/joystick.json",
         "https://animated-icons-nu.vercel.app/r/kanban.json",
         "https://animated-icons-nu.vercel.app/r/key-round.json",
         "https://animated-icons-nu.vercel.app/r/key.json",
         "https://animated-icons-nu.vercel.app/r/keyboard.json",
+        "https://animated-icons-nu.vercel.app/r/ladybug.json",
         "https://animated-icons-nu.vercel.app/r/lamp-desk.json",
         "https://animated-icons-nu.vercel.app/r/lamp-floor.json",
         "https://animated-icons-nu.vercel.app/r/lamp.json",
@@ -427,11 +502,13 @@
         "https://animated-icons-nu.vercel.app/r/laptop.json",
         "https://animated-icons-nu.vercel.app/r/laugh.json",
         "https://animated-icons-nu.vercel.app/r/layers.json",
+        "https://animated-icons-nu.vercel.app/r/layout-dashboard.json",
         "https://animated-icons-nu.vercel.app/r/layout-grid.json",
         "https://animated-icons-nu.vercel.app/r/layout-panel-top.json",
         "https://animated-icons-nu.vercel.app/r/layout.json",
         "https://animated-icons-nu.vercel.app/r/leaf.json",
         "https://animated-icons-nu.vercel.app/r/leafy-green.json",
+        "https://animated-icons-nu.vercel.app/r/lemon.json",
         "https://animated-icons-nu.vercel.app/r/library.json",
         "https://animated-icons-nu.vercel.app/r/life-buoy.json",
         "https://animated-icons-nu.vercel.app/r/lightbulb.json",
@@ -444,6 +521,7 @@
         "https://animated-icons-nu.vercel.app/r/list-ordered.json",
         "https://animated-icons-nu.vercel.app/r/list-todo.json",
         "https://animated-icons-nu.vercel.app/r/list.json",
+        "https://animated-icons-nu.vercel.app/r/loader-circle.json",
         "https://animated-icons-nu.vercel.app/r/loader-pinwheel.json",
         "https://animated-icons-nu.vercel.app/r/loader.json",
         "https://animated-icons-nu.vercel.app/r/lock-keyhole.json",
@@ -461,6 +539,7 @@
         "https://animated-icons-nu.vercel.app/r/mailbox.json",
         "https://animated-icons-nu.vercel.app/r/map-pin.json",
         "https://animated-icons-nu.vercel.app/r/map.json",
+        "https://animated-icons-nu.vercel.app/r/martini.json",
         "https://animated-icons-nu.vercel.app/r/maximize.json",
         "https://animated-icons-nu.vercel.app/r/medal.json",
         "https://animated-icons-nu.vercel.app/r/megaphone.json",
@@ -479,6 +558,7 @@
         "https://animated-icons-nu.vercel.app/r/milk.json",
         "https://animated-icons-nu.vercel.app/r/minimize.json",
         "https://animated-icons-nu.vercel.app/r/minus.json",
+        "https://animated-icons-nu.vercel.app/r/monitor-check.json",
         "https://animated-icons-nu.vercel.app/r/monitor-speaker.json",
         "https://animated-icons-nu.vercel.app/r/monitor.json",
         "https://animated-icons-nu.vercel.app/r/moon-star.json",
@@ -489,6 +569,7 @@
         "https://animated-icons-nu.vercel.app/r/mouse-pointer-click.json",
         "https://animated-icons-nu.vercel.app/r/mouse.json",
         "https://animated-icons-nu.vercel.app/r/move.json",
+        "https://animated-icons-nu.vercel.app/r/mushroom.json",
         "https://animated-icons-nu.vercel.app/r/music.json",
         "https://animated-icons-nu.vercel.app/r/navigation.json",
         "https://animated-icons-nu.vercel.app/r/network.json",
@@ -498,15 +579,21 @@
         "https://animated-icons-nu.vercel.app/r/notebook.json",
         "https://animated-icons-nu.vercel.app/r/nut.json",
         "https://animated-icons-nu.vercel.app/r/octagon-alert.json",
+        "https://animated-icons-nu.vercel.app/r/octopus.json",
         "https://animated-icons-nu.vercel.app/r/orbit.json",
         "https://animated-icons-nu.vercel.app/r/origami.json",
+        "https://animated-icons-nu.vercel.app/r/outdent.json",
+        "https://animated-icons-nu.vercel.app/r/owl.json",
+        "https://animated-icons-nu.vercel.app/r/package-check.json",
         "https://animated-icons-nu.vercel.app/r/package-open.json",
+        "https://animated-icons-nu.vercel.app/r/package-x.json",
         "https://animated-icons-nu.vercel.app/r/package.json",
         "https://animated-icons-nu.vercel.app/r/paint-bucket.json",
         "https://animated-icons-nu.vercel.app/r/paint-roller.json",
         "https://animated-icons-nu.vercel.app/r/paintbrush.json",
         "https://animated-icons-nu.vercel.app/r/palette.json",
         "https://animated-icons-nu.vercel.app/r/panda.json",
+        "https://animated-icons-nu.vercel.app/r/panel-bottom.json",
         "https://animated-icons-nu.vercel.app/r/panel-left-close.json",
         "https://animated-icons-nu.vercel.app/r/panel-left-open.json",
         "https://animated-icons-nu.vercel.app/r/panel-left.json",
@@ -522,6 +609,7 @@
         "https://animated-icons-nu.vercel.app/r/pen-tool.json",
         "https://animated-icons-nu.vercel.app/r/pencil-ruler.json",
         "https://animated-icons-nu.vercel.app/r/pencil.json",
+        "https://animated-icons-nu.vercel.app/r/penguin.json",
         "https://animated-icons-nu.vercel.app/r/percent.json",
         "https://animated-icons-nu.vercel.app/r/phone-call.json",
         "https://animated-icons-nu.vercel.app/r/phone-incoming.json",
@@ -536,20 +624,25 @@
         "https://animated-icons-nu.vercel.app/r/pill.json",
         "https://animated-icons-nu.vercel.app/r/pin-off.json",
         "https://animated-icons-nu.vercel.app/r/pin.json",
+        "https://animated-icons-nu.vercel.app/r/pineapple.json",
+        "https://animated-icons-nu.vercel.app/r/ping-pong.json",
         "https://animated-icons-nu.vercel.app/r/pipette.json",
         "https://animated-icons-nu.vercel.app/r/pizza.json",
         "https://animated-icons-nu.vercel.app/r/plane-landing.json",
         "https://animated-icons-nu.vercel.app/r/plane-takeoff.json",
         "https://animated-icons-nu.vercel.app/r/plane.json",
+        "https://animated-icons-nu.vercel.app/r/planet.json",
         "https://animated-icons-nu.vercel.app/r/play.json",
         "https://animated-icons-nu.vercel.app/r/plug.json",
         "https://animated-icons-nu.vercel.app/r/plus.json",
         "https://animated-icons-nu.vercel.app/r/podcast.json",
         "https://animated-icons-nu.vercel.app/r/pointer.json",
         "https://animated-icons-nu.vercel.app/r/popcorn.json",
+        "https://animated-icons-nu.vercel.app/r/potted-plant.json",
         "https://animated-icons-nu.vercel.app/r/pound-sterling.json",
         "https://animated-icons-nu.vercel.app/r/power.json",
         "https://animated-icons-nu.vercel.app/r/presentation.json",
+        "https://animated-icons-nu.vercel.app/r/pretzel.json",
         "https://animated-icons-nu.vercel.app/r/printer.json",
         "https://animated-icons-nu.vercel.app/r/projector.json",
         "https://animated-icons-nu.vercel.app/r/puzzle.json",
@@ -595,9 +688,14 @@
         "https://animated-icons-nu.vercel.app/r/scan-eye.json",
         "https://animated-icons-nu.vercel.app/r/scan-face.json",
         "https://animated-icons-nu.vercel.app/r/scan-heart.json",
+        "https://animated-icons-nu.vercel.app/r/scan-line.json",
+        "https://animated-icons-nu.vercel.app/r/scan-search.json",
+        "https://animated-icons-nu.vercel.app/r/scan-text.json",
         "https://animated-icons-nu.vercel.app/r/scan.json",
         "https://animated-icons-nu.vercel.app/r/school.json",
         "https://animated-icons-nu.vercel.app/r/scissors.json",
+        "https://animated-icons-nu.vercel.app/r/scooter.json",
+        "https://animated-icons-nu.vercel.app/r/search-check.json",
         "https://animated-icons-nu.vercel.app/r/search-x.json",
         "https://animated-icons-nu.vercel.app/r/search.json",
         "https://animated-icons-nu.vercel.app/r/send.json",
@@ -620,6 +718,7 @@
         "https://animated-icons-nu.vercel.app/r/shopping-bag.json",
         "https://animated-icons-nu.vercel.app/r/shopping-basket.json",
         "https://animated-icons-nu.vercel.app/r/shovel.json",
+        "https://animated-icons-nu.vercel.app/r/shower-head.json",
         "https://animated-icons-nu.vercel.app/r/shrink.json",
         "https://animated-icons-nu.vercel.app/r/shrub.json",
         "https://animated-icons-nu.vercel.app/r/shuffle.json",
@@ -634,45 +733,64 @@
         "https://animated-icons-nu.vercel.app/r/skip-forward.json",
         "https://animated-icons-nu.vercel.app/r/skull.json",
         "https://animated-icons-nu.vercel.app/r/sliders.json",
+        "https://animated-icons-nu.vercel.app/r/smartphone-charging.json",
+        "https://animated-icons-nu.vercel.app/r/smartphone-nfc.json",
         "https://animated-icons-nu.vercel.app/r/smartphone.json",
         "https://animated-icons-nu.vercel.app/r/smile-plus.json",
         "https://animated-icons-nu.vercel.app/r/smile.json",
         "https://animated-icons-nu.vercel.app/r/snail.json",
         "https://animated-icons-nu.vercel.app/r/snowflake.json",
+        "https://animated-icons-nu.vercel.app/r/soccer-ball.json",
         "https://animated-icons-nu.vercel.app/r/sofa.json",
         "https://animated-icons-nu.vercel.app/r/soup.json",
         "https://animated-icons-nu.vercel.app/r/spade.json",
         "https://animated-icons-nu.vercel.app/r/sparkles.json",
         "https://animated-icons-nu.vercel.app/r/speaker.json",
+        "https://animated-icons-nu.vercel.app/r/spell-check.json",
+        "https://animated-icons-nu.vercel.app/r/spider.json",
+        "https://animated-icons-nu.vercel.app/r/split.json",
         "https://animated-icons-nu.vercel.app/r/spray-can.json",
         "https://animated-icons-nu.vercel.app/r/sprout.json",
         "https://animated-icons-nu.vercel.app/r/square-check.json",
+        "https://animated-icons-nu.vercel.app/r/square-code.json",
+        "https://animated-icons-nu.vercel.app/r/square-minus.json",
+        "https://animated-icons-nu.vercel.app/r/square-plus.json",
         "https://animated-icons-nu.vercel.app/r/square-x.json",
         "https://animated-icons-nu.vercel.app/r/square.json",
         "https://animated-icons-nu.vercel.app/r/squirrel.json",
         "https://animated-icons-nu.vercel.app/r/stamp.json",
+        "https://animated-icons-nu.vercel.app/r/star-half.json",
+        "https://animated-icons-nu.vercel.app/r/star-off.json",
         "https://animated-icons-nu.vercel.app/r/star.json",
         "https://animated-icons-nu.vercel.app/r/stethoscope.json",
         "https://animated-icons-nu.vercel.app/r/sticker.json",
         "https://animated-icons-nu.vercel.app/r/sticky-note.json",
         "https://animated-icons-nu.vercel.app/r/store.json",
+        "https://animated-icons-nu.vercel.app/r/strawberry.json",
         "https://animated-icons-nu.vercel.app/r/strikethrough.json",
+        "https://animated-icons-nu.vercel.app/r/submarine.json",
+        "https://animated-icons-nu.vercel.app/r/subscript.json",
         "https://animated-icons-nu.vercel.app/r/sun-moon.json",
         "https://animated-icons-nu.vercel.app/r/sun-snow.json",
         "https://animated-icons-nu.vercel.app/r/sun.json",
         "https://animated-icons-nu.vercel.app/r/sunrise.json",
         "https://animated-icons-nu.vercel.app/r/sunset.json",
+        "https://animated-icons-nu.vercel.app/r/superscript.json",
+        "https://animated-icons-nu.vercel.app/r/sushi.json",
         "https://animated-icons-nu.vercel.app/r/swords.json",
         "https://animated-icons-nu.vercel.app/r/syringe.json",
         "https://animated-icons-nu.vercel.app/r/table.json",
         "https://animated-icons-nu.vercel.app/r/tablet.json",
+        "https://animated-icons-nu.vercel.app/r/taco.json",
         "https://animated-icons-nu.vercel.app/r/tag.json",
         "https://animated-icons-nu.vercel.app/r/target.json",
+        "https://animated-icons-nu.vercel.app/r/teapot.json",
         "https://animated-icons-nu.vercel.app/r/telescope.json",
         "https://animated-icons-nu.vercel.app/r/tent-tree.json",
         "https://animated-icons-nu.vercel.app/r/tent.json",
         "https://animated-icons-nu.vercel.app/r/terminal.json",
         "https://animated-icons-nu.vercel.app/r/test-tube.json",
+        "https://animated-icons-nu.vercel.app/r/text-cursor.json",
         "https://animated-icons-nu.vercel.app/r/text-select.json",
         "https://animated-icons-nu.vercel.app/r/thermometer-sun.json",
         "https://animated-icons-nu.vercel.app/r/thermometer.json",
@@ -683,6 +801,8 @@
         "https://animated-icons-nu.vercel.app/r/timer-off.json",
         "https://animated-icons-nu.vercel.app/r/timer.json",
         "https://animated-icons-nu.vercel.app/r/toggle.json",
+        "https://animated-icons-nu.vercel.app/r/toilet.json",
+        "https://animated-icons-nu.vercel.app/r/tooth.json",
         "https://animated-icons-nu.vercel.app/r/tornado.json",
         "https://animated-icons-nu.vercel.app/r/torus.json",
         "https://animated-icons-nu.vercel.app/r/tower-control.json",
@@ -703,26 +823,33 @@
         "https://animated-icons-nu.vercel.app/r/turtle.json",
         "https://animated-icons-nu.vercel.app/r/tv.json",
         "https://animated-icons-nu.vercel.app/r/type.json",
+        "https://animated-icons-nu.vercel.app/r/ufo.json",
         "https://animated-icons-nu.vercel.app/r/umbrella.json",
+        "https://animated-icons-nu.vercel.app/r/underline.json",
         "https://animated-icons-nu.vercel.app/r/undo.json",
         "https://animated-icons-nu.vercel.app/r/university.json",
         "https://animated-icons-nu.vercel.app/r/unplug.json",
         "https://animated-icons-nu.vercel.app/r/upload.json",
         "https://animated-icons-nu.vercel.app/r/usb.json",
         "https://animated-icons-nu.vercel.app/r/user-check.json",
+        "https://animated-icons-nu.vercel.app/r/user-cog.json",
         "https://animated-icons-nu.vercel.app/r/user-lock.json",
         "https://animated-icons-nu.vercel.app/r/user-minus.json",
+        "https://animated-icons-nu.vercel.app/r/user-pen.json",
         "https://animated-icons-nu.vercel.app/r/user-plus.json",
         "https://animated-icons-nu.vercel.app/r/user-search.json",
+        "https://animated-icons-nu.vercel.app/r/user-x.json",
         "https://animated-icons-nu.vercel.app/r/user.json",
         "https://animated-icons-nu.vercel.app/r/users.json",
         "https://animated-icons-nu.vercel.app/r/utensils.json",
         "https://animated-icons-nu.vercel.app/r/utility-pole.json",
+        "https://animated-icons-nu.vercel.app/r/vacuum.json",
         "https://animated-icons-nu.vercel.app/r/variable.json",
         "https://animated-icons-nu.vercel.app/r/vault.json",
         "https://animated-icons-nu.vercel.app/r/video-off.json",
         "https://animated-icons-nu.vercel.app/r/video.json",
         "https://animated-icons-nu.vercel.app/r/voicemail.json",
+        "https://animated-icons-nu.vercel.app/r/volcano.json",
         "https://animated-icons-nu.vercel.app/r/volleyball.json",
         "https://animated-icons-nu.vercel.app/r/volume-x.json",
         "https://animated-icons-nu.vercel.app/r/volume.json",
@@ -734,11 +861,14 @@
         "https://animated-icons-nu.vercel.app/r/warehouse.json",
         "https://animated-icons-nu.vercel.app/r/washing-machine.json",
         "https://animated-icons-nu.vercel.app/r/watch.json",
+        "https://animated-icons-nu.vercel.app/r/watermelon.json",
         "https://animated-icons-nu.vercel.app/r/waves.json",
         "https://animated-icons-nu.vercel.app/r/webcam.json",
         "https://animated-icons-nu.vercel.app/r/webhook.json",
         "https://animated-icons-nu.vercel.app/r/weight.json",
+        "https://animated-icons-nu.vercel.app/r/whale.json",
         "https://animated-icons-nu.vercel.app/r/wheat.json",
+        "https://animated-icons-nu.vercel.app/r/whistle.json",
         "https://animated-icons-nu.vercel.app/r/wifi-off.json",
         "https://animated-icons-nu.vercel.app/r/wifi.json",
         "https://animated-icons-nu.vercel.app/r/wind.json",
@@ -854,7 +984,7 @@
       "name": "alert-triangle",
       "type": "registry:component",
       "title": "Alert Triangle icon",
-      "description": "2 colors: triangle (primary), exclamation mark (accent).",
+      "description": "2 colors: triangle (primary), exclamation mark and warning light (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -863,6 +993,38 @@
           "path": "src/icons/alert-triangle.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/alert-triangle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "align-center",
+      "type": "registry:component",
+      "title": "Align Center icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/align-center.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/align-center.tsx"
+        }
+      ]
+    },
+    {
+      "name": "align-justify",
+      "type": "registry:component",
+      "title": "Align Justify icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/align-justify.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/align-justify.tsx"
         }
       ]
     },
@@ -879,6 +1041,22 @@
           "path": "src/icons/align-left.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/align-left.tsx"
+        }
+      ]
+    },
+    {
+      "name": "align-right",
+      "type": "registry:component",
+      "title": "Align Right icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/align-right.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/align-right.tsx"
         }
       ]
     },
@@ -1075,6 +1253,54 @@
       ]
     },
     {
+      "name": "arrow-down-left",
+      "type": "registry:component",
+      "title": "Arrow Down Left icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/arrow-down-left.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/arrow-down-left.tsx"
+        }
+      ]
+    },
+    {
+      "name": "arrow-down-right",
+      "type": "registry:component",
+      "title": "Arrow Down Right icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/arrow-down-right.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/arrow-down-right.tsx"
+        }
+      ]
+    },
+    {
+      "name": "arrow-down-to-line",
+      "type": "registry:component",
+      "title": "Arrow Down To Line icon",
+      "description": "2 colors: line (primary), arrow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/arrow-down-to-line.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/arrow-down-to-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "arrow-down-up",
       "type": "registry:component",
       "title": "Arrow Down Up icon",
@@ -1103,6 +1329,22 @@
           "path": "src/icons/arrow-down.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/arrow-down.tsx"
+        }
+      ]
+    },
+    {
+      "name": "arrow-left-to-line",
+      "type": "registry:component",
+      "title": "Arrow Left To Line icon",
+      "description": "2 colors: line (primary), arrow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/arrow-left-to-line.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/arrow-left-to-line.tsx"
         }
       ]
     },
@@ -1171,6 +1413,22 @@
       ]
     },
     {
+      "name": "arrow-up-left",
+      "type": "registry:component",
+      "title": "Arrow Up Left icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/arrow-up-left.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/arrow-up-left.tsx"
+        }
+      ]
+    },
+    {
       "name": "arrow-up-right",
       "type": "registry:component",
       "title": "Arrow Up Right icon",
@@ -1183,6 +1441,22 @@
           "path": "src/icons/arrow-up-right.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/arrow-up-right.tsx"
+        }
+      ]
+    },
+    {
+      "name": "arrow-up-to-line",
+      "type": "registry:component",
+      "title": "Arrow Up To Line icon",
+      "description": "2 colors: line (primary), arrow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/arrow-up-to-line.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/arrow-up-to-line.tsx"
         }
       ]
     },
@@ -1247,6 +1521,22 @@
           "path": "src/icons/audio-lines.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/audio-lines.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avocado",
+      "type": "registry:component",
+      "title": "Avocado icon",
+      "description": "2 colors: skin (primary), pit (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/avocado.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/avocado.tsx"
         }
       ]
     },
@@ -1507,10 +1797,42 @@
       ]
     },
     {
+      "name": "baseball",
+      "type": "registry:component",
+      "title": "Baseball icon",
+      "description": "2 colors: ball (primary), stitched seams (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/baseball.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/baseball.tsx"
+        }
+      ]
+    },
+    {
+      "name": "basketball",
+      "type": "registry:component",
+      "title": "Basketball icon",
+      "description": "2 colors: ball (primary), seams (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/basketball.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/basketball.tsx"
+        }
+      ]
+    },
+    {
       "name": "bath",
       "type": "registry:component",
       "title": "Bath icon",
-      "description": "2 colors: tub and tap (primary), water, drip and bubbles (accent).",
+      "description": "2 colors: tub and tap (primary), water, running tap and bubbles (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -1535,6 +1857,54 @@
           "path": "src/icons/battery-charging.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/battery-charging.tsx"
+        }
+      ]
+    },
+    {
+      "name": "battery-full",
+      "type": "registry:component",
+      "title": "Battery Full icon",
+      "description": "2 colors: shell + terminal (primary), charge cells (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/battery-full.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/battery-full.tsx"
+        }
+      ]
+    },
+    {
+      "name": "battery-low",
+      "type": "registry:component",
+      "title": "Battery Low icon",
+      "description": "2 colors: shell + terminal (primary), last charge cell (accent). The cells it lost only exist in motion.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/battery-low.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/battery-low.tsx"
+        }
+      ]
+    },
+    {
+      "name": "battery-warning",
+      "type": "registry:component",
+      "title": "Battery Warning icon",
+      "description": "2 colors: shell + terminal (primary), exclamation mark (accent). Like the bolt of `battery-charging`, the mark stands in a gap in the shell, 2 clear of both halves.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/battery-warning.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/battery-warning.tsx"
         }
       ]
     },
@@ -1587,6 +1957,22 @@
       ]
     },
     {
+      "name": "bee",
+      "type": "registry:component",
+      "title": "Bee icon",
+      "description": "2 colors: body and wings (primary), stripes (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bee.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bee.tsx"
+        }
+      ]
+    },
+    {
       "name": "beer",
       "type": "registry:component",
       "title": "Beer icon",
@@ -1631,6 +2017,22 @@
           "path": "src/icons/bell-off.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/bell-off.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bell-plus",
+      "type": "registry:component",
+      "title": "Bell Plus icon",
+      "description": "2 colors: body (primary), plus and clapper (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bell-plus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bell-plus.tsx"
         }
       ]
     },
@@ -1795,6 +2197,22 @@
       ]
     },
     {
+      "name": "blender",
+      "type": "registry:component",
+      "title": "Blender icon",
+      "description": "2 colors: blender (primary), smoothie (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/blender.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/blender.tsx"
+        }
+      ]
+    },
+    {
       "name": "blocks",
       "type": "registry:component",
       "title": "Blocks icon",
@@ -1807,6 +2225,22 @@
           "path": "src/icons/blocks.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/blocks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bluetooth-searching",
+      "type": "registry:component",
+      "title": "Bluetooth Searching icon",
+      "description": "2 colors: rune (primary), searching signal (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bluetooth-searching.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bluetooth-searching.tsx"
         }
       ]
     },
@@ -1910,7 +2344,7 @@
       "name": "book-open-check",
       "type": "registry:component",
       "title": "Book Open Check icon",
-      "description": "2 colors: pages (primary), spine and check (accent).",
+      "description": "2 colors: pages (primary), spine, check and turning page (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -1935,6 +2369,38 @@
           "path": "src/icons/book-open.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/book-open.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bookmark-check",
+      "type": "registry:component",
+      "title": "Bookmark Check icon",
+      "description": "2 colors: ribbon (primary), tick (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bookmark-check.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bookmark-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bookmark-plus",
+      "type": "registry:component",
+      "title": "Bookmark Plus icon",
+      "description": "2 colors: ribbon (primary), plus (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bookmark-plus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bookmark-plus.tsx"
         }
       ]
     },
@@ -1971,6 +2437,22 @@
       ]
     },
     {
+      "name": "bot-off",
+      "type": "registry:component",
+      "title": "Bot Off icon",
+      "description": "2 colors: bot (primary), slash (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bot-off.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bot-off.tsx"
+        }
+      ]
+    },
+    {
       "name": "bot",
       "type": "registry:component",
       "title": "Bot icon",
@@ -1983,6 +2465,22 @@
           "path": "src/icons/bot.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/bot.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bowling",
+      "type": "registry:component",
+      "title": "Bowling icon",
+      "description": "2 colors: pin (primary), ball and the pin's neck stripe (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bowling.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bowling.tsx"
         }
       ]
     },
@@ -2031,6 +2529,22 @@
           "path": "src/icons/braces.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/braces.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brain-circuit",
+      "type": "registry:component",
+      "title": "Brain Circuit icon",
+      "description": "2 colors: hemisphere (primary), circuit traces and nodes (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/brain-circuit.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/brain-circuit.tsx"
         }
       ]
     },
@@ -2102,7 +2616,7 @@
       "name": "brush",
       "type": "registry:component",
       "title": "Brush icon",
-      "description": "3 colors: handle (primary), ferrule (secondary), bristles and the paint they lay down (accent).",
+      "description": "A flat decorator's brush, bristles down (the slim artist's brush is `paintbrush`). 3 colors: handle (primary), ferrule (secondary), bristles and the paint they lay down (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -2127,6 +2641,22 @@
           "path": "src/icons/bubbles.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/bubbles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bug-off",
+      "type": "registry:component",
+      "title": "Bug Off icon",
+      "description": "2 colors: bug (primary), slash (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/bug-off.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/bug-off.tsx"
         }
       ]
     },
@@ -2207,6 +2737,22 @@
           "path": "src/icons/bus.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/bus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "butterfly",
+      "type": "registry:component",
+      "title": "Butterfly icon",
+      "description": "2 colors: wings (primary), body and antennae (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/butterfly.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/butterfly.tsx"
         }
       ]
     },
@@ -2419,6 +2965,22 @@
       ]
     },
     {
+      "name": "camera-off",
+      "type": "registry:component",
+      "title": "Camera Off icon",
+      "description": "2 colors: camera (primary), slash (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/camera-off.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/camera-off.tsx"
+        }
+      ]
+    },
+    {
       "name": "camera",
       "type": "registry:component",
       "title": "Camera icon",
@@ -2431,6 +2993,22 @@
           "path": "src/icons/camera.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/camera.tsx"
+        }
+      ]
+    },
+    {
+      "name": "candle",
+      "type": "registry:component",
+      "title": "Candle icon",
+      "description": "2 colors: candle and dish (primary), flame, its glow and dripping wax (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/candle.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/candle.tsx"
         }
       ]
     },
@@ -2691,6 +3269,22 @@
       ]
     },
     {
+      "name": "cheese",
+      "type": "registry:component",
+      "title": "Cheese icon",
+      "description": "2 colors: wedge (primary), holes (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/cheese.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/cheese.tsx"
+        }
+      ]
+    },
+    {
       "name": "chef-hat",
       "type": "registry:component",
       "title": "Chef Hat icon",
@@ -2803,6 +3397,38 @@
       ]
     },
     {
+      "name": "chevrons-down",
+      "type": "registry:component",
+      "title": "Chevrons Down icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/chevrons-down.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/chevrons-down.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chevrons-left-right",
+      "type": "registry:component",
+      "title": "Chevrons Left Right icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/chevrons-left-right.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/chevrons-left-right.tsx"
+        }
+      ]
+    },
+    {
       "name": "chevrons-left",
       "type": "registry:component",
       "title": "Chevrons Left icon",
@@ -2851,6 +3477,22 @@
       ]
     },
     {
+      "name": "chevrons-up",
+      "type": "registry:component",
+      "title": "Chevrons Up icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/chevrons-up.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/chevrons-up.tsx"
+        }
+      ]
+    },
+    {
       "name": "church",
       "type": "registry:component",
       "title": "Church icon",
@@ -2879,6 +3521,22 @@
           "path": "src/icons/circle-alert.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/circle-alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "circle-arrow-right",
+      "type": "registry:component",
+      "title": "Circle Arrow Right icon",
+      "description": "2 colors: ring (primary), arrow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/circle-arrow-right.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/circle-arrow-right.tsx"
         }
       ]
     },
@@ -2943,6 +3601,22 @@
           "path": "src/icons/circle-help.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/circle-help.tsx"
+        }
+      ]
+    },
+    {
+      "name": "circle-minus",
+      "type": "registry:component",
+      "title": "Circle Minus icon",
+      "description": "2 colors: ring (primary), minus (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/circle-minus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/circle-minus.tsx"
         }
       ]
     },
@@ -3043,6 +3717,22 @@
       ]
     },
     {
+      "name": "circle-user",
+      "type": "registry:component",
+      "title": "Circle User icon",
+      "description": "2 colors: ring and shoulders (primary), head (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/circle-user.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/circle-user.tsx"
+        }
+      ]
+    },
+    {
       "name": "circle-x",
       "type": "registry:component",
       "title": "Circle X icon",
@@ -3071,6 +3761,22 @@
           "path": "src/icons/circle.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/circle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "circuit-board",
+      "type": "registry:component",
+      "title": "Circuit Board icon",
+      "description": "2 colors: board and traces (primary), solder pads and current (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/circuit-board.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/circuit-board.tsx"
         }
       ]
     },
@@ -3187,6 +3893,22 @@
       ]
     },
     {
+      "name": "cloud-download",
+      "type": "registry:component",
+      "title": "Cloud Download icon",
+      "description": "2 colors: cloud (primary), arrow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/cloud-download.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/cloud-download.tsx"
+        }
+      ]
+    },
+    {
       "name": "cloud-drizzle",
       "type": "registry:component",
       "title": "Cloud Drizzle icon",
@@ -3263,6 +3985,22 @@
           "path": "src/icons/cloud-moon.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/cloud-moon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cloud-off",
+      "type": "registry:component",
+      "title": "Cloud Off icon",
+      "description": "2 colors: cloud (primary), slash (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/cloud-off.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/cloud-off.tsx"
         }
       ]
     },
@@ -3459,6 +4197,22 @@
       ]
     },
     {
+      "name": "comet",
+      "type": "registry:component",
+      "title": "Comet icon",
+      "description": "2 colors: head (primary), core and tail (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/comet.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/comet.tsx"
+        }
+      ]
+    },
+    {
       "name": "command",
       "type": "registry:component",
       "title": "Command icon",
@@ -3619,6 +4373,38 @@
       ]
     },
     {
+      "name": "corn",
+      "type": "registry:component",
+      "title": "Corn icon",
+      "description": "2 colors: cob (primary), husk and popcorn (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/corn.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/corn.tsx"
+        }
+      ]
+    },
+    {
+      "name": "corner-down-left",
+      "type": "registry:component",
+      "title": "Corner Down Left icon",
+      "description": "1 color: an arrow that runs down from its tail, turns the corner and points left.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/corner-down-left.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/corner-down-left.tsx"
+        }
+      ]
+    },
+    {
       "name": "corner-down-right",
       "type": "registry:component",
       "title": "Corner Down Right icon",
@@ -3651,6 +4437,22 @@
       ]
     },
     {
+      "name": "corner-up-left",
+      "type": "registry:component",
+      "title": "Corner Up Left icon",
+      "description": "1 color: an arrow that runs up from its tail, turns the corner and points left.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/corner-up-left.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/corner-up-left.tsx"
+        }
+      ]
+    },
+    {
       "name": "cpu",
       "type": "registry:component",
       "title": "Cpu icon",
@@ -3663,6 +4465,22 @@
           "path": "src/icons/cpu.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/cpu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crab",
+      "type": "registry:component",
+      "title": "Crab icon",
+      "description": "2 colors: body, eyes and legs (primary), claws (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/crab.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/crab.tsx"
         }
       ]
     },
@@ -3779,6 +4597,22 @@
       ]
     },
     {
+      "name": "cupcake",
+      "type": "registry:component",
+      "title": "Cupcake icon",
+      "description": "2 colors: case and frosting (primary), cherry and sprinkles (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/cupcake.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/cupcake.tsx"
+        }
+      ]
+    },
+    {
       "name": "currency",
       "type": "registry:component",
       "title": "Currency icon",
@@ -3807,6 +4641,22 @@
           "path": "src/icons/cylinder.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/cylinder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "database-backup",
+      "type": "registry:component",
+      "title": "Database Backup icon",
+      "description": "2 colors: drum (primary), restore arrow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/database-backup.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/database-backup.tsx"
         }
       ]
     },
@@ -3958,7 +4808,7 @@
       "name": "dollar",
       "type": "registry:component",
       "title": "Dollar icon",
-      "description": "1 color: dollar sign (primary).",
+      "description": "2 colors: S (primary), the bar through it (accent), like the other currency signs.",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -3967,6 +4817,22 @@
           "path": "src/icons/dollar.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/dollar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "donut",
+      "type": "registry:component",
+      "title": "Donut icon",
+      "description": "2 colors: ring (primary), sprinkles (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/donut.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/donut.tsx"
         }
       ]
     },
@@ -4054,7 +4920,7 @@
       "name": "droplet",
       "type": "registry:component",
       "title": "Droplet icon",
-      "description": "2 colors: drop (primary), shine and splash (accent).",
+      "description": "2 colors: drop (primary), shine, splash and ripples (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -4079,6 +4945,22 @@
           "path": "src/icons/drum.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/drum.tsx"
+        }
+      ]
+    },
+    {
+      "name": "duck",
+      "type": "registry:component",
+      "title": "Duck icon",
+      "description": "2 colors: body and eye (primary), beak and wing (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/duck.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/duck.tsx"
         }
       ]
     },
@@ -4163,6 +5045,38 @@
       ]
     },
     {
+      "name": "eggplant",
+      "type": "registry:component",
+      "title": "Eggplant icon",
+      "description": "2 colors: fruit (primary), cap and stem (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/eggplant.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/eggplant.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elephant",
+      "type": "registry:component",
+      "title": "Elephant icon",
+      "description": "2 colors: head and ears (primary), trunk and water (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/elephant.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/elephant.tsx"
+        }
+      ]
+    },
+    {
       "name": "ellipsis-vertical",
       "type": "registry:component",
       "title": "Ellipsis Vertical icon",
@@ -4223,6 +5137,22 @@
           "path": "src/icons/eraser.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/eraser.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ethernet-port",
+      "type": "registry:component",
+      "title": "Ethernet Port icon",
+      "description": "2 colors: jack (primary), contacts and plug (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/ethernet-port.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/ethernet-port.tsx"
         }
       ]
     },
@@ -4451,6 +5381,22 @@
       ]
     },
     {
+      "name": "file-check",
+      "type": "registry:component",
+      "title": "File Check icon",
+      "description": "2 colors: page (primary), check (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/file-check.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/file-check.tsx"
+        }
+      ]
+    },
+    {
       "name": "file-code",
       "type": "registry:component",
       "title": "File Code icon",
@@ -4495,6 +5441,38 @@
           "path": "src/icons/file-image.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/file-image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-lock",
+      "type": "registry:component",
+      "title": "File Lock icon",
+      "description": "2 colors: page (primary), padlock (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/file-lock.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/file-lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-minus",
+      "type": "registry:component",
+      "title": "File Minus icon",
+      "description": "2 colors: page (primary), minus (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/file-minus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/file-minus.tsx"
         }
       ]
     },
@@ -4550,7 +5528,7 @@
       "name": "file-spreadsheet",
       "type": "registry:component",
       "title": "File Spreadsheet icon",
-      "description": "2 colors: page (primary), cells (accent).",
+      "description": "2 colors: page (primary), header and cells (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -4614,7 +5592,7 @@
       "name": "file-warning",
       "type": "registry:component",
       "title": "File Warning icon",
-      "description": "2 colors: page (primary), exclamation mark (accent).",
+      "description": "2 colors: page (primary), exclamation mark and warning light (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -4623,6 +5601,22 @@
           "path": "src/icons/file-warning.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/file-warning.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-x",
+      "type": "registry:component",
+      "title": "File X icon",
+      "description": "2 colors: page (primary), cross (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/file-x.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/file-x.tsx"
         }
       ]
     },
@@ -4867,6 +5861,38 @@
       ]
     },
     {
+      "name": "folder-lock",
+      "type": "registry:component",
+      "title": "Folder Lock icon",
+      "description": "2 colors: folder (primary), padlock (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/folder-lock.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/folder-lock.tsx"
+        }
+      ]
+    },
+    {
+      "name": "folder-minus",
+      "type": "registry:component",
+      "title": "Folder Minus icon",
+      "description": "2 colors: folder (primary), minus (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/folder-minus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/folder-minus.tsx"
+        }
+      ]
+    },
+    {
       "name": "folder-open",
       "type": "registry:component",
       "title": "Folder Open icon",
@@ -4947,6 +5973,22 @@
       ]
     },
     {
+      "name": "folder-x",
+      "type": "registry:component",
+      "title": "Folder X icon",
+      "description": "2 colors: folder (primary), cross (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/folder-x.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/folder-x.tsx"
+        }
+      ]
+    },
+    {
       "name": "folder",
       "type": "registry:component",
       "title": "Folder icon",
@@ -4995,6 +6037,22 @@
       ]
     },
     {
+      "name": "fox",
+      "type": "registry:component",
+      "title": "Fox icon",
+      "description": "2 colors: head, eyes and nose (primary), cheeks (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/fox.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/fox.tsx"
+        }
+      ]
+    },
+    {
       "name": "frame",
       "type": "registry:component",
       "title": "Frame icon",
@@ -5007,6 +6065,22 @@
           "path": "src/icons/frame.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "frog",
+      "type": "registry:component",
+      "title": "Frog icon",
+      "description": "2 colors: head (primary), eyes and mouth (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/frog.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/frog.tsx"
         }
       ]
     },
@@ -5142,7 +6216,7 @@
       "name": "git-commit",
       "type": "registry:component",
       "title": "Git Commit icon",
-      "description": "1 color. The solid core only exists in motion.",
+      "description": "2 colors: line (primary), commit (accent). The solid core and the next commit only exist in motion.",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -5203,6 +6277,22 @@
       ]
     },
     {
+      "name": "git-pull-request-closed",
+      "type": "registry:component",
+      "title": "Git Pull Request Closed icon",
+      "description": "2 colors: trunk and its head commit (primary), closed branch, its tip and cross (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/git-pull-request-closed.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/git-pull-request-closed.tsx"
+        }
+      ]
+    },
+    {
       "name": "git-pull-request",
       "type": "registry:component",
       "title": "Git Pull Request icon",
@@ -5251,6 +6341,38 @@
       ]
     },
     {
+      "name": "golf",
+      "type": "registry:component",
+      "title": "Golf icon",
+      "description": "2 colors: flagstick and hole (primary), pennant and ball (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/golf.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/golf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "gpu",
+      "type": "registry:component",
+      "title": "Gpu icon",
+      "description": "2 colors: card, bracket and contacts (primary), fans (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/gpu.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/gpu.tsx"
+        }
+      ]
+    },
+    {
       "name": "graduation-cap",
       "type": "registry:component",
       "title": "Graduation Cap icon",
@@ -5283,6 +6405,22 @@
       ]
     },
     {
+      "name": "grip-horizontal",
+      "type": "registry:component",
+      "title": "Grip Horizontal icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/grip-horizontal.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/grip-horizontal.tsx"
+        }
+      ]
+    },
+    {
       "name": "grip-vertical",
       "type": "registry:component",
       "title": "Grip Vertical icon",
@@ -5311,6 +6449,22 @@
           "path": "src/icons/guitar.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/guitar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hamburger",
+      "type": "registry:component",
+      "title": "Hamburger icon",
+      "description": "2 colors: bun (primary), patty, cheese and sesame (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/hamburger.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/hamburger.tsx"
         }
       ]
     },
@@ -5491,6 +6645,22 @@
       ]
     },
     {
+      "name": "hdmi-port",
+      "type": "registry:component",
+      "title": "Hdmi Port icon",
+      "description": "2 colors: socket (primary), contact tongue and picture glow (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/hdmi-port.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/hdmi-port.tsx"
+        }
+      ]
+    },
+    {
       "name": "heading-1",
       "type": "registry:component",
       "title": "Heading 1 icon",
@@ -5539,6 +6709,22 @@
       ]
     },
     {
+      "name": "heading",
+      "type": "registry:component",
+      "title": "Heading icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/heading.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/heading.tsx"
+        }
+      ]
+    },
+    {
       "name": "headphones",
       "type": "registry:component",
       "title": "Headphones icon",
@@ -5571,6 +6757,22 @@
       ]
     },
     {
+      "name": "heart-crack",
+      "type": "registry:component",
+      "title": "Heart Crack icon",
+      "description": "2 colors: heart (primary), crack (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/heart-crack.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/heart-crack.tsx"
+        }
+      ]
+    },
+    {
       "name": "heart-handshake",
       "type": "registry:component",
       "title": "Heart Handshake icon",
@@ -5583,6 +6785,22 @@
           "path": "src/icons/heart-handshake.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/heart-handshake.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heart-off",
+      "type": "registry:component",
+      "title": "Heart Off icon",
+      "description": "2 colors: heart (primary), slash (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/heart-off.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/heart-off.tsx"
         }
       ]
     },
@@ -5619,10 +6837,26 @@
       ]
     },
     {
+      "name": "helicopter",
+      "type": "registry:component",
+      "title": "Helicopter icon",
+      "description": "2 colors: airframe (primary), rotors (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/helicopter.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/helicopter.tsx"
+        }
+      ]
+    },
+    {
       "name": "hexagon",
       "type": "registry:component",
       "title": "Hexagon icon",
-      "description": "2 colors: tile (primary), inner hexagon (accent).",
+      "description": "2 colors: tile (primary), raised core (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -5695,6 +6929,38 @@
           "path": "src/icons/hospital.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/hospital.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hot-air-balloon",
+      "type": "registry:component",
+      "title": "Hot Air Balloon icon",
+      "description": "2 colors: envelope and basket (primary), gore and burner flame (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/hot-air-balloon.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/hot-air-balloon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hotdog",
+      "type": "registry:component",
+      "title": "Hotdog icon",
+      "description": "2 colors: bun and sausage (primary), mustard (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/hotdog.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/hotdog.tsx"
         }
       ]
     },
@@ -5843,6 +7109,22 @@
       ]
     },
     {
+      "name": "indent",
+      "type": "registry:component",
+      "title": "Indent icon",
+      "description": "2 colors: text lines (primary), chevron (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/indent.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/indent.tsx"
+        }
+      ]
+    },
+    {
       "name": "indian-rupee",
       "type": "registry:component",
       "title": "Indian Rupee icon",
@@ -5875,6 +7157,22 @@
       ]
     },
     {
+      "name": "island",
+      "type": "registry:component",
+      "title": "Island icon",
+      "description": "2 colors: island and palm (primary), sun and sea (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/island.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/island.tsx"
+        }
+      ]
+    },
+    {
       "name": "italic",
       "type": "registry:component",
       "title": "Italic icon",
@@ -5903,6 +7201,22 @@
           "path": "src/icons/japanese-yen.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/japanese-yen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "jellyfish",
+      "type": "registry:component",
+      "title": "Jellyfish icon",
+      "description": "2 colors: bell (primary), tentacles and sparks (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/jellyfish.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/jellyfish.tsx"
         }
       ]
     },
@@ -5983,6 +7297,22 @@
           "path": "src/icons/keyboard.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/keyboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ladybug",
+      "type": "registry:component",
+      "title": "Ladybug icon",
+      "description": "2 colors: shell, head and legs (primary), spots and hind wings (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/ladybug.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/ladybug.tsx"
         }
       ]
     },
@@ -6115,6 +7445,22 @@
       ]
     },
     {
+      "name": "layout-dashboard",
+      "type": "registry:component",
+      "title": "Layout Dashboard icon",
+      "description": "2 colors: tiles (primary), the lead tile (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/layout-dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/layout-dashboard.tsx"
+        }
+      ]
+    },
+    {
       "name": "layout-grid",
       "type": "registry:component",
       "title": "Layout Grid icon",
@@ -6195,6 +7541,22 @@
       ]
     },
     {
+      "name": "lemon",
+      "type": "registry:component",
+      "title": "Lemon icon",
+      "description": "2 colors: lemon (primary), leaf and juice (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/lemon.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/lemon.tsx"
+        }
+      ]
+    },
+    {
       "name": "library",
       "type": "registry:component",
       "title": "Library icon",
@@ -6230,7 +7592,7 @@
       "name": "lightbulb",
       "type": "registry:component",
       "title": "Lightbulb icon",
-      "description": "2 colors: bulb (primary), light rays (accent).",
+      "description": "2 colors: bulb (primary), filament and light rays (accent). The rays only exist in motion.",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -6383,6 +7745,22 @@
           "path": "src/icons/list.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loader-circle",
+      "type": "registry:component",
+      "title": "Loader Circle icon",
+      "description": "1 color. Loops forever with no rest by default, like `loader`: a loader that waits for hover is useless.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/loader-circle.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/loader-circle.tsx"
         }
       ]
     },
@@ -6659,6 +8037,22 @@
       ]
     },
     {
+      "name": "martini",
+      "type": "registry:component",
+      "title": "Martini icon",
+      "description": "2 colors: glass (primary), olive on its pick (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/martini.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/martini.tsx"
+        }
+      ]
+    },
+    {
       "name": "maximize",
       "type": "registry:component",
       "title": "Maximize icon",
@@ -6886,7 +8280,7 @@
       "name": "microwave",
       "type": "registry:component",
       "title": "Microwave icon",
-      "description": "2 colors: oven and door (primary), dish and buttons (accent).",
+      "description": "2 colors: oven and door (primary), dish, steam and buttons (accent). The steam only exists in motion.",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -6947,6 +8341,22 @@
       ]
     },
     {
+      "name": "monitor-check",
+      "type": "registry:component",
+      "title": "Monitor Check icon",
+      "description": "2 colors: screen + stand (primary), tick and screen glow (accent). The glow only exists in motion.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/monitor-check.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/monitor-check.tsx"
+        }
+      ]
+    },
+    {
       "name": "monitor-speaker",
       "type": "registry:component",
       "title": "Monitor Speaker icon",
@@ -6998,7 +8408,7 @@
       "name": "moon",
       "type": "registry:component",
       "title": "Moon icon",
-      "description": "2 colors: moon (primary), stars (accent).",
+      "description": "2 colors: moon (primary), the stars that come out as it twinkles (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -7103,6 +8513,22 @@
           "path": "src/icons/move.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/move.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mushroom",
+      "type": "registry:component",
+      "title": "Mushroom icon",
+      "description": "2 colors: cap and stalk (primary), spots and spores (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/mushroom.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/mushroom.tsx"
         }
       ]
     },
@@ -7251,6 +8677,22 @@
       ]
     },
     {
+      "name": "octopus",
+      "type": "registry:component",
+      "title": "Octopus icon",
+      "description": "2 colors: head and eyes (primary), arms (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/octopus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/octopus.tsx"
+        }
+      ]
+    },
+    {
       "name": "orbit",
       "type": "registry:component",
       "title": "Orbit icon",
@@ -7283,6 +8725,54 @@
       ]
     },
     {
+      "name": "outdent",
+      "type": "registry:component",
+      "title": "Outdent icon",
+      "description": "2 colors: text lines (primary), chevron (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/outdent.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/outdent.tsx"
+        }
+      ]
+    },
+    {
+      "name": "owl",
+      "type": "registry:component",
+      "title": "Owl icon",
+      "description": "2 colors: head and body (primary), eyes and beak (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/owl.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/owl.tsx"
+        }
+      ]
+    },
+    {
+      "name": "package-check",
+      "type": "registry:component",
+      "title": "Package Check icon",
+      "description": "2 colors: box and its tape (primary), check (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/package-check.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/package-check.tsx"
+        }
+      ]
+    },
+    {
       "name": "package-open",
       "type": "registry:component",
       "title": "Package Open icon",
@@ -7295,6 +8785,22 @@
           "path": "src/icons/package-open.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/package-open.tsx"
+        }
+      ]
+    },
+    {
+      "name": "package-x",
+      "type": "registry:component",
+      "title": "Package X icon",
+      "description": "2 colors: box and its tape (primary), cross (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/package-x.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/package-x.tsx"
         }
       ]
     },
@@ -7391,6 +8897,22 @@
           "path": "src/icons/panda.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/panda.tsx"
+        }
+      ]
+    },
+    {
+      "name": "panel-bottom",
+      "type": "registry:component",
+      "title": "Panel Bottom icon",
+      "description": "2 colors: window frame (primary), panel edge (accent). `panel-right` turned on its side.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/panel-bottom.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/panel-bottom.tsx"
         }
       ]
     },
@@ -7635,6 +9157,22 @@
       ]
     },
     {
+      "name": "penguin",
+      "type": "registry:component",
+      "title": "Penguin icon",
+      "description": "2 colors: body, flippers and eyes (primary), beak and feet (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/penguin.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/penguin.tsx"
+        }
+      ]
+    },
+    {
       "name": "percent",
       "type": "registry:component",
       "title": "Percent icon",
@@ -7859,10 +9397,42 @@
       ]
     },
     {
+      "name": "pineapple",
+      "type": "registry:component",
+      "title": "Pineapple icon",
+      "description": "2 colors: fruit (primary), leaf crown (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/pineapple.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/pineapple.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ping-pong",
+      "type": "registry:component",
+      "title": "Ping Pong icon",
+      "description": "2 colors: paddle (primary), rubber's edge and ball (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/ping-pong.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/ping-pong.tsx"
+        }
+      ]
+    },
+    {
       "name": "pipette",
       "type": "registry:component",
       "title": "Pipette icon",
-      "description": "2 colors: tube + collar (primary), bulb (accent).",
+      "description": "2 colors: tube + collar (primary), bulb and the colour it draws up (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -7935,6 +9505,22 @@
           "path": "src/icons/plane.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/plane.tsx"
+        }
+      ]
+    },
+    {
+      "name": "planet",
+      "type": "registry:component",
+      "title": "Planet icon",
+      "description": "2 colors: planet (primary), ring and moon (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/planet.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/planet.tsx"
         }
       ]
     },
@@ -8035,6 +9621,22 @@
       ]
     },
     {
+      "name": "potted-plant",
+      "type": "registry:component",
+      "title": "Potted Plant icon",
+      "description": "2 colors: pot (primary), leaves and water (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/potted-plant.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/potted-plant.tsx"
+        }
+      ]
+    },
+    {
       "name": "pound-sterling",
       "type": "registry:component",
       "title": "Pound Sterling icon",
@@ -8079,6 +9681,22 @@
           "path": "src/icons/presentation.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/presentation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pretzel",
+      "type": "registry:component",
+      "title": "Pretzel icon",
+      "description": "2 colors: rope of dough (primary), its two crossed ends and the salt (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/pretzel.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/pretzel.tsx"
         }
       ]
     },
@@ -8198,7 +9816,7 @@
       "name": "radar",
       "type": "registry:component",
       "title": "Radar icon",
-      "description": "2 colors: scope (primary), sweep, trail and echoes (accent).",
+      "description": "2 colors: scope and range ring (primary), sweep, trail and echoes (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -8326,7 +9944,7 @@
       "name": "receipt",
       "type": "registry:component",
       "title": "Receipt icon",
-      "description": "2 colors: paper (primary), printed lines (accent).",
+      "description": "2 colors: paper (primary), dollar sign (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -8803,6 +10421,54 @@
       ]
     },
     {
+      "name": "scan-line",
+      "type": "registry:component",
+      "title": "Scan Line icon",
+      "description": "2 colors: viewfinder (primary), scan line and its glow (accent). The glow only exists in motion.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/scan-line.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/scan-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scan-search",
+      "type": "registry:component",
+      "title": "Scan Search icon",
+      "description": "2 colors: viewfinder (primary), magnifier (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/scan-search.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/scan-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scan-text",
+      "type": "registry:component",
+      "title": "Scan Text icon",
+      "description": "2 colors: viewfinder (primary), text and reading glow (accent). The glow only exists in motion.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/scan-text.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/scan-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "scan",
       "type": "registry:component",
       "title": "Scan icon",
@@ -8847,6 +10513,38 @@
           "path": "src/icons/scissors.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/scissors.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scooter",
+      "type": "registry:component",
+      "title": "Scooter icon",
+      "description": "2 colors: frame (primary), wheels and speed lines (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/scooter.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/scooter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "search-check",
+      "type": "registry:component",
+      "title": "Search Check icon",
+      "description": "2 colors: lens and handle (primary), tick (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/search-check.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/search-check.tsx"
         }
       ]
     },
@@ -9094,7 +10792,7 @@
       "name": "shield",
       "type": "registry:component",
       "title": "Shield icon",
-      "description": "2 colors: shield (primary), centre line and shine (accent).",
+      "description": "2 colors: shield (primary), the gleam on its face (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -9199,6 +10897,22 @@
           "path": "src/icons/shovel.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/shovel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shower-head",
+      "type": "registry:component",
+      "title": "Shower Head icon",
+      "description": "2 colors: pipe and head (primary), water (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/shower-head.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/shower-head.tsx"
         }
       ]
     },
@@ -9427,6 +11141,38 @@
       ]
     },
     {
+      "name": "smartphone-charging",
+      "type": "registry:component",
+      "title": "Smartphone Charging icon",
+      "description": "2 colors: phone (primary), bolt and charge level (accent). The level only exists in motion.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/smartphone-charging.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/smartphone-charging.tsx"
+        }
+      ]
+    },
+    {
+      "name": "smartphone-nfc",
+      "type": "registry:component",
+      "title": "Smartphone Nfc icon",
+      "description": "2 colors: phone (primary), waves and approval tick (accent). The tick only exists in motion.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/smartphone-nfc.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/smartphone-nfc.tsx"
+        }
+      ]
+    },
+    {
       "name": "smartphone",
       "type": "registry:component",
       "title": "Smartphone icon",
@@ -9503,6 +11249,22 @@
           "path": "src/icons/snowflake.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/snowflake.tsx"
+        }
+      ]
+    },
+    {
+      "name": "soccer-ball",
+      "type": "registry:component",
+      "title": "Soccer Ball icon",
+      "description": "2 colors: ball, seams and edge patches (primary), pentagon (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/soccer-ball.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/soccer-ball.tsx"
         }
       ]
     },
@@ -9587,6 +11349,54 @@
       ]
     },
     {
+      "name": "spell-check",
+      "type": "registry:component",
+      "title": "Spell Check icon",
+      "description": "2 colors: letter (primary), tick and the squiggle it clears (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/spell-check.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/spell-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spider",
+      "type": "registry:component",
+      "title": "Spider icon",
+      "description": "2 colors: body and thread (primary), legs (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/spider.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/spider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "type": "registry:component",
+      "title": "Split icon",
+      "description": "2 colors: stem + left arrow (primary), the arrow that splits off to the right (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/split.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/split.tsx"
+        }
+      ]
+    },
+    {
       "name": "spray-can",
       "type": "registry:component",
       "title": "Spray Can icon",
@@ -9631,6 +11441,54 @@
           "path": "src/icons/square-check.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/square-check.tsx"
+        }
+      ]
+    },
+    {
+      "name": "square-code",
+      "type": "registry:component",
+      "title": "Square Code icon",
+      "description": "2 colors: box (primary), code brackets (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/square-code.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/square-code.tsx"
+        }
+      ]
+    },
+    {
+      "name": "square-minus",
+      "type": "registry:component",
+      "title": "Square Minus icon",
+      "description": "2 colors: box (primary), minus (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/square-minus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/square-minus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "square-plus",
+      "type": "registry:component",
+      "title": "Square Plus icon",
+      "description": "2 colors: box (primary), plus (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/square-plus.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/square-plus.tsx"
         }
       ]
     },
@@ -9695,6 +11553,38 @@
           "path": "src/icons/stamp.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/stamp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-half",
+      "type": "registry:component",
+      "title": "Star Half icon",
+      "description": "2 colors: outline (primary), left half (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/star-half.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/star-half.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-off",
+      "type": "registry:component",
+      "title": "Star Off icon",
+      "description": "2 colors: star (primary), slash (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/star-off.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/star-off.tsx"
         }
       ]
     },
@@ -9779,6 +11669,22 @@
       ]
     },
     {
+      "name": "strawberry",
+      "type": "registry:component",
+      "title": "Strawberry icon",
+      "description": "2 colors: berry and seeds (primary), leafy crown (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/strawberry.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/strawberry.tsx"
+        }
+      ]
+    },
+    {
       "name": "strikethrough",
       "type": "registry:component",
       "title": "Strikethrough icon",
@@ -9791,6 +11697,38 @@
           "path": "src/icons/strikethrough.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/strikethrough.tsx"
+        }
+      ]
+    },
+    {
+      "name": "submarine",
+      "type": "registry:component",
+      "title": "Submarine icon",
+      "description": "2 colors: hull and tower (primary), periscope, portholes, propeller and bubbles (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/submarine.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/submarine.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subscript",
+      "type": "registry:component",
+      "title": "Subscript icon",
+      "description": "2 colors: base letter (primary), lowered numeral (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/subscript.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/subscript.tsx"
         }
       ]
     },
@@ -9875,6 +11813,38 @@
       ]
     },
     {
+      "name": "superscript",
+      "type": "registry:component",
+      "title": "Superscript icon",
+      "description": "2 colors: base letter (primary), raised numeral (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/superscript.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/superscript.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sushi",
+      "type": "registry:component",
+      "title": "Sushi icon",
+      "description": "2 colors: rice (primary), slice of salmon (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/sushi.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/sushi.tsx"
+        }
+      ]
+    },
+    {
       "name": "swords",
       "type": "registry:component",
       "title": "Swords icon",
@@ -9939,6 +11909,22 @@
       ]
     },
     {
+      "name": "taco",
+      "type": "registry:component",
+      "title": "Taco icon",
+      "description": "2 colors: shell (primary), filling and crumbs (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/taco.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/taco.tsx"
+        }
+      ]
+    },
+    {
       "name": "tag",
       "type": "registry:component",
       "title": "Tag icon",
@@ -9967,6 +11953,22 @@
           "path": "src/icons/target.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/target.tsx"
+        }
+      ]
+    },
+    {
+      "name": "teapot",
+      "type": "registry:component",
+      "title": "Teapot icon",
+      "description": "2 colors: pot (primary), lid, tea and steam (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/teapot.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/teapot.tsx"
         }
       ]
     },
@@ -10047,6 +12049,22 @@
           "path": "src/icons/test-tube.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/test-tube.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-cursor",
+      "type": "registry:component",
+      "title": "Text Cursor icon",
+      "description": "1 color.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/text-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/text-cursor.tsx"
         }
       ]
     },
@@ -10211,6 +12229,38 @@
       ]
     },
     {
+      "name": "toilet",
+      "type": "registry:component",
+      "title": "Toilet icon",
+      "description": "2 colors: tank and bowl (primary), lid, flush button and water (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/toilet.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/toilet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooth",
+      "type": "registry:component",
+      "title": "Tooth icon",
+      "description": "2 colors: tooth (primary), gleam, toothbrush and foam (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/tooth.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/tooth.tsx"
+        }
+      ]
+    },
+    {
       "name": "tornado",
       "type": "registry:component",
       "title": "Tornado icon",
@@ -10326,7 +12376,7 @@
       "name": "train",
       "type": "registry:component",
       "title": "Train icon",
-      "description": "2 colors: locomotive (primary), headlights and beams (accent).",
+      "description": "2 colors: locomotive (primary), headlights, beams and lit windscreen (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -10531,6 +12581,22 @@
       ]
     },
     {
+      "name": "ufo",
+      "type": "registry:component",
+      "title": "Ufo icon",
+      "description": "2 colors: saucer and cargo (primary), lights and beam (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/ufo.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/ufo.tsx"
+        }
+      ]
+    },
+    {
       "name": "umbrella",
       "type": "registry:component",
       "title": "Umbrella icon",
@@ -10543,6 +12609,22 @@
           "path": "src/icons/umbrella.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/umbrella.tsx"
+        }
+      ]
+    },
+    {
+      "name": "underline",
+      "type": "registry:component",
+      "title": "Underline icon",
+      "description": "2 colors: letter (primary), the line under it (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/underline.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/underline.tsx"
         }
       ]
     },
@@ -10643,6 +12725,22 @@
       ]
     },
     {
+      "name": "user-cog",
+      "type": "registry:component",
+      "title": "User Cog icon",
+      "description": "2 colors: user (primary), cog (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/user-cog.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/user-cog.tsx"
+        }
+      ]
+    },
+    {
       "name": "user-lock",
       "type": "registry:component",
       "title": "User Lock icon",
@@ -10675,6 +12773,22 @@
       ]
     },
     {
+      "name": "user-pen",
+      "type": "registry:component",
+      "title": "User Pen icon",
+      "description": "2 colors: user (primary), pen (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/user-pen.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/user-pen.tsx"
+        }
+      ]
+    },
+    {
       "name": "user-plus",
       "type": "registry:component",
       "title": "User Plus icon",
@@ -10703,6 +12817,22 @@
           "path": "src/icons/user-search.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/user-search.tsx"
+        }
+      ]
+    },
+    {
+      "name": "user-x",
+      "type": "registry:component",
+      "title": "User X icon",
+      "description": "2 colors: user (primary), cross (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/user-x.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/user-x.tsx"
         }
       ]
     },
@@ -10767,6 +12897,22 @@
           "path": "src/icons/utility-pole.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/utility-pole.tsx"
+        }
+      ]
+    },
+    {
+      "name": "vacuum",
+      "type": "registry:component",
+      "title": "Vacuum icon",
+      "description": "2 colors: canister, hose and wand (primary), nozzle, wheel and dust (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/vacuum.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/vacuum.tsx"
         }
       ]
     },
@@ -10847,6 +12993,22 @@
           "path": "src/icons/voicemail.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/voicemail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "volcano",
+      "type": "registry:component",
+      "title": "Volcano icon",
+      "description": "2 colors: mountain, rocks and smoke (primary), lava (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/volcano.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/volcano.tsx"
         }
       ]
     },
@@ -10966,7 +13128,7 @@
       "name": "wand",
       "type": "registry:component",
       "title": "Wand icon",
-      "description": "3 colors: stick (primary), tip (secondary), sparkles (accent).",
+      "description": "3 colors: stick (primary), tip (secondary), rays (accent).",
       "registryDependencies": [
         "https://animated-icons-nu.vercel.app/r/animated-icons.json"
       ],
@@ -11023,6 +13185,22 @@
           "path": "src/icons/watch.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/watch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "watermelon",
+      "type": "registry:component",
+      "title": "Watermelon icon",
+      "description": "Watermelon animated icon.",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/watermelon.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/watermelon.tsx"
         }
       ]
     },
@@ -11091,6 +13269,22 @@
       ]
     },
     {
+      "name": "whale",
+      "type": "registry:component",
+      "title": "Whale icon",
+      "description": "2 colors: body and eye (primary), spout and tail fluke (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/whale.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/whale.tsx"
+        }
+      ]
+    },
+    {
       "name": "wheat",
       "type": "registry:component",
       "title": "Wheat icon",
@@ -11103,6 +13297,22 @@
           "path": "src/icons/wheat.tsx",
           "type": "registry:component",
           "target": "components/animated-icons/icons/wheat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "whistle",
+      "type": "registry:component",
+      "title": "Whistle icon",
+      "description": "2 colors: whistle (primary), pea and blast lines (accent).",
+      "registryDependencies": [
+        "https://animated-icons-nu.vercel.app/r/animated-icons.json"
+      ],
+      "files": [
+        {
+          "path": "src/icons/whistle.tsx",
+          "type": "registry:component",
+          "target": "components/animated-icons/icons/whistle.tsx"
         }
       ]
     },

@@ -52,16 +52,16 @@ export const Guitar = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // a rock-star jump: it crouches, leaps with a stretch and a tilt of the neck, and lands with a squash
+    // a rock-star jump: it crouches, leaps up and away with a tilt of the neck, and lands with a squash
     jump: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=jump]",
           {
-            y: [0, 0.5, -3, 0, 0],
-            scaleY: [1, 0.88, 1.08, 0.86, 1],
-            scaleX: [1, 1.06, 0.95, 1.08, 1],
+            y: [0, 0.5, -2.5, 0, 0],
+            scaleY: [1, 0.84, 0.9, 0.84, 1],
+            scaleX: [1, 1.02, 0.84, 1.02, 1],
             rotate: [0, 0, -10, 0, 0],
           },
           { duration: seconds, times: [0, 0.15, 0.5, 0.78, 1], ease: ["easeOut", "easeOut", "easeIn", ease.overshoot] },

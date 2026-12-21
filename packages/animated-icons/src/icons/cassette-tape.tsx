@@ -63,14 +63,14 @@ export const CassetteTape = createAnimatedIcon({
           ),
         ]),
     },
-    // held up to the camera: it comes toward you, tipping, then drops back into place
+    // held up to the camera: it draws back, tipping, then comes toward you until it fills the frame, and settles
     pop: {
-      duration: 800,
+      duration: 900,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=cassette]",
-          { scale: [1, 1.3, 1], y: [0, -1.5, 0], rotate: [0, -8, 0] },
-          { duration: seconds, times: [0, 0.4, 1], ease: ["easeOut", ease.overshoot] },
+          { scale: [1, 0.72, 1.06, 0.97, 1], rotate: [0, 8, -3, 1, 0] },
+          { duration: seconds, times: [0, 0.32, 0.62, 0.82, 1], ease: "easeInOut" },
         ),
     },
   },

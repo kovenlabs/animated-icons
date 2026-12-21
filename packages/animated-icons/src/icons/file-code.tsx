@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "file-code": "spread" | "type"
+    "file-code": "spread" | "type" | "run"
   }
 }
 
@@ -57,14 +57,41 @@ export const FileCode = createAnimatedIcon({
           ),
         ),
     },
+    // the code is run: the brackets shoot off to the right one after the other, the page kicking back,
+    // and a new pair slides in to take their place
+    run: {
+      duration: 1100,
+      clip: true,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          ...["right", "left"].map((part, i) =>
+            animate(
+              `[data-part=${part}]`,
+              { x: [0, -1, 14, 14, 0] },
+              {
+                duration: seconds,
+                times: [0, 0.12 + i * 0.06, 0.34 + i * 0.06, 0.62 - i * 0.08, 1 - i * 0.08],
+                ease: ["easeOut", ease.in, "linear", ease.out],
+              },
+            ),
+          ),
+          animate(
+            "[data-part=page]",
+            { rotate: [0, 0, -5, 2, 0] },
+            { duration: seconds, times: [0, 0.2, 0.4, 0.75, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
     // the page spans x 4..18: shifted 1 right so the family sits centred in the 24 grid
     <g transform="translate(1 0)">
       <>
         {/* file-search's page: the right and bottom edges stop short of the brackets */}
-        <path d="M18 10V7l-5-5H4v20h6" />
-        <path d="M13 2v5h5" />
+        <g data-part="page" style={pivot("50% 100%")}>
+          <path d="M18 10V7l-5-5H4v20h6" />
+          <path d="M13 2v5h5" />
+        </g>
         <g stroke={slot.accent}>
           <path data-part="left" d={LEFT} style={pivot("100% 50%")} />
           <path data-part="right" d={RIGHT} style={pivot("0% 50%")} />

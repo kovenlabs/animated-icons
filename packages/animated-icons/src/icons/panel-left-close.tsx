@@ -3,11 +3,11 @@
 import type { Easing } from "motion/react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "panel-left-close": "close" | "nudge"
+    "panel-left-close": "close" | "nudge" | "flip"
   }
 }
 
@@ -41,13 +41,34 @@ export const PanelLeftClose = createAnimatedIcon({
           { duration: seconds, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut" },
         ),
     },
+    // the panel shuts and the chevron turns over in 3D to offer the way back, then both return
+    flip: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=chevron]",
+            { scaleX: [1, 0, -1.15, -1.15, 0, 1], scaleY: [1, 1.15, 1.15, 1.15, 1.15, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.18, 0.36, 0.56, 0.76, 1],
+              ease: ["easeIn", "easeOut", "linear", "easeIn", "easeOut"],
+            },
+          ),
+          animate(
+            "[data-part=edge]",
+            { x: [0, -3, -3, 0] },
+            { duration: seconds, times: [0, 0.36, 0.56, 1], ease: ["easeInOut", "linear", "easeInOut"] },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       <rect x="3" y="3" width="18" height="18" />
       <path data-part="edge" d="M9 4v16" stroke={slot.secondary} />
       {/* centred in the main area, pointing at the panel */}
-      <path data-part="chevron" d="M16 9l-3 3 3 3" stroke={slot.accent} />
+      <path data-part="chevron" d="M16 9l-3 3 3 3" stroke={slot.accent} style={pivot("50% 50%")} />
     </>
   ),
 })
