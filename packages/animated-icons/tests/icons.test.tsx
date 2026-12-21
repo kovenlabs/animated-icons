@@ -41,8 +41,9 @@ function restValue(element: Element, key: string) {
   return REST[key]
 }
 
-/** rotate 360 is the same pose as rotate 0. */
-const normalize = (key: string, value: number) => (key === "rotate" ? ((value % 360) + 360) % 360 : value)
+/** rotate 360 is the same pose as rotate 0, and the factory draws a full path slightly past its end. */
+const normalize = (key: string, value: number) =>
+  key === "rotate" ? ((value % 360) + 360) % 360 : key === "pathLength" ? Math.min(1, value) : value
 
 it("finds icons", () => {
   expect(icons.length).toBeGreaterThan(0)
@@ -84,7 +85,7 @@ describe.each(icons)("$file", ({ file, components }) => {
     expect(meta.colors).toBeLessThanOrEqual(3)
     expect(meta.slots.primary).toBeTruthy()
     if (meta.colors === 2) expect(meta.slots.accent).toBeTruthy()
-    expect(meta.variants.length).toBeGreaterThanOrEqual(2)
+    expect(meta.variants.length).toBeGreaterThanOrEqual(3)
     expect(meta.variants).toContain(meta.defaultVariant)
     expect(meta.keywords.length).toBeGreaterThanOrEqual(3)
     // a family is named by its base icon: messages / message-text belong to message

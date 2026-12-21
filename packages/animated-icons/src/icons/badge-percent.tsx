@@ -63,7 +63,7 @@ export const BadgePercent = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=seal]",
-          { scale: [1, 1.35, 0.88, 1.05, 1], rotate: [0, -12, 3, 0, 0], y: [0, -1.5, 0, 0, 0] },
+          { scale: [1, 1.14, 0.82, 1.04, 1], rotate: [0, -22, 4, 0, 0] },
           { duration: seconds, times: [0, 0.35, 0.55, 0.75, 1], ease: ["easeOut", ease.in, "easeOut", "easeInOut"] },
         ),
     },

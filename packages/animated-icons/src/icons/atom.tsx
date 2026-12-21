@@ -26,8 +26,8 @@ function lap(phase: number) {
   return {
     x: angles.map((a) => RX * Math.cos(a)),
     y: angles.map((a) => RY * Math.sin(a)),
-    scale: depth.map((d) => 1 + 0.35 * d),
-    opacity: depth.map((d, i) => (i === 0 || i === STEPS ? 0 : 0.65 + 0.35 * d)),
+    scale: depth.map((d) => 1.15 + 0.45 * d),
+    opacity: depth.map((d, i) => (i === 0 || i === STEPS ? 0 : 0.8 + 0.2 * d)),
   }
 }
 
@@ -40,7 +40,8 @@ export const Atom = createAnimatedIcon({
   defaultVariant: "orbit",
   variants: {
     // an electron runs a lap of each orbit, swelling as it swings round the near side and shrinking
-    // as it passes behind the nucleus
+    // as it passes behind the nucleus, while the whole atom rolls a quarter turn. The crossed orbits
+    // look the same every quarter, so the end pose is the rest pose
     orbit: {
       duration: 1400,
       clip: false,
@@ -48,10 +49,21 @@ export const Atom = createAnimatedIcon({
         Promise.all([
           animate("[data-part=electron-a]", lap(0), { duration: seconds, ease: "linear" }),
           animate("[data-part=electron-b]", lap(180), { duration: seconds, ease: "linear" }),
+          animate(
+            "[data-part=atom]",
+            { rotate: [0, 90, 0] },
+            { duration: seconds, times: [0, 0.999, 1], ease: ["easeInOut", snap] },
+          ),
+          // it draws in as it rolls, so the electrons keep inside the frame
+          animate(
+            "[data-part=atom]",
+            { scale: [1, 0.88, 0.88, 1] },
+            { duration: seconds, times: [0, 0.2, 0.8, 1], ease: "easeInOut" },
+          ),
           // it shrinks as each electron skims past and swells while they are out at the far ends
           animate(
             "[data-part=nucleus]",
-            { scale: [1, 0.8, 1.25, 0.8, 1] },
+            { scale: [1, 0.75, 1.4, 0.75, 1] },
             { duration: seconds, ease: "easeInOut" },
           ),
         ]),

@@ -26,19 +26,17 @@ export const Pizza = createAnimatedIcon({
   slots: { primary: "slice + crust", accent: "pepperoni" },
   defaultVariant: "lift",
   variants: {
-    // picked up towards you: the slice swells and tilts, the pepperoni riding on top of it rises a little
-    // more (they sit higher, so they move further), then it is set back down with a squash
+    // picked up and waggled, one way then the other: the pepperoni riding on top of the slice rise and swell
+    // (they sit higher, so they move further), then it is set back down with a squash
     lift: {
       duration: 1100,
-      clip: true,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=slice]",
             {
-              scale: [1, 1.1, 1.1, 1, 1],
-              rotate: [0, -10, -6, 0, 0],
-              y: [0, -1, -1, 0, 0],
+              scale: [1, 0.86, 0.86, 1, 1],
+              rotate: [0, -16, 14, 0, 0],
               scaleY: [1, 1, 1, 0.9, 1],
             },
             {

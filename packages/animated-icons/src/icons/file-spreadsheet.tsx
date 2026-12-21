@@ -12,47 +12,54 @@ declare module "../lib/types" {
 }
 
 /**
- * A 2×2 block of 3×3 cells, reading order, each 2 clear of the page, the fold and each other.
- * `dx`/`dy` point from the cell to the block's centre (11, 15), for gathering them in.
+ * Two rows of cells under a header bar, reading order, each 2 clear of the others.
+ * `dx`/`dy` point from the cell to the rows' centre (11, 16.5), for gathering them in.
  */
 const CELLS = [
-  { x: 7, y: 11, dx: 2.5, dy: 2.5 },
-  { x: 12, y: 11, dx: -2.5, dy: 2.5 },
-  { x: 7, y: 16, dx: 2.5, dy: -2.5 },
-  { x: 12, y: 16, dx: -2.5, dy: -2.5 },
+  { x: 7, y: 13.5, dx: 2.5, dy: 2 },
+  { x: 12, y: 13.5, dx: -2.5, dy: 2 },
+  { x: 7, y: 17.5, dx: 2.5, dy: -2 },
+  { x: 12, y: 17.5, dx: -2.5, dy: -2 },
 ] as const
 
-/** 2 colors: page (primary), cells (accent). */
+/** 2 colors: page (primary), header and cells (accent). */
 export const FileSpreadsheet = createAnimatedIcon({
   name: "file-spreadsheet",
   family: "file",
   category: "files",
   keywords: ["spreadsheet", "excel", "csv", "sheet", "table file", "data", "xlsx", "cells"],
-  slots: { primary: "page", accent: "cells" },
+  slots: { primary: "page", accent: "header + cells" },
   defaultVariant: "fill",
   variants: {
-    // the cells shrink away together, then pop back in one by one in reading order
+    // the sheet clears, the header is typed back in, then the cells pop in one by one in reading order
     fill: {
       duration: 1000,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=cell]",
-          { scale: [1, 0, 0, 1.25, 1] },
-          {
-            duration: seconds * 0.6,
-            times: [0, 0.2, 0.35, 0.75, 1],
-            ease: ["easeIn", "linear", ease.overshoot, "easeOut"],
-            delay: stagger(seconds * 0.13),
-          },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=header]",
+            { scaleX: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.12, 0.2, 0.5, 1], ease: ["easeIn", "linear", ease.out, "linear"] },
+          ),
+          animate(
+            "[data-part=cell]",
+            { scale: [1, 0, 0, 1.25, 1] },
+            {
+              duration: seconds * 0.6,
+              times: [0, 0.2, 0.35, 0.75, 1],
+              ease: ["easeIn", "linear", ease.overshoot, "easeOut"],
+              delay: stagger(seconds * 0.13),
+            },
+          ),
+        ]),
     },
-    // the cells turn over one after another, like the flaps of a departure board
+    // the cells turn over one after another like the flaps of a departure board, each lifting toward you
     flip: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=cell]",
-          { scaleY: [1, -1, 1], skewX: [0, 15, 0, -15, 0] },
+          { scaleY: [1, 0, -1.45, 0, 1], scaleX: [1, 1.45, 1.45, 1.45, 1] },
           { duration: seconds * 0.55, ease: "easeInOut", delay: stagger(seconds * 0.15) },
         ),
     },
@@ -84,9 +91,19 @@ export const FileSpreadsheet = createAnimatedIcon({
         {/* the file page, as in `file` */}
         <path d="M18 7v15H4V2h9z" />
         <path d="M13 2v5h5" />
+        <rect
+          data-part="header"
+          x="7"
+          y="9.5"
+          width="8"
+          height="2"
+          fill={slot.accent}
+          stroke="none"
+          style={pivot("0% 50%")}
+        />
         <g data-part="cells" fill={slot.accent} stroke="none" style={pivot("50% 50%")}>
           {CELLS.map(({ x, y }) => (
-            <rect key={`${x}-${y}`} data-part="cell" x={x} y={y} width="3" height="3" style={pivot("50% 50%")} />
+            <rect key={`${x}-${y}`} data-part="cell" x={x} y={y} width="3" height="2" style={pivot("50% 50%")} />
           ))}
         </g>
       </g>

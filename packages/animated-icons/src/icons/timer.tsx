@@ -42,16 +42,15 @@ export const Timer = createAnimatedIcon({
           ),
         ]),
     },
-    // tossed like a coin: it flies up, somersaults end over end (showing its blank back as it goes),
+    // tossed like a coin: it flies up and away, somersaults end over end (showing its blank back as it goes),
     // and lands with a squash
     toss: {
-      clip: false,
       duration: 1200,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=timer]",
-            { y: [0, -4, 0, 0], scaleY: [1, 1, 0.9, 1] },
+            { y: [0, -3, 0, 0], scaleX: [1, 0.78, 1.05, 1], scaleY: [1, 0.78, 0.9, 1] },
             { duration: seconds, times: [0, 0.4, 0.8, 1], ease: ["easeOut", "easeIn", ease.overshoot] },
           ),
           animate(
@@ -74,7 +73,7 @@ export const Timer = createAnimatedIcon({
           animate("[data-part=hand]", { rotate: [0, -360] }, { duration: seconds * 0.7, ease: steps(12) }),
           animate(
             "[data-part=face]",
-            { scale: [1, 1, 1.18, 0.96, 1], rotate: [0, 0, -8, 6, 0] },
+            { scale: [1, 1, 1.1, 0.94, 1], rotate: [0, 0, -12, 9, 0] },
             { duration: seconds, times: [0, 0.7, 0.8, 0.9, 1], ease: ["linear", "easeOut", "easeInOut", "easeInOut"] },
           ),
         ]),

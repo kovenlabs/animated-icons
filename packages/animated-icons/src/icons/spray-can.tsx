@@ -111,7 +111,7 @@ export const SprayCan = createAnimatedIcon({
         <g data-part="turn" style={pivot("50% 50%")}>
           {/* a can with bevelled shoulders and a slanted label stripe */}
           <path d="M14 8h4l2 2v12h-8V10Z" />
-          <path d="M12 17l8-3" />
+          <path d="M12.5 16.8l7-2.6" />
           {/* the push-button nozzle sits on the can's top, its spout aimed left; it squashes down onto it */}
           <path data-part="nozzle" d="M14 8V4h4v4M14 6h-2" stroke={slot.accent} style={pivot("50% 100%")} />
         </g>

@@ -51,7 +51,8 @@ export const LineChart = createAnimatedIcon({
           ),
         ]),
     },
-    // a marker appears on the first point and rides the line to the last, where it fades away
+    // the line dims to a track and a marker rides it from the first point to the last, where it swells
+    // and fades as the line lights up again
     ride: {
       duration: 1100,
       clip: false,
@@ -64,8 +65,13 @@ export const LineChart = createAnimatedIcon({
           ),
           animate(
             "[data-part=marker]",
-            { opacity: [0, 1, 1, 0], scale: [0.4, 1, 1, 1.25] },
-            { duration: seconds, times: [0, 0.12, 0.85, 1], ease: "easeOut" },
+            { opacity: [0, 1, 1, 0], scale: [0.4, 1.35, 1.35, 1.8] },
+            { duration: seconds, times: [0, 0.12, 0.88, 1], ease: "easeOut" },
+          ),
+          animate(
+            "[data-part=line]",
+            { opacity: [1, 0.25, 0.25, 1] },
+            { duration: seconds, times: [0, 0.12, 0.8, 1], ease: "easeInOut" },
           ),
         ]),
     },

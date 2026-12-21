@@ -30,7 +30,7 @@ export const Bitcoin = createAnimatedIcon({
           animate("[data-part=rim]", { opacity: TURN.edge }, { duration: seconds, times: TURN.times, ease: TURN.ease }),
           animate(
             "[data-part=bitcoin]",
-            { y: [0, -4, 0, 0] },
+            { y: [0, -2.5, 0, 0] },
             { duration: seconds, times: [0, 0.35, 0.68, 1], ease: ["easeOut", "easeIn", "linear"] },
           ),
           animate(
@@ -43,17 +43,16 @@ export const Bitcoin = createAnimatedIcon({
     // squash, a stretched leap and a squashed landing; the ticks spring on their bars a beat behind
     bounce: {
       duration: 1000,
-      clip: false,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=bitcoin]",
-            { y: [0, 0, -5, 0, 0], scaleY: [1, 0.8, 1.12, 0.84, 1], scaleX: [1, 1.15, 0.9, 1.12, 1] },
+            { y: [0, 0, -1, 0, 0], scaleY: [1, 0.78, 1.02, 0.82, 1], scaleX: [1, 1.15, 0.9, 1.12, 1] },
             { duration: seconds, times: [0, 0.2, 0.48, 0.72, 1], ease: ["easeOut", "easeOut", "easeIn", "easeOut"] },
           ),
           animate(
             "[data-part=ticks]",
-            { scaleY: [1, 0.7, 1.5, 0.6, 1.2, 1] },
+            { scaleY: [1, 0.6, 1.35, 0.5, 1.15, 1] },
             { duration: seconds, times: [0, 0.24, 0.52, 0.76, 0.88, 1], ease: "easeInOut" },
           ),
         ]),

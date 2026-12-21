@@ -3,11 +3,11 @@
 import { stagger } from "motion/react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease } from "../lib/motion"
+import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    wind: "sweep" | "blow"
+    wind: "sweep" | "blow" | "flutter"
   }
 }
 
@@ -54,11 +54,22 @@ export const Wind = createAnimatedIcon({
           { duration: seconds * 0.7, times: [0, 0.4, 0.45, 1], delay: stagger(seconds * 0.15), ease: [ease.in, "linear", ease.out] },
         ),
     },
+    // the lines stream like ribbons held at their left ends, whipping up and down almost as one so they
+    // never touch
+    flutter: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=gust]",
+          { skewY: [0, -11, 9, -6, 3, 0] },
+          { duration: seconds * 0.92, delay: stagger(seconds * 0.04), ease: "easeInOut" },
+        ),
+    },
   },
   render: () => (
     <>
       {GUSTS.map((d) => (
-        <path key={d} data-part="gust" d={d} />
+        <path key={d} data-part="gust" d={d} style={pivot("0% 50%")} />
       ))}
     </>
   ),

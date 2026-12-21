@@ -31,15 +31,22 @@ export const CirclePlay = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" },
         ),
     },
-    // pressed like a button: the triangle dips, then springs back a touch past full size
+    // pressed like a button: the triangle sinks deep and the ring with it, then both spring back past full size
     press: {
-      duration: 500,
+      duration: 650,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=play]",
-          { scale: [1, 0.8, 1.1, 1] },
-          { duration: seconds, times: [0, 0.3, 0.65, 1], ease: ease.out },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=play]",
+            { scale: [1, 0.6, 1.25, 1] },
+            { duration: seconds, times: [0, 0.3, 0.65, 1], ease: ease.out },
+          ),
+          animate(
+            "[data-part=ring]",
+            { scale: [1, 0.92, 1.04, 1] },
+            { duration: seconds, times: [0, 0.3, 0.65, 1], ease: ease.out },
+          ),
+        ]),
     },
     // the whole badge breathes in and out once, like `circle-pause`
     pulse: {
@@ -55,7 +62,7 @@ export const CirclePlay = createAnimatedIcon({
   render: () => (
     <g data-part="badge" style={pivot("50% 50%")}>
       {/* a ring is round, so it gets a true circle */}
-      <circle cx="12" cy="12" r="10" />
+      <circle data-part="ring" cx="12" cy="12" r="10" style={pivot("50% 50%")} />
       {/* solid: a stroked triangle this small would leave a hole narrower than 2px */}
       <path data-part="play" d={TRIANGLE} fill={slot.accent} stroke={slot.accent} style={pivot("50% 50%")} />
     </g>

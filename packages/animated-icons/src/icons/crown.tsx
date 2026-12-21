@@ -11,8 +11,8 @@ declare module "../lib/types" {
   }
 }
 
-/** Small diamonds over the crown's three points that glint only in motion. */
-const GLINTS = ["M3 4.5 4.5 6 3 7.5 1.5 6Z", "M12 2.5 13.5 4 12 5.5 10.5 4Z", "M21 4.5 22.5 6 21 7.5 19.5 6Z"]
+/** Diamonds over the crown's three points that glint only in motion. */
+const GLINTS = ["M3 3 5 6 3 9 1 6Z", "M12 1 14 4 12 7 10 4Z", "M21 3 23 6 21 9 19 6Z"]
 
 /** 2 colors: crown and band (primary), jewel and glints (accent). */
 export const Crown = createAnimatedIcon({
@@ -40,11 +40,16 @@ export const Crown = createAnimatedIcon({
           },
         ),
     },
-    // the jewel swells and turns while each point of the crown glints in turn
+    // the crown swells with pride, its jewel turns and flares, and a glint runs along its three points
     shine: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
+          animate(
+            "[data-part=crown]",
+            { scaleY: [1, 1.14, 0.95, 1], scaleX: [1, 1.04, 1.02, 1] },
+            { duration: seconds, times: [0, 0.35, 0.75, 1], ease: "easeInOut" },
+          ),
           animate("[data-part=jewel]", { scale: [1, 1.6, 1] }, { duration: seconds * 0.7, ease: ease.out }),
           // a half turn lands on the diamond's own pose, so it snaps back to rest unseen
           animate(
@@ -82,13 +87,14 @@ export const Crown = createAnimatedIcon({
           stroke="none"
           style={pivot("50% 50%")}
         />
+        {/* the glints ride the points as the crown swells */}
+        <g fill={slot.accent} stroke="none">
+          {GLINTS.map((d) => (
+            <path key={d} data-part="glint" d={d} style={flash()} />
+          ))}
+        </g>
       </g>
       <path d="M5 20h14" />
-      <g fill={slot.accent} stroke="none">
-        {GLINTS.map((d) => (
-          <path key={d} data-part="glint" d={d} style={flash()} />
-        ))}
-      </g>
     </>
   ),
 })

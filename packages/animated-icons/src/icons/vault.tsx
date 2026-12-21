@@ -23,7 +23,7 @@ export const Vault = createAnimatedIcon({
     // the wheel spins to unlock, the door swings open toward you on its left hinge (narrowing and tilting
     // in perspective) to show a gold bar inside, then slams shut with a bounce and the wheel locks again
     open: {
-      duration: 1500,
+      duration: 1400,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(

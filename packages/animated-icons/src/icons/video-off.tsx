@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 import { SLASH } from "../lib/parts"
 import { useShapedDrawing } from "../lib/shape"
 import { useId } from "react"
@@ -91,11 +91,22 @@ export const VideoOff = createAnimatedIcon({
           { duration: seconds, times: [0, 0.45, 1], ease: "easeInOut" },
         ),
     },
-    // the slash presses in from its middle
+    // the slash springs from its middle and the camera flinches under it
     pop: {
-      duration: 450,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate("[data-part=slash]", { scale: [1, 1.08, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate(
+            "[data-part=slash]",
+            { scale: [1, 0.7, 1.1, 0.96, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.75, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=camera]",
+            { scaleY: [1, 1.04, 0.84, 1.03, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.75, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => <Drawing />,

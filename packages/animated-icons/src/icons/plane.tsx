@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { flash, pivot } from "../lib/motion"
+import { ease, flash, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    plane: "takeoff" | "bank"
+    plane: "takeoff" | "bank" | "roll"
   }
 }
 
@@ -45,6 +45,29 @@ export const Plane = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
+    // a barrel roll: it climbs a little and turns a full circle on its length, wings sweeping through
+    // edge-on, where only the line of its body and tail fin is left
+    roll: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=plane]",
+            { scaleX: [1, 0, -1, 0, 1, 0.88, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.22, 0.4, 0.58, 0.78, 0.89, 1],
+              ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeInOut", "easeInOut"],
+            },
+          ),
+          animate(
+            "[data-part=edge]",
+            { opacity: [0, 0, 1, 1, 0, 0, 1, 1, 0, 0] },
+            { duration: seconds, times: [0, 0.12, 0.18, 0.26, 0.32, 0.48, 0.54, 0.62, 0.68, 1], ease: "linear" },
+          ),
+          animate("[data-part=air]", { y: [0, -1, 0], scale: [1, 0.92, 1] }, { duration: seconds, times: [0, 0.4, 1], ease: ["easeOut", ease.inOut] }),
+        ]),
+    },
   },
   render: () => (
     <>
@@ -53,12 +76,16 @@ export const Plane = createAnimatedIcon({
         <path d="M3 18v2" />
         <path d="M21 18v2" />
       </g>
-      {/* top view, all straight edges: pointed nose, swept wings, a small tailplane */}
-      <path
-        data-part="plane"
-        d="M12 2l2 2.5V9l8 4v2l-8-2v5l2.5 2v1.5L12 20.5l-4.5 1V20l2.5-2v-5l-8 2v-2l8-4V4.5Z"
-        style={pivot("50% 50%")}
-      />
+      <g data-part="air" style={pivot("50% 50%")}>
+        {/* the airliner seen edge-on, only while it rolls */}
+        <path data-part="edge" d="M12 3v17" style={flash()} />
+        {/* top view, all straight edges: pointed nose, swept wings, a small tailplane */}
+        <path
+          data-part="plane"
+          d="M12 2l2 2.5V9l8 4v2l-8-2v5l2.5 2v1.5L12 20.5l-4.5 1V20l2.5-2v-5l-8 2v-2l8-4V4.5Z"
+          style={pivot("50% 50%")}
+        />
+      </g>
     </>
   ),
 })

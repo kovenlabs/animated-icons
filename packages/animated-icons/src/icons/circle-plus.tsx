@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -21,11 +21,22 @@ export const CirclePlus = createAnimatedIcon({
   slots: { primary: "ring", accent: "plus" },
   defaultVariant: "pop",
   variants: {
-    // the plus punches out from the middle and settles
+    // the plus pulls in, then punches out from the middle and the ring gives with it
     pop: {
-      duration: 500,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate("[data-part=plus]", { scale: [1, 1.2, 0.95, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate(
+            "[data-part=plus]",
+            { scale: [1, 0.55, 1.4, 0.94, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.75, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=ring]",
+            { scale: [1, 0.93, 1.04, 0.99, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.75, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
     // the plus turns a full circle inside the ring, like a dial
     spin: {

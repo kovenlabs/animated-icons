@@ -26,9 +26,9 @@ export const Stamp = createAnimatedIcon({
           animate(
             "[data-part=stamp]",
             {
-              y: [0, -3, 2, 2, -0.5, 0],
+              y: [0, -1.5, 2, 2, -0.5, 0],
               rotate: [0, -8, 0, 0, 0, 0],
-              scaleY: [1, 1.05, 0.82, 0.9, 1.03, 1],
+              scaleY: [1, 0.96, 0.8, 0.88, 1.03, 1],
               scaleX: [1, 0.96, 1.12, 1.06, 0.99, 1],
             },
             { duration: seconds, times: [0, 0.3, 0.42, 0.52, 0.75, 1], ease: ["easeOut", ease.in, "linear", "easeOut", "easeInOut"] },

@@ -106,8 +106,8 @@ export const Bird = createAnimatedIcon({
           <path d={BODY} />
           <rect x="15" y="6" width="2" height="2" fill={slot.primary} stroke="none" />
           <g stroke={slot.accent}>
-            {/* the folded wing hinges on its top edge, along the shoulder */}
-            <path data-part="wing" d="M12 11h5l-5 5z" style={pivot("50% 0%")} />
+            {/* the folded wing hinges on its top edge, along the shoulder; solid, as its inside is under 2px */}
+            <path data-part="wing" d="M12 11h5l-5 5z" fill={slot.accent} style={pivot("50% 0%")} />
             <path d="M19 7l3 1.5-3 1.5" />
           </g>
         </g>

@@ -40,12 +40,11 @@ export const Euro = createAnimatedIcon({
     // flipped end over end: thrown up, one turn over the horizontal axis, a squash as it lands
     toss: {
       duration: 1100,
-      clip: false,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=euro]",
-            { y: [0, -6, 0, 0] },
+            { y: [0, -4, 0, 0] },
             { duration: seconds, times: [0, 0.38, 0.75, 1], ease: ["easeOut", "easeIn", "linear"] },
           ),
           animate(

@@ -54,8 +54,9 @@ export const Route = createAnimatedIcon({
   render: () => (
     <>
       <rect data-part="start" x="3" y="16" width="6" height="6" />
-      {/* a winding path: out from the start, round a bend, back across, round another, on to the end */}
-      <path data-part="path" d="M9 19h9l2-2v-3l-2-2H6l-2-2V7l2-2h9" />
+      {/* a winding path: out from the start, round a bend, back across, round another, on to the end. It stops on the
+          destination's outer half, so nothing pokes inside when that swells */}
+      <path data-part="path" d="M9 19h9l2-2v-3l-2-2H6l-2-2V7l2-2h8" />
       <rect data-part="end" x="15" y="2" width="6" height="6" stroke={slot.accent} style={pivot("50% 50%")} />
     </>
   ),

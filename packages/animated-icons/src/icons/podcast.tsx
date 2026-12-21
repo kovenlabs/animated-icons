@@ -20,11 +20,16 @@ const fmt = (n: number) => String(Math.round(n * 1000) / 1000)
  * `origin` is the head's centre relative to the ring's box, for scaling the ring around the head.
  */
 function ring(r: number, gap: number) {
-  const dx = r * Math.sin((gap * Math.PI) / 180)
   const endY = fmt(CY + r * Math.cos((gap * Math.PI) / 180))
-  const top = `M${CX} ${CY - r}A${r} ${r} 0 0`
+  // in short arcs: browsers measure a long one a touch short, and a drawn-on ring would then stop shy of its ends
+  const steps = 8
+  const half = (side: -1 | 1) =>
+    Array.from({ length: steps }, (_, i) => {
+      const angle = (((180 - gap) * (i + 1)) / steps) * (Math.PI / 180)
+      return `A${r} ${r} 0 0 ${side > 0 ? 1 : 0} ${fmt(CX + side * r * Math.sin(angle))} ${fmt(CY - r * Math.cos(angle))}`
+    }).reduce((d, arc) => d + arc, `M${CX} ${CY - r}`)
   return {
-    halves: [`${top} 0 ${fmt(CX - dx)} ${endY}`, `${top} 1 ${fmt(CX + dx)} ${endY}`],
+    halves: [half(-1), half(1)],
     origin: `50% ${fmt((r / (r + Number(endY) - CY)) * 100)}%`,
   }
 }

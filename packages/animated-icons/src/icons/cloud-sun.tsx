@@ -16,18 +16,20 @@ declare module "../lib/types" {
 const CLOUD = "M5 21l-3-3v-2l2-2h1l1.5-3 2.5-1.5h2l2.5 1.5 1.5 3h1l2 2v2l-3 3z"
 
 /** The sun's centre, upper right, and the four rays that clear the cloud: right, two diagonals, up. */
-const SUN = { x: 15, y: 9, r: 3.5 }
+const SUN = { x: 15, y: 9, r: 3 }
+/** How far out from its centre the rays end. */
+const REACH = 7.25
 const RAYS = [0, -45, -90, -135].map((deg) => {
   const [cos, sin] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)]
   const at = (r: number) => `${+(SUN.x + r * cos).toFixed(3)} ${+(SUN.y + r * sin).toFixed(3)}`
-  return `M${at(5.5)}L${at(7)}`
+  return `M${at(6.5)}L${at(REACH)}`
 })
 
 /**
  * The rays' box runs from the upper-left ray's tip to the right ray's tip, and down to the right ray;
  * this is the sun's centre inside it, so the rays wheel round the disc.
  */
-const RAYS_ORIGIN = `${(((SUN.x - (SUN.x - 7 * Math.SQRT1_2)) / (22 - (SUN.x - 7 * Math.SQRT1_2))) * 100).toFixed(3)}% 100%`
+const RAYS_ORIGIN = `${((Math.SQRT1_2 / (1 + Math.SQRT1_2)) * 100).toFixed(3)}% 100%`
 
 /** 2 colors: cloud (primary), sun (accent). */
 function Drawing() {

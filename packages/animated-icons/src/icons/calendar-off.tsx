@@ -69,15 +69,23 @@ export const CalendarOff = createAnimatedIcon({
           ),
         ]),
     },
-    // the page folds up into the header and a fresh, still empty one drops back down
+    // the page folds up into the header, the calendar tipping back with it, and a fresh, still empty one
+    // drops back down
     flip: {
-      duration: 700,
+      duration: 800,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=page]",
-          { scaleY: [1, 0, 1], opacity: [1, 0.3, 1] },
-          { duration: seconds, times: [0, 0.45, 1], ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=page]",
+            { scaleY: [1, 0, 1], opacity: [1, 0.3, 1] },
+            { duration: seconds, times: [0, 0.45, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=calendar]",
+            { scaleY: [1, 0.8, 1.04, 1], skewX: [0, -5, 1, 0] },
+            { duration: seconds, times: [0, 0.4, 0.8, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
     // the calendar gives a small, damped "no" shake behind the slash
     shake: {

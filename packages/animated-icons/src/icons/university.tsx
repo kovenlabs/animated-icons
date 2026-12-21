@@ -51,25 +51,50 @@ export const University = createAnimatedIcon({
           ),
         ]),
     },
-    // the dome squashes onto the roof and springs up tall, like a jelly, before it settles
+    // the hall ducks and the dome squashes flat onto its roof, then springs up tall, like a jelly, and settles
     rise: {
       duration: 1000,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=dome]",
-          { scaleY: [1, 0.75, 1.12, 0.95, 1], scaleX: [1, 1.12, 0.92, 1.03, 1] },
-          { duration: seconds, times: [0, 0.2, 0.45, 0.7, 1], ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=dome]",
+            { scaleY: [1, 0.4, 1.25, 0.85, 1], scaleX: [1, 1.3, 0.85, 1.08, 1] },
+            { duration: seconds, times: [0, 0.22, 0.48, 0.72, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=university]",
+            { scaleY: [1, 0.9, 1.02, 0.98, 1] },
+            { duration: seconds, times: [0, 0.22, 0.48, 0.72, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
-    // the great door swings out toward you on its hinge, holds open, and closes
+    // the great door swings out past square on its hinge, the hall lit behind it, the windows stretch tall
+    // with the light, and it closes
     open: {
       duration: 1000,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=door]",
-          { scaleX: [1, 0.2, 0.2, 1], skewY: [0, -16, -16, 0] },
-          { duration: seconds, times: [0, 0.3, 0.7, 1], ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=door]",
+            { scaleX: [1, -0.35, -0.35, 1], skewY: [0, 16, 16, 0] },
+            { duration: seconds, times: [0, 0.3, 0.7, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=light]",
+            { opacity: [0, 0.4, 0.4, 0] },
+            { duration: seconds, times: [0, 0.3, 0.7, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=window]",
+            { scaleY: [1, 1, 1.4, 1.3, 1] },
+            { duration: seconds, times: [0, 0.12, 0.35, 0.7, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=dome]",
+            { scaleY: [1, 0.85, 1.12, 1, 1] },
+            { duration: seconds, times: [0, 0.15, 0.35, 0.7, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (
@@ -83,7 +108,9 @@ export const University = createAnimatedIcon({
         <path d="M2 22h20" />
         {/* one long hall, two tall windows either side of a wide door */}
         <path d="M3 22V10h18v12" />
-        <path d="M7 14v4M17 14v4" />
+        <path data-part="window" d="M7 14v4" style={pivot("50% 50%")} />
+        <path data-part="window" d="M17 14v4" style={pivot("50% 50%")} />
+        <path data-part="light" d="M10 22v-5h4v5z" fill={slot.accent} stroke="none" style={flash()} />
         <path data-part="door" d="M10 22v-5h4v5z" fill={slot.accent} stroke="none" style={pivot("0% 100%")} />
         {/* a true half-circle dome on the roof line, the finial rising from its crown */}
         <g data-part="dome" style={pivot("50% 100%")}>

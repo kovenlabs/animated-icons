@@ -32,22 +32,26 @@ export const Dice = createAnimatedIcon({
   slots: { primary: "cube", accent: "pips" },
   defaultVariant: "roll",
   variants: {
-    // crouches, hops and tumbles a third of a turn in the air, then lands with a squash; the tumble
-    // ends in the cube's own pose and snaps back unseen
+    // crouches, hops and tumbles a third of a turn in the air, smaller at the top of its arc, then lands
+    // with a squash; the tumble ends in the cube's own pose and snaps back unseen
     roll: {
       duration: 1150,
-      clip: false,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=dice]",
-            { y: [0, 0, -5, 0, 0, 0], scaleY: [1, 0.86, 1.06, 1, 0.86, 1], scaleX: [1, 1.08, 0.96, 1, 1.08, 1] },
+            { y: [0, 0, -3, 0, 0, 0], scaleY: [1, 0.86, 1.06, 1, 0.86, 1], scaleX: [1, 1.08, 0.96, 1, 1.08, 1] },
             { duration: seconds, times: [0, 0.15, 0.45, 0.72, 0.82, 1], ease: ["easeOut", "easeOut", "easeIn", "easeOut", "easeInOut"] },
           ),
           animate(
             "[data-part=cube]",
             { rotate: [0, 0, 120, 120, 0] },
             { duration: seconds, times: [0, 0.15, 0.72, 0.999, 1], ease: ["linear", "easeInOut", "linear", snap] },
+          ),
+          animate(
+            "[data-part=cube]",
+            { scale: [1, 1, 0.8, 1, 1] },
+            { duration: seconds, times: [0, 0.15, 0.45, 0.72, 1], ease: ["linear", "easeOut", "easeIn", "linear"] },
           ),
         ]),
     },
@@ -86,7 +90,7 @@ export const Dice = createAnimatedIcon({
           ),
           animate(
             "[data-part=dice]",
-            { y: [0, 0, -3, 0, 0], scaleY: [1, 1, 1.04, 0.88, 1], scaleX: [1, 1, 0.97, 1.07, 1] },
+            { y: [0, 0, -1.5, 0, 0], scaleY: [1, 1, 1.02, 0.86, 1], scaleX: [1, 1, 0.97, 1.07, 1] },
             { duration: seconds, times: [0, 0.55, 0.7, 0.84, 1], ease: ["linear", "easeOut", "easeIn", "easeOut"] },
           ),
         ]),

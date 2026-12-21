@@ -46,19 +46,22 @@ export const MailWarning = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the exclamation blinks twice, like a warning light
+    // the exclamation flashes twice, like a warning light, and the letter goes dark behind each flash
     blink: {
       duration: 900,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=mark]",
-          { opacity: [1, 0, 1, 0, 1] },
-          {
-            duration: seconds,
-            times: [0, 0.2, 0.45, 0.65, 0.9],
-            ease: "easeInOut",
-          },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=mark]",
+            { opacity: [1, 0, 1, 0, 1, 1], scale: [1, 0.8, 1.25, 0.8, 1.25, 1] },
+            { duration: seconds, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=envelope]",
+            { opacity: [1, 1, 0.3, 1, 0.3, 1] },
+            { duration: seconds, times: [0, 0.18, 0.36, 0.54, 0.72, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (

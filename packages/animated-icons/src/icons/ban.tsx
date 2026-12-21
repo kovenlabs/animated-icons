@@ -68,8 +68,8 @@ export const Ban = createAnimatedIcon({
   render: () => (
     <g data-part="sign" style={pivot("50% 50%")}>
       {/* a ring is round, so it gets a true circle; the slash ends on it at 45° */}
-      <circle cx="12" cy="12" r="9" />
-      <path data-part="slash" d="M6 6l12 12" stroke={slot.accent} />
+      <circle cx="12" cy="12" r="10" />
+      <path data-part="slash" d="M5.5 5.5l13 13" stroke={slot.accent} />
     </g>
   ),
 })

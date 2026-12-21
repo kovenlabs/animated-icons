@@ -17,14 +17,14 @@ export const Castle = createAnimatedIcon({
   slots: { primary: "walls + towers", accent: "flag + gate" },
   defaultVariant: "wave",
   variants: {
-    // the pennant streams out in a gust and snaps back, rippling from the pole to its tip
+    // the wind turns: the pennant whips round the pole to stream the other way, ripples, and whips back
     wave: {
-      duration: 1100,
+      duration: 1200,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=flag]",
-          { skewY: [0, -16, 12, -7, 3, 0], scaleX: [1, 0.78, 1.15, 0.92, 1.04, 1] },
-          { duration: seconds, ease: "easeInOut" },
+          { scaleX: [1, -1, -0.8, -1, 1, 0.85, 1], skewY: [0, 12, -14, 12, -14, 8, 0] },
+          { duration: seconds, times: [0, 0.22, 0.36, 0.5, 0.72, 0.86, 1], ease: "easeInOut" },
         ),
     },
     // the castle builds itself up from the ground: the keep shoots up first, the towers follow, and the
@@ -45,7 +45,7 @@ export const Castle = createAnimatedIcon({
           ),
           animate(
             "[data-part=flag]",
-            { scale: [0, 0, 1.3, 1], rotate: [0, 0, -12, 0] },
+            { scale: [0, 0, 1.12, 1], rotate: [0, 0, 10, 0] },
             { duration: seconds, times: [0, 0.5, 0.8, 1], ease: ["linear", ease.overshoot, "easeInOut"] },
           ),
         ]),
@@ -74,11 +74,11 @@ export const Castle = createAnimatedIcon({
       <path data-part="tower" d="M8 12H6V8L4 5 2 8v13h6" style={pivot("50% 100%")} />
       <path data-part="tower" d="M16 12h2V8l2-3 2 3v13h-6" style={pivot("50% 100%")} />
       <g data-part="keep" style={pivot("50% 100%")}>
-        <path d="M8 21V6h8v15M12 6V2" />
+        <path d="M8 21V8h8v13M12 8V2" />
         {/* a pointed gate and a swallow-tailed pennant, solid */}
         <g fill={slot.accent} stroke="none">
           <path data-part="gate" d="M10 21v-4l2-2 2 2v4Z" style={pivot("0% 100%")} />
-          <path data-part="flag" d="M12 2h4.5l-1.25 1.5L16.5 5H12Z" style={pivot("0% 50%")} />
+          <path data-part="flag" d="M12 1h6l-1.5 2L18 5h-6Z" style={pivot("0% 50%")} />
         </g>
       </g>
     </g>

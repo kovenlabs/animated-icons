@@ -1,13 +1,11 @@
 "use client"
 
-import { stagger } from "motion/react"
-
 import { createAnimatedIcon } from "../lib/create-icon"
-import { blink, flash, slot } from "../lib/motion"
+import { ease, flash, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    table: "scan" | "draw"
+    table: "scan" | "draw" | "resize"
   }
 }
 
@@ -19,7 +17,7 @@ const RULES = [
   { part: "rule-3", d: "M15 4v16", header: false },
 ] as const
 
-/** The middle row's three cell interiors (4×4, inside the 2px rules), left to right. */
+/** Where the cell interiors start (4×4 each, inside the 2px rules), along either axis. */
 const CELLS = [4, 10, 16] as const
 
 /**
@@ -39,15 +37,27 @@ export const Table = createAnimatedIcon({
   slots: { primary: "frame + rules", accent: "header rule + selection" },
   defaultVariant: "scan",
   variants: {
-    // a selection sweeps along the middle row, lighting each cell in turn
+    // a selection sweeps across the sheet, lighting one whole column after another, each trailing down a
+    // little from the header
     scan: {
-      duration: 900,
+      duration: 1100,
       run: ({ animate, seconds }) =>
-        animate("[data-part=cell]", blink, {
-          duration: seconds * 0.5,
-          delay: stagger(seconds * 0.22),
-          ease: "easeOut",
-        }),
+        Promise.all(
+          CELLS.flatMap((_, col) =>
+            CELLS.map((_, row) =>
+              animate(
+                `[data-part=cell][data-cell="${col}-${row}"]`,
+                { opacity: [0, 1, 1, 0], scale: [0.4, 1, 1, 0.8] },
+                {
+                  duration: seconds * 0.4,
+                  delay: seconds * (0.22 * col + 0.08 * row),
+                  times: [0, 0.3, 0.65, 1],
+                  ease: "easeOut",
+                },
+              ),
+            ),
+          ),
+        ),
     },
     // the rules fade out and draw back in one after another: header, body, then the columns
     draw: {
@@ -67,13 +77,48 @@ export const Table = createAnimatedIcon({
           }),
         ),
     },
+    // the middle cell is dragged bigger: the columns part, then the rows, and everything springs back
+    resize: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          [
+            { part: "rule-2", axis: "x", by: -2.5 },
+            { part: "rule-3", axis: "x", by: 2.5 },
+            { part: "rule-0", axis: "y", by: -2.5 },
+            { part: "rule-1", axis: "y", by: 2.5 },
+          ].map(({ part, axis, by }) =>
+            animate(
+              `[data-part=${part}]`,
+              { [axis]: [0, by, by, -by * 0.25, 0] },
+              {
+                duration: seconds * 0.8,
+                delay: axis === "y" ? seconds * 0.2 : 0,
+                times: [0, 0.3, 0.55, 0.8, 1],
+                ease: ["easeInOut", "linear", ease.inOut, "easeOut"],
+              },
+            ),
+          ),
+        ),
+    },
   },
   render: () => (
     <>
       <g fill={slot.accent} stroke="none">
-        {CELLS.map((x) => (
-          <rect key={x} data-part="cell" x={x} y="10" width="4" height="4" style={flash("50% 50%")} />
-        ))}
+        {CELLS.flatMap((x, col) =>
+          CELLS.map((y, row) => (
+            <rect
+              key={`${col}-${row}`}
+              data-part="cell"
+              data-cell={`${col}-${row}`}
+              x={x}
+              y={y}
+              width="4"
+              height="4"
+              style={flash("50% 50%")}
+            />
+          )),
+        )}
       </g>
       <path d="M3 3h18v18H3z" />
       {RULES.map(({ part, d, header }) => (

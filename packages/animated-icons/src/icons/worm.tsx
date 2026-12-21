@@ -23,7 +23,7 @@ export const Worm = createAnimatedIcon({
   slots: { primary: "worm + ground", accent: "band + eye" },
   defaultVariant: "pop",
   variants: {
-    // it ducks down into its hole, then shoots back out stretched thin, flinging clods of dirt either
+    // it ducks right down into its hole, then shoots back out stretched thin, flinging clods of dirt either
     // side, and wobbles on a squash before it stands still and blinks
     pop: {
       duration: 1300,
@@ -31,12 +31,18 @@ export const Worm = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=worm]",
-            { scaleY: [1, 0.15, 0.15, 1.2, 0.9, 1.04, 1], scaleX: [1, 1.3, 1.3, 0.84, 1.08, 0.98, 1] },
+            { scaleY: [1, 0.05, 0.05, 1.2, 0.9, 1.04, 1], scaleX: [1, 0.4, 0.4, 0.84, 1.08, 0.98, 1] },
             {
               duration: seconds,
               times: [0, 0.16, 0.3, 0.48, 0.64, 0.8, 1],
               ease: [ease.in, "linear", ease.out, "easeInOut", "easeInOut", "easeInOut"],
             },
+          ),
+          // gone while it is underground: flattened, it would lie across the hole like a smear
+          animate(
+            "[data-part=worm]",
+            { opacity: [1, 1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.12, 0.16, 0.3, 0.33, 1], ease: "linear" },
           ),
           animate(
             "[data-part=clod-left]",

@@ -40,15 +40,22 @@ export const Music = createAnimatedIcon({
           { duration: seconds, times: [0, 0.45, 0.55, 1], ease: "easeInOut" },
         ),
     },
-    // the note heads swell one after the other, like two beats
+    // the note heads swell one after the other, like two beats, and the note squashes under each
     pulse: {
-      duration: 700,
+      duration: 900,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=head]",
-          { scale: [1, 1.3, 1] },
-          { duration: seconds * 0.6, delay: stagger(seconds * 0.4), ease: ease.out },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=head]",
+            { scale: [1, 1.5, 1] },
+            { duration: seconds * 0.5, delay: stagger(seconds * 0.4), ease: ease.out },
+          ),
+          animate(
+            "[data-part=music]",
+            { scaleY: [1, 0.88, 1, 0.88, 1], rotate: [0, -3, 0, 3, 0] },
+            { duration: seconds, times: [0, 0.14, 0.4, 0.54, 1], ease: "easeOut" },
+          ),
+        ]),
     },
   },
   render: () => (

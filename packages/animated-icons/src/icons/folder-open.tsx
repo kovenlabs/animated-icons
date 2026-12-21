@@ -5,7 +5,7 @@ import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "folder-open": "flap" | "hop"
+    "folder-open": "flap" | "hop" | "empty"
   }
 }
 
@@ -42,13 +42,43 @@ export const FolderOpen = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.7, 1], ease: "easeInOut" },
         ),
     },
+    // turned upside down and shaken to see if anything falls out, then turned back up. It shrinks a little
+    // as it turns so its corners stay in the frame
+    empty: {
+      duration: 1400,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=turn]",
+            { rotate: [0, 180, 180, 360] },
+            { duration: seconds, times: [0, 0.32, 0.66, 1], ease: ["easeInOut", "linear", "easeInOut"] },
+          ),
+          animate(
+            "[data-part=turn]",
+            { scale: [1, 0.82, 0.82, 1] },
+            { duration: seconds, times: [0, 0.14, 0.84, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=folder]",
+            { y: [0, 0, 3, -2, 3, 0, 0] },
+            { duration: seconds, times: [0, 0.32, 0.4, 0.48, 0.56, 0.66, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=front]",
+            { skewX: [0, 0, 12, -4, 12, 0, 0] },
+            { duration: seconds, times: [0, 0.32, 0.42, 0.5, 0.58, 0.68, 1], ease: "easeInOut" },
+          ),
+        ]),
+    },
   },
   render: () => (
-    <g data-part="folder" style={pivot("50% 100%")}>
-      {/* the folder icon's back panel and tab, cut off where the open flap's top edge crosses it */}
-      <path d="M20 10V6h-9L9 3H2v17h16" />
-      {/* the flap tips forward: its short left edge floats 4 clear of the back wall, its foot is the folder's corner */}
-      <path data-part="front" d="M6 14l2-4h14l-4 10" stroke={slot.accent} style={pivot("50% 100%")} />
+    <g data-part="turn" style={pivot("50% 50%")}>
+      <g data-part="folder" style={pivot("50% 100%")}>
+        {/* the folder icon's back panel and tab, cut off where the open flap's top edge crosses it */}
+        <path d="M20 10V6h-9L9 3H2v17h16" />
+        {/* the flap tips forward: its short left edge floats 4 clear of the back wall, its foot is the folder's corner */}
+        <path data-part="front" d="M6 14l2-4h14l-4 10" stroke={slot.accent} style={pivot("50% 100%")} />
+      </g>
     </g>
   ),
 })

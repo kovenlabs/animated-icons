@@ -13,7 +13,7 @@ declare module "../lib/types" {
  * A faceted autograph: two peaks and a dip, trailing off in a flat flourish. The valleys are wide
  * enough that their sharp miters stay 2 clear of the baseline.
  */
-const AUTOGRAPH = "M3 15l3-8 3 8 3-6 3 6 2-3h4"
+const AUTOGRAPH = "M3 13l3-8 3 8 3-6 3 6 2-3h4"
 
 /** 2 colors: baseline (primary), autograph (accent). */
 export const Signature = createAnimatedIcon({
@@ -79,7 +79,7 @@ export const Signature = createAnimatedIcon({
   },
   render: () => (
     <>
-      <path data-part="baseline" d="M3 21h18" style={pivot("50% 50%")} />
+      <path data-part="baseline" d="M3 19h18" style={pivot("50% 50%")} />
       <path data-part="autograph" d={AUTOGRAPH} stroke={slot.accent} style={pivot("50% 100%")} />
     </>
   ),

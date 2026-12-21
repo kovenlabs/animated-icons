@@ -27,15 +27,22 @@ export const Info = createAnimatedIcon({
           { duration: seconds, times: [0, 0.25, 0.5, 0.7, 1], ease: "easeInOut" },
         ),
     },
-    // the "i" hops up on its foot, staying clear of the ring, and lands with a small squash
+    // the badge hops and lands with a squash, the "i" inside it a beat behind
     hop: {
-      duration: 650,
+      duration: 800,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=mark]",
-          { y: [0, -2, 0, 0], scaleY: [1, 1, 0.9, 1] },
-          { duration: seconds, times: [0, 0.4, 0.65, 1], ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=badge]",
+            { y: [0, 0.7, -1.8, 1, 0], scaleY: [1, 0.93, 1.04, 0.9, 1], scaleX: [1, 1.03, 0.97, 1.04, 1] },
+            { duration: seconds, times: [0, 0.18, 0.45, 0.7, 1], ease: ["easeOut", "easeOut", "easeIn", "easeOut"] },
+          ),
+          animate(
+            "[data-part=mark]",
+            { y: [0, 0, 1.2, -1.5, 0], scaleY: [1, 0.9, 1.05, 1, 1] },
+            { duration: seconds, times: [0, 0.18, 0.45, 0.74, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
     // tilts its head, curious, then straightens up
     tilt: {

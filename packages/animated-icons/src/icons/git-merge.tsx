@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "git-merge": "merge" | "pulse"
+    "git-merge": "merge" | "pulse" | "squash"
   }
 }
 
@@ -53,12 +53,35 @@ export const GitMerge = createAnimatedIcon({
         ])
       },
     },
+    // the whole branch is pulled up into the trunk where it joins, the head swallows it with a gulp, and a
+    // fresh branch springs back out
+    squash: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=branch]",
+            { scale: [1, 1.05, 0, 0, 1], rotate: [0, 8, -30, -30, 0] },
+            {
+              duration: seconds,
+              times: [0, 0.12, 0.36, 0.6, 1],
+              ease: ["easeOut", ease.in, "linear", ease.overshoot],
+            },
+          ),
+          animate(
+            "[data-part=head]",
+            { scale: [1, 1, 1.3, 0.92, 1] },
+            { duration: seconds, times: [0, 0.34, 0.48, 0.64, 0.8], ease: ["linear", ease.out, "easeInOut", "easeInOut"] },
+          ),
+        ]),
+    },
   },
   render: () => (
     <>
       <circle data-part="head" cx="6" cy="6" r="3" style={pivot("50% 50%")} />
       <path d="M6 9v12" />
-      <g stroke={slot.accent}>
+      {/* hinged where it joins the trunk: the top-left of its box */}
+      <g data-part="branch" stroke={slot.accent} style={pivot("0% 0%")}>
         {/* drawn from the tip into the trunk: level out of the tip, then a 45° climb into the trunk */}
         <path data-part="limb" d="M15 18h-3l-6-6" />
         <circle data-part="tip" cx="18" cy="18" r="3" style={pivot("50% 50%")} />

@@ -9,14 +9,14 @@ declare module "../lib/types" {
   }
 }
 
-/** A point-up hexagon nut, 2..22 tall, its flats at x 3.5 and 20.5. */
-const NUT = "M12 2 20.5 7v10L12 22l-8.5-5V7Z"
+/** A hexagon nut lying on a flat, 2..22 wide, its flats at y 3.5 and 20.5 (the `hexagon` tile stands on its point). */
+const NUT = "M2 12 7 3.5h10L22 12l-5 8.5H7Z"
 
 /**
- * The nut seen edge-on: a slab as tall as the hexagon, the lines where its faces meet at y 7 and 17.
+ * The nut seen edge-on: a slab as tall as the hexagon, with the line where its two faces meet at y 12.
  * Shown only while the nut is turned side-on, so the flip has depth.
  */
-const SIDE = "M9.5 2h5v20h-5ZM9.5 7h5M9.5 17h5"
+const SIDE = "M9.5 3.5h5v17h-5ZM9.5 12h5"
 
 /** 2 colors: nut (primary), threaded hole (accent). */
 export const Bolt = createAnimatedIcon({

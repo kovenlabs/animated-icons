@@ -36,14 +36,14 @@ export const Sliders = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate("[data-part=middle]", { x: [0, 9, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
-    // the knobs pop one after the other, like being tapped
+    // the knobs dip and spring up one after the other, like being tapped
     pop: {
-      duration: 600,
+      duration: 800,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=knob]",
-          { scale: [1, 1.2, 1] },
-          { duration: seconds * 0.6, delay: stagger(seconds * 0.2), ease: "easeOut" },
+          { scale: [1, 0.6, 1.5, 1] },
+          { duration: seconds * 0.6, times: [0, 0.25, 0.6, 1], delay: stagger(seconds * 0.2), ease: "easeInOut" },
         ),
     },
   },

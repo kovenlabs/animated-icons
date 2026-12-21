@@ -12,10 +12,10 @@ declare module "../lib/types" {
 }
 
 /** Five mitered points; the box centre sits a little above the star's own centre. */
-const STAR = "M12 4.5 14.5 9.5 20 10 16 14 17 19.5 12 17 7 19.5 8 14 4 10 9.5 9.5Z"
+const STAR = "M12 3 15 9 21.5 9.5 17 14.5 18 21 12 18 6 21 7 14.5 2.5 9.5 9 9Z"
 
 /** Small diamonds that only exist in motion. */
-const SPARKLES = ["M4 2.5 5.5 4 4 5.5 2.5 4z", "M20 2.5 21.5 4 20 5.5 18.5 4z", "M12 19.5 13.5 21 12 22.5 10.5 21z"]
+const SPARKLES = ["M4 2.5 5.5 4 4 5.5 2.5 4z", "M20 2.5 21.5 4 20 5.5 18.5 4z", "M12 20.5 13.2 21.7 12 22.9 10.8 21.7z"]
 
 /** 2 colors: outline (primary), fill and sparkles (accent). */
 export const Star = createAnimatedIcon({

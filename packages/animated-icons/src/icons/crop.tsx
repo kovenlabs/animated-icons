@@ -5,7 +5,7 @@ import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    crop: "close" | "rotate"
+    crop: "close" | "rotate" | "ratio"
   }
 }
 
@@ -45,6 +45,21 @@ export const Crop = createAnimatedIcon({
           "[data-part=crop]",
           { rotate: [0, 180, 0] },
           { duration: seconds, times: [0, 1, 1], ease: ["easeInOut", "linear"] },
+        ),
+    },
+    // the aspect ratio is tried out: the frame squeezes to landscape, stretches over to portrait, and
+    // springs back square
+    ratio: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=crop]",
+          { scaleX: [1, 1, 1, 0.62, 0.62, 1], scaleY: [1, 0.62, 0.62, 1, 1, 1] },
+          {
+            duration: seconds,
+            times: [0, 0.2, 0.35, 0.55, 0.7, 1],
+            ease: ["easeInOut", "linear", ease.inOut, "linear", ease.overshoot],
+          },
         ),
     },
   },

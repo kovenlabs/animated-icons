@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -34,21 +34,35 @@ export const CircleDot = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
         ),
     },
-    // the dot beats twice inside the still ring, the second time softer
+    // the dot beats twice, each beat sending a ripple out to the ring, which gives as it arrives
     pulse: {
-      duration: 700,
+      duration: 1100,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=dot]",
-          { scale: [1, 1.2, 1, 1.1, 1] },
-          { duration: seconds, times: [0, 0.25, 0.5, 0.7, 1], ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=dot]",
+            { scale: [1, 1.25, 0.7, 1.25, 0.7, 1] },
+            { duration: seconds, times: [0, 0.12, 0.34, 0.5, 0.72, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=ripple]",
+            { opacity: [0, 0, 1, 0, 0, 1, 0, 0], scale: [0.85, 0.85, 0.95, 1.1, 0.85, 0.95, 1.1, 1.1] },
+            { duration: seconds, times: [0, 0.1, 0.24, 0.42, 0.48, 0.62, 0.8, 1], ease: "easeOut" },
+          ),
+          animate(
+            "[data-part=ring]",
+            { scale: [1, 1, 1.05, 1, 1.05, 1] },
+            { duration: seconds, times: [0, 0.26, 0.4, 0.62, 0.78, 1], ease: "easeOut" },
+          ),
+        ]),
     },
   },
   render: () => (
     <g data-part="radio" style={pivot("50% 50%")}>
       {/* a ring is round, so it gets a true circle */}
-      <circle cx="12" cy="12" r="10" />
+      <circle data-part="ring" cx="12" cy="12" r="10" style={pivot("50% 50%")} />
+      {/* only there while it pulses: it runs from the dot to the ring without touching either */}
+      <circle data-part="ripple" cx="12" cy="12" r="6.25" stroke={slot.accent} style={flash()} />
       {/* a solid square dot, well clear of the ring even at its widest pulse: the corners round it at render */}
       <rect data-part="dot" x="9" y="9" width="6" height="6" fill={slot.accent} stroke="none" style={pivot("50% 50%")} />
     </g>

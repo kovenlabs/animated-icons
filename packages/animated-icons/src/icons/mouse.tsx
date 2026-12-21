@@ -34,7 +34,8 @@ export const Mouse = createAnimatedIcon({
           animate("[data-part=wheel]", { y: [0, 1, 0] }, { duration: seconds * 0.5, ease: "easeOut" }),
         ]),
     },
-    // the wheel rolls two notches: each one turns over the top of the wheel and the next rolls up
+    // the wheel rolls two notches: each one turns over the top of the wheel and the next rolls up, the
+    // shell dipping under the finger every time
     scroll: {
       duration: 1000,
       run: ({ animate, seconds }) =>
@@ -45,6 +46,11 @@ export const Mouse = createAnimatedIcon({
             { duration: seconds, ...ROLL, ease: ["easeIn", "linear", "easeOut", "easeIn", "linear", "easeOut"] },
           ),
           animate("[data-part=wheel]", { opacity: [1, 0, 0, 1, 0, 0, 1] }, { duration: seconds, ...ROLL }),
+          animate(
+            "[data-part=mouse]",
+            { scaleY: [1, 0.92, 1, 0.92, 1], scaleX: [1, 1.03, 1, 1.03, 1] },
+            { duration: seconds, times: [0, 0.22, 0.5, 0.72, 1], ease: "easeInOut" },
+          ),
         ]),
     },
     // picked up toward you, carried across the pad with a tilt, and set back down with a squash

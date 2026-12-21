@@ -46,14 +46,14 @@ export const Sun = createAnimatedIcon({
           animate("[data-part=disc]", { scale: [1, 0.9, 1] }, { duration: seconds, ease: "easeInOut" }),
         ]),
     },
-    // the sun lifts 2px and settles, its rays flaring as it clears the horizon
+    // the sun lifts up and away and settles back, its rays flaring as it clears the horizon
     rise: {
       duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=sun]",
-            { y: [0, -2, 0] },
+            { y: [0, -2, 0], scale: [1, 0.84, 1] },
             { duration: seconds, times: [0, 0.45, 1], ease: ["easeOut", ease.inOut] },
           ),
           animate(
@@ -65,7 +65,7 @@ export const Sun = createAnimatedIcon({
     },
   },
   render: () => (
-    <g data-part="sun">
+    <g data-part="sun" style={pivot("50% 50%")}>
       {/* a sun is round, so its disc is a true circle */}
       <circle data-part="disc" cx="12" cy="12" r="4" style={pivot("50% 50%")} />
       <g data-part="rays" stroke={slot.accent} style={pivot("50% 50%")}>

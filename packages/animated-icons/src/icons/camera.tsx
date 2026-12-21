@@ -34,14 +34,14 @@ export const Camera = createAnimatedIcon({
           ),
         ]),
     },
-    // the lens zooms in, overshoots back and settles on its subject
+    // the lens zooms right in, pulls back past the mark, hunts once more and settles on its subject
     focus: {
-      duration: 650,
+      duration: 800,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=lens]",
-          { scale: [1, 1.15, 0.92, 1] },
-          { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
+          { scale: [1, 1.35, 0.7, 1.12, 1] },
+          { duration: seconds, times: [0, 0.3, 0.58, 0.8, 1], ease: "easeInOut" },
         ),
     },
     // a pre-flash, then the real one

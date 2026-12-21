@@ -41,14 +41,16 @@ export const Bug = createAnimatedIcon({
         ])
       },
     },
-    // the antennae twitch out of step, feeling the air
+    // it stands and feels the air: the antennae whip out one after the other, reaching long, and the body
+    // leans after each
     twitch: {
       duration: 900,
       run: ({ animate, seconds }) => {
         const timing = { duration: seconds, ease: "easeInOut" as const }
         return Promise.all([
-          animate("[data-part=antenna-left]", { rotate: [0, -30, 0, -24, 0, 0] }, timing),
-          animate("[data-part=antenna-right]", { rotate: [0, 0, 30, 0, 24, 0] }, timing),
+          animate("[data-part=antenna-left]", { rotate: [0, -34, 8, -30, 0, 0], scale: [1, 1.3, 1, 1.3, 1, 1] }, timing),
+          animate("[data-part=antenna-right]", { rotate: [0, 0, 34, -8, 30, 0], scale: [1, 1, 1.3, 1, 1.3, 1] }, timing),
+          animate("[data-part=bug]", { rotate: [0, -6, 6, -5, 4, 0] }, timing),
         ])
       },
     },

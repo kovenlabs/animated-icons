@@ -26,7 +26,7 @@ export const ShieldAlert = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=guard]",
-            { y: [0, -2, -2, 0, 0, 0], scale: [1, 1.1, 1.1, 1, 1, 1], scaleY: [1, 1, 1, 0.92, 1.03, 1] },
+            { y: [0, -1.5, -1.5, 0, 0, 0], scale: [1, 1.04, 1.04, 1, 1, 1], scaleY: [1, 1, 1, 0.92, 1.03, 1] },
             { duration: seconds * 0.8, times: [0, 0.2, 0.6, 0.75, 0.88, 1], ease: "easeInOut" },
           ),
           animate(

@@ -1,9 +1,7 @@
 "use client"
 
-import { stagger } from "motion/react"
-
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -29,21 +27,36 @@ export const Boxes = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.7, 1], ease: "easeOut" },
         ),
     },
-    // the tape comes off each box and is pressed back on, one box after another; it hides while it is
-    // too short to read
+    // the tape comes off and is slapped back on, the bottom boxes first and then the top one: each box
+    // squashes under the press, and the top box rides down on the two below it
     seal: {
       duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
-            "[data-part=tape]",
-            { opacity: [1, 0, 0, 1] },
-            { duration: seconds * 0.4, delay: stagger(seconds * 0.12), times: [0, 0.3, 0.45, 1], ease: "easeOut" },
+            "[data-part=low-tape]",
+            { scaleY: [1, 0, 0, 1.4, 1], scaleX: [1, 1, 1, 1.4, 1] },
+            { duration: seconds, times: [0, 0.12, 0.22, 0.38, 0.55], ease: ["easeIn", "linear", ease.out, "easeInOut"] },
           ),
           animate(
-            "[data-part=tape]",
-            { pathLength: [1, 1, 0, 1] },
-            { duration: seconds * 0.6, delay: stagger(seconds * 0.12), times: [0, 0.18, 0.2, 1], ease: "easeOut" },
+            "[data-part=low]",
+            { scaleY: [1, 1, 0.84, 1.03, 1] },
+            { duration: seconds, times: [0, 0.25, 0.36, 0.48, 0.58], ease: "easeOut" },
+          ),
+          // 16% of the lower boxes' 9 units, so the top box never leaves their lids
+          animate(
+            "[data-part=top]",
+            { y: [0, 0, 1.44, -0.27, 0, 0], scaleY: [1, 1, 1, 1, 1, 0.84, 1.03, 1] },
+            {
+              duration: seconds,
+              y: { duration: seconds, times: [0, 0.25, 0.36, 0.48, 0.58, 1], ease: "easeOut" },
+              scaleY: { duration: seconds, times: [0, 0.25, 0.36, 0.48, 0.66, 0.77, 0.89, 1], ease: "easeOut" },
+            },
+          ),
+          animate(
+            "[data-part=top-tape]",
+            { scaleY: [1, 0, 0, 1.4, 1], scaleX: [1, 1, 1, 1.4, 1] },
+            { duration: seconds, times: [0, 0.12, 0.62, 0.8, 1], ease: ["easeIn", "linear", ease.out, "easeInOut"] },
           ),
         ]),
     },
@@ -63,13 +76,15 @@ export const Boxes = createAnimatedIcon({
       {/* a crate stack: two boxes side by side and a long one resting across both, set in 2px from their */}
       {/* outer walls. Every box is taped from the middle of its lid down its front; the lower boxes' tape */}
       {/* sits under the top box, 4px clear of its corners, and shows in full when it is lifted */}
-      <path d="M2 13h10v9H2z" />
-      <path d="M12 13h10v9H12z" />
-      <path data-part="tape" d="M8 13v3" stroke={slot.accent} />
-      <path data-part="tape" d="M16 13v3" stroke={slot.accent} />
+      <g data-part="low" style={pivot("50% 100%")}>
+        <path d="M2 13h10v9H2z" />
+        <path d="M12 13h10v9H12z" />
+        <path data-part="low-tape" d="M8 13v3" stroke={slot.accent} style={pivot("50% 0%")} />
+        <path data-part="low-tape" d="M16 13v3" stroke={slot.accent} style={pivot("50% 0%")} />
+      </g>
       <g data-part="top" style={pivot("50% 100%")}>
         <path d="M4 5h16v8H4z" />
-        <path data-part="tape" d="M12 5v3" stroke={slot.accent} />
+        <path data-part="top-tape" d="M12 5v3" stroke={slot.accent} style={pivot("50% 0%")} />
       </g>
     </g>
   ),

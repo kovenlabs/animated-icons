@@ -11,11 +11,11 @@ declare module "../lib/types" {
   }
 }
 
-/** Three rays fanning up off the lens, each scaling out from its lens end. */
+/** Three rays fanning up off the lens, each scaling out from its lens end. The torch rests switched on. */
 const RAYS = [
-  { d: "M8 4 6 2", origin: "100% 100%" },
+  { d: "M7.5 4 5.5 2", origin: "100% 100%" },
   { d: "M12 4V2", origin: "50% 100%" },
-  { d: "M16 4l2-2", origin: "0% 100%" },
+  { d: "M16.5 4l2-2", origin: "0% 100%" },
 ]
 
 /** 2 colors: torch body (primary), switch, lens glow and beam (accent). */
@@ -26,8 +26,8 @@ export const Flashlight = createAnimatedIcon({
   slots: { primary: "torch body", accent: "switch + lens glow + beam" },
   defaultVariant: "beam",
   variants: {
-    // the switch is thumbed down, the torch kicks back on it, and the beam bursts out of the lens
-    // ray by ray, overshooting before it fades
+    // the switch is thumbed off and on: the beam drops back into the lens, the torch kicks, and the rays
+    // burst out again one by one, overshooting before they settle
     beam: {
       duration: 1000,
       run: ({ animate, seconds }) =>
@@ -49,18 +49,18 @@ export const Flashlight = createAnimatedIcon({
           ),
           animate(
             "[data-part=ray]",
-            { opacity: [0, 1, 1, 0], scale: [0.3, 1.25, 1, 1] },
+            { scale: [1, 0, 0, 1.35, 1] },
             {
-              duration: seconds * 0.7,
-              times: [0, 0.3, 0.6, 1],
-              delay: stagger(seconds * 0.06, { startDelay: seconds * 0.22 }),
-              ease: [ease.overshoot, "easeOut", "easeIn"],
+              duration: seconds * 0.85,
+              times: [0, 0.14, 0.3, 0.6, 1],
+              delay: stagger(seconds * 0.06),
+              ease: ["easeIn", "linear", ease.out, "easeInOut"],
             },
           ),
         ]),
     },
     // a search in the dark: the lit torch swings to one side and the other, foreshortening as it
-    // turns away like a cylinder seen at an angle, then settles facing you and clicks off
+    // turns away like a cylinder seen at an angle, then settles facing you
     sweep: {
       duration: 1400,
       run: ({ animate, seconds }) =>
@@ -77,8 +77,8 @@ export const Flashlight = createAnimatedIcon({
           ),
           animate(
             "[data-part=ray]",
-            { opacity: [0, 1, 1, 0], scale: [0.5, 1, 1, 0.5] },
-            { duration: seconds, times: [0, 0.12, 0.85, 1], ease: "easeOut" },
+            { scale: [1, 1.3, 0.8, 1.3, 1] },
+            { duration: seconds, times: [0, 0.3, 0.5, 0.7, 1], ease: "easeInOut" },
           ),
         ]),
     },
@@ -95,7 +95,7 @@ export const Flashlight = createAnimatedIcon({
           ),
           animate(
             "[data-part=ray]",
-            { opacity: [0, 1, 0.2, 1, 0, 0.6, 0, 0, 1, 1, 0], scale: [1, 1, 1, 1, 1, 1, 1, 0.4, 1.3, 1, 1] },
+            { opacity: [1, 1, 0.2, 1, 0, 0.6, 0, 0, 1, 1, 1], scale: [1, 1, 1, 1, 1, 1, 1, 0.4, 1.35, 1, 1] },
             {
               duration: seconds,
               times: [0, 0.06, 0.12, 0.18, 0.26, 0.32, 0.38, 0.6, 0.66, 0.85, 1],
@@ -118,7 +118,7 @@ export const Flashlight = createAnimatedIcon({
     <g data-part="torch" style={pivot("50% 100%")}>
       <g stroke={slot.accent}>
         {RAYS.map(({ d, origin }) => (
-          <path key={d} data-part="ray" d={d} style={flash(origin)} />
+          <path key={d} data-part="ray" d={d} style={pivot(origin)} />
         ))}
       </g>
       {/* the lens glows inside the head, under its outline */}

@@ -19,7 +19,7 @@ export const WashingMachine = createAnimatedIcon({
   variants: {
     // the water sloshes round the drum one way and the other, the cabinet rocking against it
     wash: {
-      duration: 1400,
+      duration: 1300,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(

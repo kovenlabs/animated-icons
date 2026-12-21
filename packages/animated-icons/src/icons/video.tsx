@@ -21,39 +21,39 @@ export const Video = createAnimatedIcon({
   slots: { primary: "camera", accent: "record light" },
   defaultVariant: "record",
   variants: {
-    // the record light dims and swells back, like a camera starting to roll
+    // the record light goes out, then flashes on big and beats once more, like a camera starting to roll
     record: {
-      duration: 800,
+      duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=light]",
-          { scale: [1, 0.6, 1.2, 1], opacity: [1, 0.35, 1, 1] },
-          { duration: seconds, times: [0, 0.3, 0.65, 1], ease: "easeInOut" },
+          { scale: [1, 0.3, 1.5, 1, 1.4, 1], opacity: [1, 0, 1, 1, 1, 1] },
+          { duration: seconds, times: [0, 0.22, 0.45, 0.62, 0.78, 1], ease: "easeInOut" },
         ),
     },
-    // the lens hood flexes open and settles, zooming in on its subject
+    // the lens hood pulls back into the body, then racks out wide and settles, zooming in on its subject
     zoom: {
-      duration: 650,
+      duration: 800,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=lens]",
-          { scaleY: [1, 1.2, 0.9, 1] },
-          { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
+          { scaleX: [1, 0.3, 1.08, 1], scaleY: [1, 0.8, 1.25, 1] },
+          { duration: seconds, times: [0, 0.35, 0.68, 1], ease: "easeInOut" },
         ),
     },
-    // the whole camera draws back and pushes in toward the subject
+    // the whole camera draws back, smaller, and pushes in toward the subject
     nudge: {
-      duration: 600,
+      duration: 700,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=camera]",
-          { x: [0, -1, 2, 0] },
+          { x: [0, -1.5, 0.5, 0], scale: [1, 0.84, 1.03, 1] },
           { duration: seconds, times: [0, 0.3, 0.65, 1], ease: ease.out },
         ),
     },
   },
   render: () => (
-    <g data-part="camera">
+    <g data-part="camera" style={pivot("50% 50%")}>
       <path d={BODY} />
       {/* the hood opens off the body's right edge; its ends sit on that edge, so it can flex without a seam */}
       <path d={LENS} data-part="lens" style={pivot("0% 50%")} />

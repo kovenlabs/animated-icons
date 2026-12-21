@@ -16,10 +16,10 @@ declare module "../lib/types" {
  * beneath it, listed in the order they step.
  */
 const PRINTS = [
-  { sole: "M4 3h4l1 4-.5 5h-4L3 7Z", heel: "M4.5 16h4", stroke: slot.primary },
+  { sole: "M4.5 3H7l2 3-.5 3L8 12H4.5L3 6.5Z", heel: "M4.5 16H8v1.5H4.5Z", stroke: slot.primary },
   {
-    sole: "M16 7h4l1 4-.5 5h-4L15 11Z",
-    heel: "M15.5 20h4",
+    sole: "M17 7h2.5L21 10.5 19.5 16H16l-.5-3-.5-3Z",
+    heel: "M16 20h3.5v1.5H16Z",
     stroke: slot.accent,
   },
 ];
@@ -49,7 +49,7 @@ export const Footprints = createAnimatedIcon({
         animate(
           "[data-part=print]",
           {
-            scale: [1, 1.25, 0.85, 1.05, 1],
+            scale: [1, 1.15, 0.82, 1.03, 1],
             y: [0, -1.5, 0, 0, 0],
             opacity: [1, 0.55, 1, 1, 1],
           },

@@ -44,15 +44,15 @@ export const Ghost = createAnimatedIcon({
           ),
         ]),
     },
-    // boo! it ducks down, then lunges at you, big and wide-eyed, and drifts back
+    // boo! it ducks right down, then springs up at you, big and wide-eyed, and drifts back
     boo: {
       duration: 1000,
       run: ({ animate, seconds }) => {
         const timing = { duration: seconds, times: [0, 0.25, 0.45, 0.65, 1], ease: ["easeOut", ease.out, "linear", "easeInOut"] satisfies Easing[] }
         return Promise.all([
-          animate("[data-part=ghost]", { scale: [1, 0.95, 1.35, 1.35, 1], y: [0, 0, -1, -1, 0] }, timing),
-          animate("[data-part=body]", { scaleY: [1, 0.82, 1.06, 1, 1], scaleX: [1, 1.12, 0.95, 1, 1] }, timing),
-          animate("[data-part=eye]", { scale: [1, 0.6, 1.5, 1.5, 1] }, timing),
+          animate("[data-part=ghost]", { scale: [1, 0.86, 1.1, 1.1, 1] }, timing),
+          animate("[data-part=body]", { scaleY: [1, 0.66, 1, 1, 1], scaleX: [1, 1.2, 1, 1.06, 1], y: [0, 1.5, 0, 0, 0] }, timing),
+          animate("[data-part=eye]", { scale: [1, 0.5, 1.9, 1.9, 1] }, timing),
         ])
       },
     },

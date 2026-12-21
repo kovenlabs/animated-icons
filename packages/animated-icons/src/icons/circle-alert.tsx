@@ -18,13 +18,13 @@ export const CircleAlert = createAnimatedIcon({
   slots: { primary: "ring", accent: "exclamation mark" },
   defaultVariant: "shake",
   variants: {
-    // a quick no-no shake on its centre
+    // a quick no-no shake: it twists on its centre and knocks from side to side
     shake: {
       duration: 550,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=badge]",
-          { rotate: [0, -12, 10, -7, 4, 0] },
+          { rotate: [0, -20, 16, -11, 6, 0], x: [0, -1, 1, -0.7, 0.4, 0] },
           { duration: seconds, ease: "easeInOut" },
         ),
     },

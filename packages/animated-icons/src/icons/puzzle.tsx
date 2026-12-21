@@ -23,7 +23,7 @@ export const Puzzle = createAnimatedIcon({
   slots: { primary: "piece", accent: "snap marks" },
   defaultVariant: "flip",
   variants: {
-    // picked up toward you, the piece turns a full circle about its vertical axis (its knob swings to
+    // picked up, the piece turns a full circle about its vertical axis (its knob swings to
     // the left side and back), then drops into place with a squash and a snap
     flip: {
       duration: 1250,
@@ -40,20 +40,20 @@ export const Puzzle = createAnimatedIcon({
           ),
           animate(
             "[data-part=piece]",
-            { y: [0, -2, -2, 0, 0], scaleX: [1, 1.1, 1.1, 1.08, 1], scaleY: [1, 1.1, 1.1, 0.88, 1] },
+            { y: [0, -2, -2, 0, 0], scaleX: [1, 0.92, 0.92, 1.05, 1], scaleY: [1, 0.92, 0.92, 0.86, 1] },
             { duration: seconds, times: [0, 0.15, 0.65, 0.78, 1], ease: "easeInOut" },
           ),
           animate("[data-part=mark]", blink, { duration: seconds * 0.3, delay: seconds * 0.74, ease: "easeOut" }),
         ]),
     },
-    // lifted and twisted toward you, then pressed home: it lands a touch small with a snap and settles
+    // lifted off the board and twisted, then pressed home: it lands a touch flat with a snap and settles
     snap: {
       duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=piece]",
-            { scale: [1, 1.3, 0.9, 1], rotate: [0, -14, 0, 0], y: [0, -2, 0, 0] },
+            { scale: [1, 0.8, 1, 1], scaleY: [1, 1, 0.88, 1], rotate: [0, -20, 0, 0], y: [0, -3.5, 0, 0] },
             { duration: seconds, times: [0, 0.4, 0.6, 1], ease: ["easeOut", ease.in, ease.overshoot] },
           ),
           animate("[data-part=mark]", blink, { duration: seconds * 0.35, delay: seconds * 0.58, ease: "easeOut" }),
@@ -65,7 +65,7 @@ export const Puzzle = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=piece]",
-          { scaleY: [1, 0.62, 1.08, 0.97, 1], skewX: [0, -16, 5, -1.5, 0] },
+          { scaleY: [1, 0.62, 1.08, 0.97, 1], skewX: [0, -11, 4, -1.5, 0] },
           { duration: seconds, times: [0, 0.35, 0.62, 0.82, 1], ease: "easeInOut" },
         ),
     },

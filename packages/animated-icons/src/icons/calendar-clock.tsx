@@ -18,12 +18,23 @@ export const CalendarClock = createAnimatedIcon({
   slots: { primary: "frame + days", secondary: "binder rings", accent: "clock" },
   defaultVariant: "sweep",
   variants: {
-    // the clock is wound: both hands sweep once round the dial, the hour hand trailing the minute hand
+    // time flies: the clock swells out of its corner while the minute hand races twice round the dial and the
+    // hour hand once, and the page is tugged along with it
     sweep: {
       duration: 1200,
       run: ({ animate, seconds }) =>
         Promise.all([
-          animate("[data-part=minute]", { rotate: [0, 360] }, { duration: seconds, ease: "easeInOut" }),
+          animate(
+            "[data-part=clock]",
+            { scale: [1, 1.08, 1.08, 1] },
+            { duration: seconds, times: [0, 0.25, 0.75, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=calendar]",
+            { rotate: [0, -3, 5, 0], scale: [1, 0.96, 0.96, 1] },
+            { duration: seconds, times: [0, 0.25, 0.75, 1], ease: "easeInOut" },
+          ),
+          animate("[data-part=minute]", { rotate: [0, 720] }, { duration: seconds, ease: "easeInOut" }),
           animate(
             "[data-part=hour]",
             { rotate: [0, 360] },

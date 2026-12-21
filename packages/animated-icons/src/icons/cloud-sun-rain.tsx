@@ -20,21 +20,23 @@ declare module "../lib/types" {
 const CLOUD = "M5 19l-3-3v-1.5l2-2h1l1.5-2.5 2-1.5h2l2 1.5 1.5 2.5h1l2 2v1.5l-3 3"
 
 /** The sun, upper right, and the three short rays that clear the cloud: up, up-right and right. */
-const SUN = { x: 14, y: 10, r: 3 }
+const SUN = { x: 15, y: 9, r: 3 }
+/** How far out from its centre the rays end. */
+const REACH = 7.25
 const RAYS = [-90, -45, 0].map((deg) => {
   const [cos, sin] = [Math.cos((deg * Math.PI) / 180), Math.sin((deg * Math.PI) / 180)]
   const at = (r: number) => `${+(SUN.x + r * cos).toFixed(3)} ${+(SUN.y + r * sin).toFixed(3)}`
-  return `M${at(7)}L${at(8)}`
+  return `M${at(6.5)}L${at(REACH)}`
 })
 
-/** The rays' box runs from the up ray (x 14) to the right ray's tip (x 22), and from y 2 down to the right ray (y 10). */
+/** The rays' box runs right from the up ray and up from the right ray, so the sun's centre is its bottom left corner. */
 const RAYS_ORIGIN = "0% 100%"
 
 /**
- * The whole sun's box (disc and rays): x 11 to 22, y 2 to 13. Its origin sits at the disc's centre,
- * so it shrinks and swells round the disc.
+ * The whole sun's box runs from the disc's left and bottom edges to the tips of the rays. Its origin
+ * sits at the disc's centre, so it shrinks and swells round the disc.
  */
-const SUN_ORIGIN = `${(((SUN.x - 11) / 11) * 100).toFixed(3)}% ${(((SUN.y - 2) / 11) * 100).toFixed(3)}%`
+const SUN_ORIGIN = `${((SUN.r / (SUN.r + REACH)) * 100).toFixed(3)}% ${((REACH / (SUN.r + REACH)) * 100).toFixed(3)}%`
 
 /** Three drops, listed in the order they fall: one under the cloud, two inside its open base. */
 const DROPS = [

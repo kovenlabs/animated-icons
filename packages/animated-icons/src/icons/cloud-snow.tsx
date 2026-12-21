@@ -56,13 +56,13 @@ export const CloudSnow = createAnimatedIcon({
           { duration: seconds * 0.7, delay: stagger(seconds * 0.075), ease: "easeInOut" },
         ),
     },
-    // the flakes glint in turn
+    // the flakes glint in turn: each shrinks to a speck, then flares big as it turns over
     twinkle: {
       duration: 900,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=flake]",
-          { scale: [1, 1.6, 1], rotate: [0, 45, 0] },
+          { scale: [1, 0.3, 1.8, 1], rotate: [0, 0, 90, 0], opacity: [1, 0.4, 1, 1] },
           { duration: seconds * 0.6, delay: stagger(seconds * 0.1), ease: "easeInOut" },
         ),
     },

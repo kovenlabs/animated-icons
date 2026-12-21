@@ -15,7 +15,7 @@ declare module "../lib/types" {
 const STAR = "M12 5.3 12.8 7.2 14.9 7.4 13.2 8.7 13.8 10.7 12 9.6 10.2 10.7 10.8 8.7 9.2 7.4 11.2 7.2Z"
 
 /** Diamonds either side of the stem that only exist in motion. */
-const SPARKLES = ["M3.5 12 5 13.5 3.5 15 2 13.5Z", "M20.5 12 22 13.5 20.5 15 19 13.5Z"]
+const SPARKLES = ["M3.5 11 5.5 14 3.5 17 1.5 14Z", "M20.5 11 22.5 14 20.5 17 18.5 14Z"]
 
 /** 2 colors: cup, handles and base (primary), star and sparkles (accent). */
 export const Trophy = createAnimatedIcon({
@@ -25,11 +25,16 @@ export const Trophy = createAnimatedIcon({
   slots: { primary: "cup + handles + base", accent: "star + sparkles" },
   defaultVariant: "shine",
   variants: {
-    // the star swells and settles while a sparkle winks either side
+    // the cup turns a little to catch the light, the star swells, and a sparkle winks either side
     shine: {
-      duration: 800,
+      duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
+          animate(
+            "[data-part=trophy]",
+            { scaleX: [1, 0.76, 1.05, 1], scaleY: [1, 1.05, 0.98, 1], skewY: [0, 5, -2, 0] },
+            { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
+          ),
           animate(
             "[data-part=star]",
             { scale: [1, 1.3, 1], rotate: [0, -12, 0] },
@@ -37,7 +42,7 @@ export const Trophy = createAnimatedIcon({
           ),
           animate("[data-part=sparkle]", blink, {
             duration: seconds * 0.6,
-            delay: stagger(seconds * 0.15, { startDelay: seconds * 0.15 }),
+            delay: stagger(seconds * 0.15, { startDelay: seconds * 0.25 }),
             ease: "easeOut",
           }),
         ]),

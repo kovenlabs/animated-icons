@@ -72,9 +72,10 @@ export const Container = createAnimatedIcon({
     <g data-part="crate" style={pivot("50% 100%")}>
       <g data-part="box" style={pivot("50% 50%")}>
         {/* a long box seen from above its front corner, its edges at a 2:1 rake: the outline, then */}
-        {/* the top's two near edges and the front corner */}
+        {/* the top's two near edges and the front corner, which stop a hair inside the outline so no cap */}
+        {/* pokes out where its corners are rounded off */}
         <path d="M2 9l12-6 8 4v8l-12 6-8-4z" />
-        <path d="M2 9l8 4 12-6M10 13v8" />
+        <path d="M2.8 9.4 10 13l11.2-5.6M10 13v7.2" />
         {/* ribs down the long side, 4 apart, and the seam between the doors on the end */}
         <path d="M14 11v8M18 9v8M6 11v8" stroke={slot.accent} />
       </g>

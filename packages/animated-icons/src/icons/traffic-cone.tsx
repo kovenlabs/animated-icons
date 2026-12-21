@@ -32,17 +32,16 @@ export const TrafficCone = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // springs off its base, stretching tall, and lands with a squash and a jiggle
+    // crouches, springs off its base, and lands with a squash and a jiggle
     hop: {
-      clip: false,
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=cone]",
           {
-            y: [0, 1, -6, 0, 0, 0],
-            scaleY: [1, 0.8, 1.15, 0.78, 1.06, 1],
-            scaleX: [1, 1.15, 0.9, 1.18, 0.97, 1],
+            y: [0, 0, -3.5, 0, 0, 0],
+            scaleY: [1, 0.72, 0.92, 0.72, 1.06, 1],
+            scaleX: [1, 1.12, 0.9, 1.15, 0.97, 1],
           },
           { duration: seconds, times: [0, 0.15, 0.45, 0.7, 0.85, 1], ease: ["easeOut", ease.out, ease.in, "easeOut", "easeInOut"] },
         ),

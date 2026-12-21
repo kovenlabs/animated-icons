@@ -34,13 +34,13 @@ export const Plus = createAnimatedIcon({
           { duration: seconds, ease: ease.overshoot },
         ),
     },
-    // two soft beats, the second smaller
+    // two beats, the second smaller
     pulse: {
       duration: 800,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=cross]",
-          { scale: [1, 1.15, 1, 1.07, 1] },
+          { scale: [1, 1.28, 0.94, 1.14, 1] },
           { duration: seconds, times: [0, 0.25, 0.5, 0.7, 1], ease: "easeInOut" },
         ),
     },

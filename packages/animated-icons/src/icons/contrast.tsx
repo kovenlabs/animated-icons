@@ -37,15 +37,15 @@ export const Contrast = createAnimatedIcon({
           { duration: seconds, times: [0, 0.22, 1], ease: ["easeOut", [0.5, 0, 0.3, 1.25]] },
         ),
     },
-    // the whole dial is flipped like a coin: it hops, turns over about its vertical axis, and lands
+    // the whole dial is flipped like a coin: it hops, turns over about its vertical axis, a little smaller up
+    // there so it stays in the frame, and lands
     toss: {
       duration: 1200,
-      clip: false,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=contrast]",
-            { scaleX: [1, 1, 0, -1, 0, 1, 1] },
+            { scaleX: [1, 1, 0, -0.84, 0, 1, 1] },
             {
               duration: seconds,
               times: [0, 0.1, 0.25, 0.4, 0.55, 0.7, 1],
@@ -54,7 +54,7 @@ export const Contrast = createAnimatedIcon({
           ),
           animate(
             "[data-part=contrast]",
-            { y: [0, -3.5, 0, 0, 0], scaleY: [1, 1.06, 1, 0.88, 1] },
+            { y: [0, -2, 0, 1, 0], scaleY: [1, 0.84, 1, 0.86, 1] },
             { duration: seconds, times: [0, 0.4, 0.7, 0.8, 1], ease: ["easeOut", "easeIn", "easeOut", "easeInOut"] },
           ),
         ]),

@@ -82,7 +82,7 @@ export const HardDrive = createAnimatedIcon({
       <g data-part="turn" style={pivot("50% 50%")}>
         {/* the slanted top face reads as the drive's lid seen from above; the front panel below it */}
         <path d="M2 12 5 4h14l3 8v8H2Z" />
-        <path d="M2 12h20" />
+        <path d="M2.5 12h19" />
         <g data-part="lights" fill={slot.accent} stroke="none">
           <rect data-part="light-1" x="5" y="15" width="2" height="2" />
           <rect data-part="light-2" x="9" y="15" width="2" height="2" />

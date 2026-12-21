@@ -59,17 +59,24 @@ export function restingPose(keyframes: Keyframes): Keyframes {
 const copyKeyframes = (keyframes: Keyframes): Keyframes =>
   Object.fromEntries(Object.entries(keyframes).map(([key, value]) => [key, Array.isArray(value) ? [...value] : value]))
 
+/** How far past its path a full draw reaches. Browsers measure a curve slightly short, so a dash of exactly 1 stops shy of its end. */
+const OVERDRAW = 1.05
+
 /**
  * motion draws `pathLength` as the dash pattern `pl (1 - pl)`: the next dash starts right at the path's
- * end, and its cap paints a stray dot there mid-draw. A spacing of 1 pushes that dash off the path.
+ * end, and its cap paints a stray dot there mid-draw. A spacing of 1 pushes that dash off the path, and a
+ * little overdraw makes sure a finished line is whole. A variant that sets its own spacing or offset keeps it.
  */
-const withPathSpacing = (keyframes: Keyframes): Keyframes =>
-  "pathLength" in keyframes && !("pathSpacing" in keyframes)
-    ? {
-        ...keyframes,
-        pathSpacing: Array.isArray(keyframes.pathLength) ? keyframes.pathLength.map(() => 1) : 1,
-      }
-    : keyframes
+const withFullDraw = (keyframes: Keyframes): Keyframes => {
+  const { pathLength } = keyframes
+  if (pathLength === undefined || "pathSpacing" in keyframes || "pathOffset" in keyframes) return keyframes
+  const reach = (value: unknown) => (typeof value === "number" ? value * OVERDRAW : value)
+  return {
+    ...keyframes,
+    pathLength: Array.isArray(pathLength) ? pathLength.map(reach) : reach(pathLength),
+    pathSpacing: Array.isArray(pathLength) ? pathLength.map(() => 1) : 1,
+  }
+}
 
 /** motion's transform keys. On SVG, motion 13 routes a key to `transform` only if it's also a CSS property. */
 const TRANSFORM_KEYS = new Set([
@@ -181,7 +188,8 @@ export function createAnimatedIcon<const V extends string>(definition: IconDefin
           inFlight.current = cycle
 
           // Track every animation so an interrupt can stop it, and start restarts from the current pose.
-          const tracked = ((target: unknown, keyframes: unknown, transition?: unknown) => {
+          const tracked = ((target: unknown, authored: unknown, transition?: unknown) => {
+            const keyframes = isKeyframes(authored) ? withFullDraw(authored) : authored
             if (isKeyframes(keyframes)) {
               cycle.touched.push([target, restingPose(keyframes)])
               routeTransforms(scope.current, target, keyframes)
@@ -189,8 +197,8 @@ export function createAnimatedIcon<const V extends string>(definition: IconDefin
             // always hand motion fresh arrays: it resolves keyframes in place, and icons share some (`blink`)
             const next = isKeyframes(keyframes)
               ? restart
-                ? fromCurrent(withPathSpacing(keyframes))
-                : copyKeyframes(withPathSpacing(keyframes))
+                ? fromCurrent(keyframes)
+                : copyKeyframes(keyframes)
               : keyframes
             const controls = animateAny(target, next, isKeyframes(next) ? perSegmentEase(next, transition) : transition)
             cycle.controls.push(controls)

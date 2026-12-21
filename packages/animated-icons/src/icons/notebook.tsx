@@ -5,7 +5,7 @@ import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    notebook: "write" | "hop"
+    notebook: "write" | "hop" | "flip"
   }
 }
 
@@ -64,16 +64,30 @@ export const Notebook = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.7, 1], ease: "easeOut" },
         ),
     },
+    // the cover swings open toward you on its rings, edge-on and tipped in perspective, and flaps shut
+    // again; the rings stay put
+    flip: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=cover]",
+          { scaleX: [1, 0.12, 0.12, 1.04, 1], skewY: [0, -5, -5, 1, 0] },
+          { duration: seconds, times: [0, 0.35, 0.5, 0.85, 1], ease: "easeInOut" },
+        ),
+    },
   },
   render: () => (
     <g data-part="notebook" style={pivot("50% 100%")}>
-      <path d="M5 2h15v20H5z" />
-      <path d={RINGS} />
-      <g stroke={slot.accent}>
-        {LINES.map(({ part, d }) => (
-          <path key={part} data-part={part} d={d} />
-        ))}
+      {/* the cover and its writing swing together, hinged on the left edge */}
+      <g data-part="cover" style={pivot("0% 50%")}>
+        <path d="M5 2h15v20H5z" />
+        <g stroke={slot.accent}>
+          {LINES.map(({ part, d }) => (
+            <path key={part} data-part={part} d={d} />
+          ))}
+        </g>
       </g>
+      <path d={RINGS} />
     </g>
   ),
 })

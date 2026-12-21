@@ -38,7 +38,7 @@ beforeEach(() => {
 })
 
 describe("drawing strokes on", () => {
-  it("pads pathLength with pathSpacing 1, so no stray dash paints a dot at the path's end", async () => {
+  it("draws slightly past the path's end and pads the dash, so a line ends whole and no stray dash paints a dot", async () => {
     const Icon = createAnimatedIcon({
       name: "stub",
       category: "status",
@@ -53,7 +53,7 @@ describe("drawing strokes on", () => {
     render(<Icon data-testid="icon" />)
     fireEvent.pointerEnter(screen.getByTestId("icon"))
     await flush()
-    expect(animateSpy).toHaveBeenCalledWith("[data-part=a]", { pathLength: [0, 1], pathSpacing: [1, 1] }, undefined)
+    expect(animateSpy).toHaveBeenCalledWith("[data-part=a]", { pathLength: [0, 1.05], pathSpacing: [1, 1] }, undefined)
   })
 })
 

@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "file-search": "look" | "zoom"
+    "file-search": "look" | "zoom" | "scan"
   }
 }
 
@@ -28,11 +28,26 @@ export const FileSearch = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the lens magnifies and settles
+    // the lens comes up toward you, magnifying, and settles
     zoom: {
-      duration: 650,
+      duration: 800,
       run: ({ animate, seconds }) =>
-        animate("[data-part=lens]", { scale: [1, 1.15, 1] }, { duration: seconds, ease: ease.out }),
+        animate(
+          "[data-part=lens]",
+          { scale: [1, 1.3, 1.3, 1], x: [0, -1, -1, 0], y: [0, -1, -1, 0] },
+          { duration: seconds, times: [0, 0.35, 0.55, 1], ease: [ease.out, "linear", "easeInOut"] },
+        ),
+    },
+    // the lens slides in over the page, reads it from top to bottom, and slides back out to its corner
+    scan: {
+      duration: 1300,
+      clip: false,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=lens]",
+          { x: [0, -5, -5, -5, 0], y: [0, -4, -1.5, -1, 0], rotate: [0, -10, 0, 0, 0] },
+          { duration: seconds, times: [0, 0.3, 0.6, 0.68, 1], ease: "easeInOut" },
+        ),
     },
   },
   render: () => (
@@ -44,7 +59,7 @@ export const FileSearch = createAnimatedIcon({
         <path d="M13 2v5h5" />
         <g data-part="lens" stroke={slot.accent} style={pivot("40% 40%")}>
           <circle cx="16" cy="17" r="3" />
-          <path d="M18.5 19.5 21 22" />
+          <path d="M18.5 19.5 20.5 21.5" />
         </g>
       </>
     </g>

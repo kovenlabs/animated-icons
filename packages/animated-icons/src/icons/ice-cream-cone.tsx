@@ -56,16 +56,16 @@ export const IceCreamCone = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // held out to you: the cone tips and comes up close, the scoop swinging after it, then draws back
+    // held out to you: the cone crouches, then stretches out and tips over to one side, the scoop swinging
+    // after it, and draws back upright
     offer: {
       duration: 1200,
-      clip: true,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=cone-scoop]",
-            { scale: [1, 1.22, 1.22, 1], rotate: [0, -14, -14, 0], y: [0, -1, -1, 0] },
-            { duration: seconds, times: [0, 0.35, 0.6, 1], ease: ["easeOut", "linear", ease.overshoot] },
+            { scale: [1, 0.86, 1.02, 1.02, 1], rotate: [0, 8, -18, -18, 0], x: [0, 0, 3, 3, 0] },
+            { duration: seconds, times: [0, 0.15, 0.4, 0.62, 1], ease: ["easeOut", ease.out, "linear", ease.overshoot] },
           ),
           animate(
             "[data-part=scoop]",

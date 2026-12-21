@@ -37,15 +37,24 @@ export const Eye = createAnimatedIcon({
           { duration: seconds, times: [0, 0.15, 0.4, 0.55, 0.8, 1], ease: "easeInOut" },
         ),
     },
-    // the pupil narrows, then widens as it settles on something
+    // squints with a pinprick pupil, then opens wide, pupil and all, as it settles on something
     focus: {
-      duration: 650,
-      run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=pupil]",
-          { scale: [1, 0.5, 1.2, 1] },
-          { duration: seconds, times: [0, 0.35, 0.7, 1], ease: ease.out },
-        ),
+      duration: 900,
+      run: ({ animate, seconds }) => {
+        const timing = { duration: seconds, times: [0, 0.3, 0.45, 0.7, 1] }
+        return Promise.all([
+          animate(
+            "[data-part=eye]",
+            { scaleY: [1, 0.62, 0.62, 1.18, 1] },
+            { ...timing, ease: ["easeInOut", "linear", ease.out, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=pupil]",
+            { scale: [1, 0.6, 0.6, 1.35, 1] },
+            { ...timing, ease: ["easeInOut", "linear", ease.out, "easeInOut"] },
+          ),
+        ])
+      },
     },
   },
   render: () => (

@@ -72,11 +72,22 @@ export const MessageOff = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate("[data-part=message]", { rotate: [0, -6, 4, -2, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
-    // the slash presses in from its middle
+    // the slash shrinks in to its middle, letting the bubble show, then springs back out and knocks it
     pop: {
-      duration: 450,
+      duration: 700,
       run: ({ animate, seconds }) =>
-        animate("[data-part=slash]", { scale: [1, 1.08, 1] }, { duration: seconds, ease: ease.out }),
+        Promise.all([
+          animate(
+            "[data-part=slash]",
+            { scale: [1, 0.45, 1.06, 1] },
+            { duration: seconds, times: [0, 0.3, 0.6, 1], ease: ["easeInOut", ease.out, "easeInOut"] },
+          ),
+          animate(
+            "[data-part=message]",
+            { rotate: [0, 0, -9, 6, -2, 0] },
+            { duration: seconds, times: [0, 0.35, 0.5, 0.68, 0.85, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => <Drawing />,

@@ -27,14 +27,14 @@ export const Hand = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // a high five: the palm draws back, then pushes out towards you, holds the slap, and settles
+    // a high five: the palm draws well back, then slaps out towards you until it fills the frame, holds, and settles
     push: {
       duration: 850,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=hand]",
-          { scale: [1, 0.85, 1.35, 1.35, 1], y: [0, 1, -1, -1, 0] },
-          { duration: seconds, times: [0, 0.25, 0.45, 0.6, 1], ease: ["easeOut", ease.in, "linear", ease.overshoot] },
+          { scale: [1, 0.7, 1.08, 1.08, 1] },
+          { duration: seconds, times: [0, 0.32, 0.5, 0.64, 1], ease: ["easeOut", ease.in, "linear", "easeInOut"] },
         ),
     },
     // turned round on its upright axis to show the back of the hand, and round again to the palm

@@ -31,14 +31,15 @@ export const Cake = createAnimatedIcon({
   slots: { primary: "cake + candle", accent: "flame + sprinkles" },
   defaultVariant: "blow",
   variants: {
-    // the flame flickers, is blown sideways and out in a wisp of smoke, then relights with a pop
+    // a puff of breath: the flame flickers and is blown over sideways, the whole cake leaning with it, and
+    // goes out in a curl of smoke; then it relights with a flare that makes the cake jump
     blow: {
       duration: 1400,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=flame]",
-            { skewX: [0, -12, 10, 35, 0, 0, 0], scale: [1, 1.1, 0.95, 0, 0, 1.4, 1] },
+            { skewX: [0, 14, -12, -45, 0, 0, 0], scale: [1, 1.2, 0.95, 0, 0, 1.5, 1] },
             {
               duration: seconds,
               times: [0, 0.1, 0.22, 0.36, 0.66, 0.84, 1],
@@ -47,8 +48,13 @@ export const Cake = createAnimatedIcon({
           ),
           animate(
             "[data-part=smoke]",
-            { y: [0, -1, -3], x: [0, 1, 2], opacity: [0, 1, 0] },
+            { y: [0, -1, -2.5], x: [0, 1, 2.5], opacity: [0, 1, 0], scale: [0.8, 1.3, 1.6] },
             { duration: seconds * 0.4, delay: seconds * 0.33, ease: "easeOut" },
+          ),
+          animate(
+            "[data-part=cake]",
+            { skewX: [0, 0, -9, 4, 0, 0, 0], scaleY: [1, 1, 0.96, 1, 1, 0.9, 1] },
+            { duration: seconds, times: [0, 0.2, 0.36, 0.5, 0.62, 0.78, 1], ease: "easeInOut" },
           ),
         ]),
     },

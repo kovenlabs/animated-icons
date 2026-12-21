@@ -5,7 +5,7 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "piggy-bank": "drop" | "wiggle"
+    "piggy-bank": "drop" | "wiggle" | "bounce"
   }
 }
 
@@ -50,6 +50,37 @@ export const PiggyBank = createAnimatedIcon({
           { rotate: [0, -7, 6, -4, 2, 0] },
           { duration: seconds, ease: "easeInOut" },
         ),
+    },
+    // the pig crouches and springs up, tossing its coin; the coin turns over in the air while the pig lands,
+    // and settles back over the slot
+    bounce: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=pig]",
+            { y: [0, 0, -2, 0, 0, 0], scaleY: [1, 0.8, 1.04, 0.84, 1.03, 1], scaleX: [1, 1.08, 0.96, 1.08, 0.99, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.18, 0.38, 0.56, 0.75, 1],
+              ease: ["easeOut", "easeOut", "easeIn", "easeOut", "easeInOut"],
+            },
+          ),
+          animate(
+            "[data-part=coin]",
+            { y: [0, 2.5, -2, -2.5, 0.8, 0] },
+            {
+              duration: seconds,
+              times: [0, 0.18, 0.38, 0.5, 0.82, 1],
+              ease: ["easeOut", "easeOut", "easeOut", "easeIn", "easeOut"],
+            },
+          ),
+          animate(
+            "[data-part=coin]",
+            { scaleX: [1, 1, 0.2, 1, 0.2, 1, 1] },
+            { duration: seconds, times: [0, 0.26, 0.38, 0.5, 0.62, 0.74, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (

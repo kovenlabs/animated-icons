@@ -46,11 +46,22 @@ export const UserPlus = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the plus swells once from its centre
+    // the plus beats twice like a heart, drawing in before each swell, and the head gives with it
     pulse: {
-      duration: 500,
+      duration: 800,
       run: ({ animate, seconds }) =>
-        animate("[data-part=plus]", { scale: [1, 1.2, 1] }, { duration: seconds, ease: "easeInOut" }),
+        Promise.all([
+          animate(
+            "[data-part=plus]",
+            { scale: [1, 0.6, 1.3, 0.7, 1.25, 1] },
+            { duration: seconds, times: [0, 0.18, 0.4, 0.58, 0.78, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=head]",
+            { scale: [1, 1.05, 0.92, 1.04, 0.94, 1] },
+            { duration: seconds, times: [0, 0.18, 0.4, 0.58, 0.78, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (

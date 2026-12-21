@@ -14,9 +14,9 @@ declare module "../lib/types" {
  * outward (the end it scales from).
  */
 const SPARKS = [
-  { d: "M15.5 15.5v2", origin: "50% 0%" },
-  { d: "M17.5 13.5l1.5 1.5", origin: "0% 0%" },
-  { d: "M19.5 11.5h2", origin: "0% 50%" },
+  { d: "M17 16.5v2", origin: "50% 0%" },
+  { d: "M19 14.5l1.5 1.5", origin: "0% 0%" },
+  { d: "M21 12.5h1", origin: "0% 50%" },
 ]
 
 /** 2 colors: handle (primary), head and impact sparks (accent). */
@@ -83,9 +83,9 @@ export const Hammer = createAnimatedIcon({
         {/* swings from the end of the grip, its box's bottom-left corner */}
         <g data-part="hammer" style={pivot("0% 100%")}>
           {/* the handle starts under the head's edge, so its cap hides in the stroke */}
-          <path d="M11 10 3 18" />
+          <path d="M12 10.5 3 19.5" />
           {/* a block head across the handle; the face is its lower-right end */}
-          <path d="M8 7l3-3 6 6-3 3Z" stroke={slot.accent} />
+          <path d="M8.5 7l3-3 7 7-3 3Z" stroke={slot.accent} />
         </g>
       </g>
     </>

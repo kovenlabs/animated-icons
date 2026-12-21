@@ -23,12 +23,12 @@ export const Landmark = createAnimatedIcon({
     // the roof lifts off as the columns sink into the ground; they rise again one by one, overshooting,
     // and the roof drops back onto them
     build: {
-      duration: 1300,
+      duration: 1150,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=roof]",
-            { y: [0, -3.5, -3.5, 0.6, 0], rotate: [0, -6, -6, 0, 0] },
+            { y: [0, -1.5, -1.5, 0.6, 0], rotate: [0, -5, -5, 0, 0] },
             { duration: seconds, times: [0, 0.2, 0.74, 0.86, 1], ease: ["easeOut", "linear", ease.in, "easeOut"] },
           ),
           animate(
@@ -56,20 +56,20 @@ export const Landmark = createAnimatedIcon({
           animate("[data-part=columns]", { x: [0, 1.5, 0, -1.5, 0] }, { duration: seconds, ease: "easeInOut" }),
         ]),
     },
-    // the bank looms toward you from its ground line and settles back; the roof lifts a beat late
+    // the bank draws back, then looms toward you from its ground line and settles; the roof lifts a beat late
     approach: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=landmark]",
-            { scale: [1, 1.2, 0.95, 1] },
-            { duration: seconds, times: [0, 0.4, 0.7, 1], ease: "easeInOut" },
+            { scale: [1, 0.78, 1.07, 1] },
+            { duration: seconds, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
           ),
           animate(
             "[data-part=roof]",
-            { y: [0, 0, -1.5, 0.6, 0] },
-            { duration: seconds, times: [0, 0.25, 0.5, 0.75, 1], ease: "easeInOut" },
+            { y: [0, 0.6, -0.8, 0.4, 0] },
+            { duration: seconds, times: [0, 0.35, 0.72, 0.88, 1], ease: "easeInOut" },
           ),
         ]),
     },

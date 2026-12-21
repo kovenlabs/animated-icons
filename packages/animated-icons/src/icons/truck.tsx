@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { flash, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    truck: "deliver" | "bounce"
+    truck: "deliver" | "bounce" | "load"
   }
 }
 
@@ -52,8 +52,30 @@ export const Truck = createAnimatedIcon({
           ),
           animate(
             "[data-part=cargo]",
-            { y: [0, -2.5, 0, -1.5, 0] },
+            { y: [0, -2, 0, -1.5, 0] },
             { duration: seconds, ease: "easeInOut" },
+          ),
+        ]),
+    },
+    // hoisted off by a crane, straight up through the frame, and a fresh box is dropped on the bed: the
+    // truck sinks onto its wheels under the weight and the box squashes and settles
+    load: {
+      clip: true,
+      duration: 1300,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=cargo]",
+            {
+              y: [0, -18, -18, 0, 0, 0],
+              scaleY: [1, 1, 1, 1, 0.86, 1],
+            },
+            { duration: seconds, times: [0, 0.35, 0.42, 0.7, 0.8, 1], ease: ["easeIn", "linear", "easeIn", "easeOut", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=truck]",
+            { scaleY: [1, 1.05, 1, 1, 0.9, 1] },
+            { duration: seconds, times: [0, 0.2, 0.35, 0.7, 0.8, 1], ease: ["easeOut", "easeInOut", "linear", "easeOut", ease.overshoot] },
           ),
         ]),
     },

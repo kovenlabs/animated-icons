@@ -22,6 +22,7 @@ const COLUMNS = [
 /** 1 color. */
 export const GripVertical = createAnimatedIcon({
   name: "grip-vertical",
+  family: "grip",
   category: "layout",
   keywords: ["drag", "handle", "reorder", "move", "grab", "sort", "dots"],
   slots: { primary: "dots" },

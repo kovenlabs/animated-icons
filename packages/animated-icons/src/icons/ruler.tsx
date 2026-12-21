@@ -3,11 +3,11 @@
 import { stagger } from "motion/react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    ruler: "measure" | "slide"
+    ruler: "measure" | "slide" | "level"
   }
 }
 
@@ -27,15 +27,15 @@ export const Ruler = createAnimatedIcon({
   slots: { primary: "ruler", accent: "ticks" },
   defaultVariant: "measure",
   variants: {
-    // the ticks run along the ruler like a count: one after another each shrinks back into the edge
-    // and grows out again
+    // the ticks run along the ruler like a count: one after another each shrinks back into the edge, then
+    // shoots out most of the way across and settles
     measure: {
       duration: 900,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=tick]",
-          { scale: [1, 0, 1] },
-          { duration: seconds * 0.5, times: [0, 0.35, 1], delay: stagger(seconds * 0.15), ease: "easeInOut" },
+          { scale: [1, 0, 1.6, 1] },
+          { duration: seconds * 0.55, times: [0, 0.25, 0.6, 1], delay: stagger(seconds * 0.15), ease: "easeInOut" },
         ),
     },
     // the ruler slides along its own length, out a little and back, and settles
@@ -46,6 +46,16 @@ export const Ruler = createAnimatedIcon({
           "[data-part=ruler]",
           { x: [0, 1.5, -1.5, 0.5, 0], y: [0, 1.5, -1.5, 0.5, 0] },
           { duration: seconds, ease: "easeInOut" },
+        ),
+    },
+    // swung down to lie dead level, held a beat against the line, and tipped back onto the slant
+    level: {
+      duration: 1200,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=ruler]",
+          { rotate: [0, 6, -45, -45, 0] },
+          { duration: seconds, times: [0, 0.14, 0.45, 0.6, 1], ease: ["easeOut", ease.overshoot, "linear", ease.overshoot] },
         ),
     },
   },

@@ -51,7 +51,7 @@ export const Piano = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=piano]",
-          { scaleY: [1, 0.55, 0.55, 1], skewX: [0, -28, -28, 0], y: [0, 1, 1, 0] },
+          { scaleY: [1, 0.55, 0.55, 1], scaleX: [1, 0.82, 0.82, 1], skewX: [0, -22, -22, 0], x: [0, -2.2, -2.2, 0] },
           { duration: seconds, times: [0, 0.3, 0.6, 1], ease: ["easeInOut", "linear", ease.overshoot] },
         ),
     },

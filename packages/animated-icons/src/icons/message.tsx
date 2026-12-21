@@ -20,12 +20,13 @@ export const Message = createAnimatedIcon({
   defaultVariant: "typing",
   defaults: { trigger: "inView", interval: 500 },
   variants: {
+    // the dots jump one after another, swelling at the top, like someone typing
     typing: {
-      duration: 700,
+      duration: 800,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=dot]",
-          { y: [0, -2, 0] },
+          { y: [0, -2.5, 0.5, 0], scale: [1, 1.6, 0.85, 1] },
           { duration: seconds * 0.65, delay: stagger(seconds * 0.17), ease: "easeInOut" },
         ),
     },

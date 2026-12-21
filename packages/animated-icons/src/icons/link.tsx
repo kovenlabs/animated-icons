@@ -8,7 +8,7 @@ import { useShapedDrawing } from "../lib/shape"
 
 declare module "../lib/types" {
   interface IconVariants {
-    link: "bend" | "pull"
+    link: "bend" | "pull" | "twist"
   }
 }
 
@@ -67,17 +67,22 @@ function Drawing() {
   )
   // drawn in its own component (for the mask ids), so it shapes its corners from context
   return useShapedDrawing(
-    <>
-      {mask(cutBack, OVER_BACK, "front")}
-      {mask(cutFront, OVER_FRONT, "back")}
-      {/* the masks stay put on the outer groups; the links move inside them */}
-      <g mask={`url(#${cutBack})`}>
-        <path data-part="back" d={outline(BACK)} style={aboutJoint(BACK)} />
+    // turned to lie level, so the chain can roll about its own length, then turned back inside
+    <g transform="rotate(-45 12 12)">
+      <g data-part="chain" style={pivot("50% 50%")}>
+        <g transform="rotate(45 12 12)">
+          {mask(cutBack, OVER_BACK, "front")}
+          {mask(cutFront, OVER_FRONT, "back")}
+          {/* the masks stay put on the outer groups; the links move inside them */}
+          <g mask={`url(#${cutBack})`}>
+            <path data-part="back" d={outline(BACK)} style={aboutJoint(BACK)} />
+          </g>
+          <g mask={`url(#${cutFront})`}>
+            <path data-part="front" d={outline(FRONT)} stroke={slot.accent} style={aboutJoint(FRONT)} />
+          </g>
+        </g>
       </g>
-      <g mask={`url(#${cutFront})`}>
-        <path data-part="front" d={outline(FRONT)} stroke={slot.accent} style={aboutJoint(FRONT)} />
-      </g>
-    </>,
+    </g>,
   )
 }
 
@@ -92,14 +97,14 @@ export const Link = createAnimatedIcon({
   slots: { primary: "back link", accent: "front link" },
   defaultVariant: "bend",
   variants: {
-    // the chain flexes at the joint, both ends lifting, and straightens out
+    // the chain flexes at the joint, both ends lifting, sags back the other way and straightens out
     bend: {
       duration: 800,
       run: ({ animate, seconds }) => {
         const timing = { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" as const }
         return Promise.all([
-          animate("[data-part=back]", { rotate: [0, 6, -2, 0] }, timing),
-          animate("[data-part=front]", { rotate: [0, -6, 2, 0] }, timing),
+          animate("[data-part=back]", { rotate: [0, 10, -5, 0] }, timing),
+          animate("[data-part=front]", { rotate: [0, -10, 5, 0] }, timing),
         ])
       },
     },
@@ -114,6 +119,16 @@ export const Link = createAnimatedIcon({
           animate("[data-part=front]", tug([0, 0.45, -0.15, 0]), timing),
         ])
       },
+    },
+    // the whole chain rolls over about its own length, edge-on, to show its back, and rolls round again
+    twist: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=chain]",
+          { scaleY: [1, 0, -1, -1, 0, 1], scaleX: [1, 1.05, 1, 1, 1.05, 1] },
+          { duration: seconds, times: [0, 0.2, 0.4, 0.6, 0.8, 1], ease: ["easeIn", "easeOut", "linear", "easeIn", "easeOut"] },
+        ),
     },
   },
   render: () => <Drawing />,

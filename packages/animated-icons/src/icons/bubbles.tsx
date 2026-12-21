@@ -105,11 +105,12 @@ export const Bubbles = createAnimatedIcon({
     <>
       <g data-part="big" style={pivot("50% 50%")}>
         <circle cx="9" cy="15" r="6" />
-        {/* a quarter-round glint inside the big bubble, on its own centre */}
-        <path data-part="shine" d="M7 15a2 2 0 0 1 2-2" stroke={slot.accent} style={pivot("100% 100%")} />
+        {/* a quarter-round glint inside the big bubble, on its own centre; two short arcs, which
+            browsers measure exactly, so it draws on to its very end */}
+        <path data-part="shine" d="M7 15A2 2 0 0 1 7.586 13.586A2 2 0 0 1 9 13" stroke={slot.accent} style={pivot("100% 100%")} />
       </g>
       <circle data-part="mid" cx="19" cy="7" r="2.5" style={pivot("50% 50%")} />
-      <circle data-part="small" cx="5" cy="4" r="1.5" style={pivot("50% 50%")} />
+      <circle data-part="small" cx="4.5" cy="4.5" r="2" style={pivot("50% 50%")} />
       {DROPS.map(({ x, y }, i) => (
         <rect
           key={`${x}-${y}`}

@@ -3,7 +3,7 @@
 import { stagger } from "motion/react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { flash, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -19,21 +19,32 @@ export const Flask = createAnimatedIcon({
   slots: { primary: "glass", accent: "liquid + bubbles" },
   defaultVariant: "bubble",
   variants: {
-    // the liquid surges and two bubbles break from its surface, rising up into the neck
+    // the mixture boils: the liquid heaves, the flask shivers on its base and three fat bubbles rise into
+    // the neck one after another, each one popping under the lip
     bubble: {
       clip: false,
-      duration: 900,
+      duration: 1100,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=liquid]",
-            { scaleY: [1, 1.25, 0.95, 1] },
-            { duration: seconds * 0.7, times: [0, 0.35, 0.7, 1], ease: "easeInOut" },
+            { scaleY: [1, 1.35, 0.85, 1.25, 0.9, 1] },
+            { duration: seconds, times: [0, 0.2, 0.4, 0.6, 0.8, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=flask]",
+            { rotate: [0, -2.5, 2.5, -2.5, 2.5, -1.5, 0] },
+            { duration: seconds, ease: "easeInOut" },
           ),
           animate(
             "[data-part=bubble]",
-            { opacity: [0, 1, 1, 0], y: [0, -3, -6, -8] },
-            { duration: seconds * 0.6, delay: stagger(seconds * 0.3), ease: "easeOut" },
+            { opacity: [0, 1, 1, 0], y: [0, -3, -8.5, -8.5], scale: [0.8, 1.2, 1.2, 1.9] },
+            {
+              duration: seconds * 0.5,
+              delay: stagger(seconds * 0.25),
+              times: [0, 0.2, 0.8, 1],
+              ease: ["easeOut", "easeInOut", ease.out],
+            },
           ),
         ]),
     },
@@ -61,8 +72,8 @@ export const Flask = createAnimatedIcon({
       {/* the liquid keeps 2px clear of the glass all round */}
       <path data-part="liquid" d="M9.5 13h5l3 5v1h-11v-1z" fill={slot.accent} stroke="none" style={pivot("50% 100%")} />
       {/* the bubbles wait just under the liquid's surface (accent on accent, so unseen) and rise from it,
-          centred in the neck with 1 clear of either wall */}
-      {[0, 1].map((i) => (
+          centred in the neck, clear of either wall */}
+      {[0, 1, 2].map((i) => (
         <rect key={i} data-part="bubble" x="11" y="13.5" width="2" height="2" fill={slot.accent} stroke="none" style={flash()} />
       ))}
     </g>

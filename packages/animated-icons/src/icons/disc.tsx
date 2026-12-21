@@ -49,7 +49,8 @@ export const Disc = createAnimatedIcon({
           ),
         ]),
     },
-    // tossed like a coin: it turns over twice on its vertical axis at the top of a hop and lands with a squash
+    // tossed like a coin: it turns over twice on its vertical axis, smaller at the top of the toss as it flies
+    // away from you, and lands with a squash
     flip: {
       duration: 1100,
       run: ({ animate, seconds }) =>
@@ -61,7 +62,7 @@ export const Disc = createAnimatedIcon({
           ),
           animate(
             "[data-part=toss]",
-            { y: [0, -4, 0, 0], scaleY: [1, 1.05, 0.88, 1] },
+            { y: [0, -4, 0, 0], scaleX: [1, 0.8, 1.05, 1], scaleY: [1, 0.8, 0.88, 1] },
             { duration: seconds, times: [0, 0.4, 0.8, 1], ease: ["easeOut", "easeIn", ease.overshoot] },
           ),
         ]),

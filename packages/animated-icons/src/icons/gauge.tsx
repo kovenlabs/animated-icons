@@ -25,15 +25,29 @@ export const Gauge = createAnimatedIcon({
   slots: { primary: "dial", secondary: "red zone", accent: "needle + hub" },
   defaultVariant: "sweep",
   variants: {
-    // the needle drops to the bottom of the scale, sweeps up into the red zone and settles back
+    // the reading drops to zero, taking the scale down with it, then the needle sweeps up drawing the scale
+    // back behind it, bumps the red zone and settles
     sweep: {
       duration: 1200,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=needle]",
-          { rotate: [0, -115, 50, -6, 0] },
-          { duration: seconds, times: [0, 0.3, 0.68, 0.86, 1], ease: ["easeInOut", "easeInOut", "easeOut", "easeInOut"] },
-        ),
+        Promise.all([
+          animate(
+            "[data-part=needle]",
+            { rotate: [0, -145, 50, -6, 0] },
+            { duration: seconds, times: [0, 0.3, 0.68, 0.86, 1], ease: ["easeInOut", "easeInOut", "easeOut", "easeInOut"] },
+          ),
+          // the scale runs 165° up to the needle's rest, so it follows the needle until it is whole again
+          animate(
+            "[data-part=scale]",
+            { pathLength: [1, 0.12, 1, 1] },
+            { duration: seconds, times: [0, 0.3, 0.58, 1], ease: ["easeInOut", "easeIn", "linear"] },
+          ),
+          animate(
+            "[data-part=zone]",
+            { x: [0, 0, 1, 0], scaleY: [1, 1, 1.12, 1] },
+            { duration: seconds, times: [0, 0.58, 0.7, 1], ease: "easeOut" },
+          ),
+        ]),
     },
     // the needle pegs into the red zone and shudders there while the zone flashes, then falls back
     redline: {
@@ -52,21 +66,24 @@ export const Gauge = createAnimatedIcon({
           ),
         ]),
     },
-    // a nervous reading: the needle flicks either side of its value and calms down
+    // a nervous reading: the needle flicks wide either side of its value while the dial rattles against it,
+    // and both calm down
     wobble: {
       duration: 800,
       run: ({ animate, seconds }) =>
-        animate(
-          "[data-part=needle]",
-          { rotate: [0, -20, 15, -8, 3, 0] },
-          { duration: seconds, ease: "easeInOut" },
-        ),
+        Promise.all([
+          animate("[data-part=needle]", { rotate: [0, -60, 42, -28, 14, 0] }, { duration: seconds, ease: "easeInOut" }),
+          animate("[data-part=dial]", { rotate: [0, 9, -8, 5, -2, 0] }, { duration: seconds, ease: "easeInOut" }),
+        ]),
     },
   },
   render: () => (
     <>
-      <path d={SCALE} />
-      <path data-part="zone" d={ZONE} stroke={slot.secondary} />
+      {/* the dial's box runs from y 5 to 18.5, so the hub sits two thirds of the way down it */}
+      <g data-part="dial" style={pivot("50% 66.7%")}>
+        <path data-part="scale" d={SCALE} />
+        <path data-part="zone" d={ZONE} stroke={slot.secondary} style={pivot("50% 50%")} />
+      </g>
       {/* turns on its foot, the hub; short enough to clear the dial by 2 at every angle */}
       <path data-part="needle" d="M12 14l3.5-3.5" stroke={slot.accent} style={pivot("0% 100%")} />
       <rect x="10" y="12" width="4" height="4" fill={slot.accent} stroke="none" />

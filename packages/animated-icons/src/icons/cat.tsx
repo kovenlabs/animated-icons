@@ -43,19 +43,25 @@ export const Cat = createAnimatedIcon({
         ])
       },
     },
-    // one ear flicks, then the other, then the first again twice, with a slow blink in between
+    // it cocks its head and flicks the ear on that side, then the other way, then the first ear twice again,
+    // with a slow blink in between
     twitch: {
       duration: 1200,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
+            "[data-part=cat]",
+            { rotate: [0, -9, -9, 9, 9, -7, -7, 0] },
+            { duration: seconds, times: [0, 0.1, 0.2, 0.32, 0.46, 0.62, 0.8, 1], ease: "easeInOut" },
+          ),
+          animate(
             "[data-part=ear-left]",
-            { rotate: [0, -16, 0, 0, -12, 0, -12, 0] },
+            { rotate: [0, -22, 0, 0, -20, 0, -20, 0], scaleY: [1, 0.85, 1, 1, 0.85, 1, 0.85, 1] },
             { duration: seconds, times: [0, 0.08, 0.2, 0.55, 0.63, 0.72, 0.8, 0.92], ease: "easeInOut" },
           ),
           animate(
             "[data-part=ear-right]",
-            { rotate: [0, 0, 16, 0, 0] },
+            { rotate: [0, 0, 22, 0, 0], scaleY: [1, 1, 0.85, 1, 1] },
             { duration: seconds, times: [0, 0.22, 0.3, 0.42, 1], ease: "easeInOut" },
           ),
           animate(

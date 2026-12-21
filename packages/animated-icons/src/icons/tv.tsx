@@ -1,7 +1,7 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, flash, pivot, slot } from "../lib/motion"
+import { ease, flash, pivot, slot, snap } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -35,11 +35,37 @@ export const Tv = createAnimatedIcon({
           ),
         ]),
     },
-    // the rabbit ears are jiggled for a better signal, swinging on their foot
+    // the rabbit ears are swung about for a better signal while the picture rolls and flickers, then
+    // locks on. The swing stops short of the ears touching the set
     tune: {
-      duration: 800,
+      duration: 1100,
       run: ({ animate, seconds }) =>
-        animate("[data-part=antenna]", { rotate: [0, -14, 11, -7, 4, 0] }, { duration: seconds, ease: "easeInOut" }),
+        Promise.all([
+          animate(
+            "[data-part=antenna]",
+            { rotate: [0, -20, 20, -16, 9, 0] },
+            { duration: seconds, times: [0, 0.18, 0.4, 0.6, 0.8, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=beam]",
+            { y: [-3.5, 3.5, -3.5, 3.5, 0, 0], scaleX: [1, 1, 1, 1, 1.15, 1.15] },
+            {
+              duration: seconds,
+              times: [0, 0.27, 0.271, 0.55, 0.72, 1],
+              ease: ["linear", snap, "linear", "easeOut", "linear"],
+            },
+          ),
+          animate(
+            "[data-part=beam]",
+            { opacity: [0, 1, 1, 1, 0] },
+            { duration: seconds, times: [0, 0.06, 0.6, 0.75, 0.95], ease: "easeOut" },
+          ),
+          animate(
+            "[data-part=glow]",
+            { opacity: [0, 1, 0.2, 1, 0.3, 1, 0] },
+            { duration: seconds, times: [0, 0.12, 0.25, 0.4, 0.55, 0.75, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
     // the set hops and lands with a squash; the antenna lags the landing
     hop: {

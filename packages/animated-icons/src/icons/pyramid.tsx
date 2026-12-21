@@ -73,7 +73,7 @@ export const Pyramid = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=pyramid]",
-          { scaleY: [1, 0.15, 1.2, 0.94, 1] },
+          { scaleY: [1, 0.12, 1.08, 0.94, 1] },
           { duration: seconds, times: [0, 0.32, 0.66, 0.84, 1], ease: ["easeIn", "easeOut", "easeInOut", "easeInOut"] },
         ),
     },
@@ -83,7 +83,7 @@ export const Pyramid = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=pyramid]",
-          { y: [0, 0, -4, 0, 0, 0], scaleY: [1, 0.86, 1.12, 1, 0.88, 1], scaleX: [1, 1.08, 0.94, 1, 1.08, 1] },
+          { y: [0, 0, -4, 0, 0, 0], scaleY: [1, 0.66, 0.94, 0.94, 0.72, 1], scaleX: [1, 1.08, 0.86, 0.94, 1.08, 1] },
           { duration: seconds, times: [0, 0.18, 0.45, 0.68, 0.8, 1], ease: "easeInOut" },
         ),
     },

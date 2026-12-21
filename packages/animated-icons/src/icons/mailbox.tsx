@@ -63,7 +63,7 @@ export const Mailbox = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=mailbox]",
-            { y: [0, 0, -2, 0, 0], scaleY: [1, 0.86, 1.04, 0.9, 1], scaleX: [1, 1.02, 0.97, 1.02, 1] },
+            { y: [0, 0, -2, 0, 0], scaleY: [1, 0.86, 0.98, 0.9, 1], scaleX: [1, 1.02, 0.97, 1.02, 1] },
             { duration: seconds, times: [0, 0.2, 0.45, 0.7, 1], ease: ["easeOut", "easeOut", "easeIn", ease.overshoot] },
           ),
           animate(
@@ -77,13 +77,16 @@ export const Mailbox = createAnimatedIcon({
   render: () => (
     <g data-part="mailbox" style={pivot("50% 100%")}>
       {/* the letter waiting inside: only there while the door is open */}
-      <rect data-part="letter" x="6.5" y="10" width="3" height="5" fill={slot.accent} stroke="none" style={flash("50% 100%")} />
+      <rect data-part="letter" x="6.5" y="13" width="3" height="5" fill={slot.accent} stroke="none" style={flash("50% 100%")} />
       {/* the long box behind its door, open at the door end */}
-      <path d="M7 4h11l4 4v12H10" />
+      <path d="M7 9h11l4 4v9H10" />
       {/* the door: a pentagon end, hinged on its outer edge */}
-      <path data-part="door" d="M2 20V8l4-4 4 4v12Z" style={pivot("0% 50%")} />
-      {/* the flag: a solid pole and pennant, pivoting on the pole's foot */}
-      <path data-part="flag" d="M14 17V10h5v4h-3v3Z" fill={slot.accent} stroke="none" style={pivot("20% 100%")} />
+      <path data-part="door" d="M2 22v-9l4-4 4 4v9Z" style={pivot("0% 50%")} />
+      {/* the flag, up: a pole standing on the roof and a solid pennant 2 clear of it, pivoting on the pole's foot */}
+      <g data-part="flag" style={pivot("0% 100%")}>
+        <path d="M15 8V3" stroke={slot.accent} />
+        <path d="M15 2h6v4h-6z" fill={slot.accent} stroke="none" />
+      </g>
     </g>
   ),
 })

@@ -4,7 +4,7 @@ import { useId } from "react"
 
 import { createAnimatedIcon } from "../lib/create-icon"
 import { useShapedDrawing } from "../lib/shape"
-import { ease, pivot, slot } from "../lib/motion"
+import { pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
@@ -83,14 +83,14 @@ export const Image = createAnimatedIcon({
           { duration: seconds, times: [0, 0.35, 0.75, 1], ease: "easeInOut" },
         ),
     },
-    // the sun swells and settles
+    // the sun flares twice, swelling to fill the sky above the valley
     shine: {
-      duration: 600,
+      duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=sun]",
-          { scale: [1, 1.25, 0.95, 1] },
-          { duration: seconds, times: [0, 0.35, 0.7, 1], ease: ease.out },
+          { scale: [1, 0.6, 1.6, 0.9, 1.6, 1] },
+          { duration: seconds, times: [0, 0.14, 0.36, 0.52, 0.7, 1], ease: "easeInOut" },
         ),
     },
   },

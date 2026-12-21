@@ -9,19 +9,19 @@ declare module "../lib/types" {
   }
 }
 
-/** The bar, corner to corner at 45°, stopping on the ring's inner edge (r 9) so even a square cap stays inside it. */
-const BAR = "M5.636 5.636 18.364 18.364"
+/** A short bar floating in the ring, rising to the right like the empty-set sign: `ban` is the one struck edge to edge. */
+const BAR = "M8.5 15.5l7-7"
 
 /** 2 colors: ring (primary), bar (accent). */
 export const CircleSlash = createAnimatedIcon({
   name: "circle-slash",
   family: "circle",
   category: "status",
-  keywords: ["ban", "block", "forbidden", "prohibited", "not allowed", "disabled", "deny"],
+  keywords: ["empty", "none", "null", "block", "forbidden", "not allowed", "disabled", "deny"],
   slots: { primary: "ring", accent: "bar" },
   defaultVariant: "strike",
   variants: {
-    // the bar fades out and strikes across again from the top-left; the ring swells as it lands
+    // the bar fades out and strikes across again from the bottom-left; the ring swells as it lands
     strike: {
       duration: 800,
       run: ({ animate, seconds }) =>
@@ -43,13 +43,13 @@ export const CircleSlash = createAnimatedIcon({
           ),
         ]),
     },
-    // a firm no-no shake on its centre
+    // a firm no-no shake: it twists on its centre and knocks from side to side
     shake: {
       duration: 550,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=badge]",
-          { rotate: [0, -12, 10, -7, 4, 0] },
+          { rotate: [0, -20, 16, -11, 6, 0], x: [0, -1, 1, -0.7, 0.4, 0] },
           { duration: seconds, ease: "easeInOut" },
         ),
     },

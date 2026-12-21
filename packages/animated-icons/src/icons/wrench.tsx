@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot } from "../lib/motion"
+import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    wrench: "turn" | "wiggle"
+    wrench: "turn" | "wiggle" | "flip"
   }
 }
 
@@ -43,11 +43,34 @@ export const Wrench = createAnimatedIcon({
           { duration: seconds, ease: "easeInOut" },
         ),
     },
+    // tossed up and rolled a full turn about its own handle, showing its thin edge twice, and caught
+    flip: {
+      duration: 1000,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=wrench-toss]",
+            { y: [0, 1, -2.5, 0, 0], scale: [1, 0.96, 1, 0.94, 1] },
+            { duration: seconds, times: [0, 0.12, 0.45, 0.8, 1], ease: ["easeOut", "easeOut", "easeIn", ease.overshoot] },
+          ),
+          animate(
+            "[data-part=wrench-body]",
+            { scaleY: [1, 1, 0, -1, 0, 1, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.12, 0.29, 0.46, 0.63, 0.8, 1],
+              ease: ["linear", "easeIn", "easeOut", "easeIn", "easeOut", "linear"],
+            },
+          ),
+        ]),
+    },
   },
   render: () => (
-    <g transform="rotate(-45 12 12)">
-      <g data-part="wrench-body" style={pivot("50% 50%")}>
-        <path data-part="wrench" d={WRENCH} style={pivot("90% 50%")} />
+    <g data-part="wrench-toss" style={pivot("50% 50%")}>
+      <g transform="rotate(-45 12 12)">
+        <g data-part="wrench-body" style={pivot("50% 50%")}>
+          <path data-part="wrench" d={WRENCH} style={pivot("90% 50%")} />
+        </g>
       </g>
     </g>
   ),

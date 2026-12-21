@@ -27,10 +27,10 @@ export const NotebookPen = createAnimatedIcon({
       duration: 1100,
       run: ({ animate, seconds }) =>
         Promise.all([
-          // the nib (12, 12) travels to the line's start (9, 16), along it to (13, 16), and home
+          // the nib (11.5, 12.5) travels to the line's start (9, 16), along it to (12, 16), and home
           animate(
             "[data-part=pen]",
-            { x: [0, -3, -3, -1.7, -0.3, 1, 1, 0], y: [0, 4, 4, 3.5, 4, 3.6, 4, 0] },
+            { x: [0, -2.5, -2.5, -1.5, -0.5, 0.5, 0.5, 0], y: [0, 3.5, 3.5, 3, 3.5, 3.1, 3.5, 0] },
             { duration: seconds, times: [0, 0.2, 0.25, 0.4, 0.55, 0.7, 0.78, 1], ease: "easeInOut" },
           ),
           // hidden until it has length: a square cap paints a dot at pathLength 0
@@ -90,11 +90,11 @@ export const NotebookPen = createAnimatedIcon({
         <path d={RINGS} />
       </g>
       {/* the line the pen writes: only exists in motion */}
-      <path data-part="line" d="M9 16h4" stroke={slot.accent} style={flash("0% 50%")} />
-      {/* a slim 45° pen, pivoting on its top end */}
+      <path data-part="line" d="M9 16h3" stroke={slot.accent} style={flash("0% 50%")} />
+      {/* clipboard-pen's 45° pen, pivoting on its top end */}
       <g data-part="pen" stroke={slot.accent} style={pivot("100% 0%")}>
-        <path d="M13 9l6-6 2 2-6 6z" />
-        <path d="M13 9l-1 3 3-1" />
+        <path d="M12.5 8.5l6-6 3 3-6 6z" />
+        <path d="M12.5 8.5l-1 4 4-1" />
       </g>
     </>
   ),

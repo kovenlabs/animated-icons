@@ -25,7 +25,7 @@ export const Gem = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=gem]",
-            { scale: [1, 1.12, 1.12, 1], y: [0, -1, -1, 0] },
+            { scale: [1, 1.07, 1.07, 1] },
             { duration: seconds, times: [0, 0.25, 0.75, 1], ease: "easeInOut" },
           ),
           animate(
@@ -37,11 +37,10 @@ export const Gem = createAnimatedIcon({
           animate("[data-part=twinkle]", blink, { duration: seconds * 0.35, delay: seconds * 0.55, ease: "easeOut" }),
         ]),
     },
-    // flipped into the air, it turns a full circle about its vertical axis, lands with a squash and
-    // flashes
+    // flipped into the air, it turns a full circle about its vertical axis, a little smaller up there so it
+    // stays in the frame, lands with a squash and flashes
     spin: {
       duration: 1250,
-      clip: false,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
@@ -55,8 +54,12 @@ export const Gem = createAnimatedIcon({
           ),
           animate(
             "[data-part=gem]",
-            { y: [0, -3.5, 0, 0, 0], scaleY: [1, 1.05, 1, 0.86, 1], scaleX: [1, 0.97, 1, 1.08, 1] },
-            { duration: seconds, times: [0, 0.4, 0.7, 0.8, 1], ease: ["easeOut", "easeIn", "easeOut", "easeInOut"] },
+            { y: [0, 0, -3, 0, 0, 0], scaleY: [1, 0.88, 0.86, 1, 0.84, 1], scaleX: [1, 1.04, 0.84, 1, 1.08, 1] },
+            {
+              duration: seconds,
+              times: [0, 0.1, 0.4, 0.7, 0.8, 1],
+              ease: ["easeOut", "easeOut", "easeIn", "easeOut", "easeInOut"],
+            },
           ),
           animate("[data-part=glint]", blink, { duration: seconds * 0.35, delay: seconds * 0.7, ease: "easeOut" }),
         ]),

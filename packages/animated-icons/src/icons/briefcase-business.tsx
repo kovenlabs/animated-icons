@@ -12,6 +12,9 @@ declare module "../lib/types" {
 
 const TURN = spin(1, "inOut")
 
+/** The side is 6 wide on screen, so it takes over from the face where the turn has narrowed that to as much. */
+const SIDE = { opacity: [0, 0, 1, 1, 0, 0, 1, 1, 0, 0], times: [0, 0.255, 0.275, 0.355, 0.375, 0.625, 0.645, 0.725, 0.745, 1] }
+
 /** 2 colors: case, lid and handle (primary), clasp and side (accent). */
 export const BriefcaseBusiness = createAnimatedIcon({
   name: "briefcase-business",
@@ -78,11 +81,11 @@ export const BriefcaseBusiness = createAnimatedIcon({
       run: ({ animate, seconds }) =>
         Promise.all([
           animate("[data-part=turn]", { scaleX: TURN.scaleX }, { duration: seconds, times: TURN.times, ease: TURN.ease }),
-          animate("[data-part=side]", { opacity: TURN.edge }, { duration: seconds, times: TURN.times, ease: TURN.ease }),
+          animate("[data-part=side]", { opacity: SIDE.opacity }, { duration: seconds, times: SIDE.times, ease: "linear" }),
           animate(
             "[data-part=turn]",
-            { opacity: TURN.edge.map((edge) => 1 - edge) },
-            { duration: seconds, times: TURN.times, ease: TURN.ease },
+            { opacity: SIDE.opacity.map((side) => 1 - side) },
+            { duration: seconds, times: SIDE.times, ease: "linear" },
           ),
           animate(
             "[data-part=clasp]",

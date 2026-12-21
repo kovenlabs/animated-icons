@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    save: "press" | "shutter"
+    save: "press" | "shutter" | "insert"
   }
 }
 
@@ -36,6 +36,28 @@ export const Save = createAnimatedIcon({
           { x: [0, 3, 3, 0] },
           { duration: seconds, times: [0, 0.35, 0.6, 1], ease: "easeInOut" },
         ),
+    },
+    // pushed down into the drive, its shutter sliding open on the way, then ejected with a spring
+    insert: {
+      duration: 1200,
+      clip: true,
+      run: ({ animate, seconds }) =>
+        Promise.all([
+          animate(
+            "[data-part=disk]",
+            { y: [0, -1.5, 22, 22, -1.5, 0] },
+            {
+              duration: seconds,
+              times: [0, 0.14, 0.42, 0.54, 0.82, 1],
+              ease: ["easeOut", ease.in, "linear", ease.out, "easeInOut"],
+            },
+          ),
+          animate(
+            "[data-part=shutter]",
+            { x: [0, 0, 3, 3, 0] },
+            { duration: seconds, times: [0, 0.12, 0.32, 0.8, 1], ease: "easeInOut" },
+          ),
+        ]),
     },
   },
   render: () => (

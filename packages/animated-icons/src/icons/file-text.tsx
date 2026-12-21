@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "file-text": "type" | "scroll"
+    "file-text": "type" | "scroll" | "print"
   }
 }
 
@@ -63,11 +63,26 @@ export const FileText = createAnimatedIcon({
           { duration: seconds, times: [0, 0.4, 0.5, 1], ease: "easeInOut" },
         ),
     },
+    // the page is whisked up out of the frame, then a fresh copy feeds down in jerks like a printout
+    print: {
+      duration: 1400,
+      clip: true,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=file]",
+          { y: [0, 1, -24, -16, -16, -8, -8, 0] },
+          {
+            duration: seconds,
+            times: [0, 0.1, 0.32, 0.48, 0.55, 0.71, 0.78, 1],
+            ease: ["easeOut", ease.in, "easeOut", "linear", "easeOut", "linear", "easeOut"],
+          },
+        ),
+    },
   },
   render: () => (
     // the page spans x 4..18: shifted 1 right so the family sits centred in the 24 grid
     <g transform="translate(1 0)">
-      <>
+      <g data-part="file" style={pivot("50% 100%")}>
         {/* the file page, as in `file` */}
         <path d="M18 7v15H4V2h9z" />
         <path d="M13 2v5h5" />
@@ -76,7 +91,7 @@ export const FileText = createAnimatedIcon({
             <path key={part} data-part={part} d={d} />
           ))}
         </g>
-      </>
+      </g>
     </g>
   ),
 })

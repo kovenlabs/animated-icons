@@ -57,10 +57,9 @@ export const ClipboardPen = createAnimatedIcon({
       <path d="M16 4h3v18h-6" />
       <path data-part="clip" d="M8 2h8v4H8z" style={pivot("50% 100%")} />
       {/* pencil's pen at a smaller scale, lying at 45° across the open corner with its nib out past it:
-          a square end, a ferrule band, then the sharpened nib. It pivots on the nib */}
+          a square end, then the sharpened nib. It pivots on the nib */}
       <g data-part="pen" stroke={slot.accent} style={pivot("0% 100%")}>
         <path d="M5 17l6-6 3 3-6 6z" />
-        <path d="M8 14l3 3" />
         <path d="M5 17l-1 4 4-1" />
       </g>
     </g>
