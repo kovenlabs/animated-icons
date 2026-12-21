@@ -5,62 +5,58 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "panel-left": "toggle" | "resize" | "swap"
+    "panel-left": "toggle" | "resize" | "flip"
   }
 }
 
-/** 2 colors: window frame (primary), docked panel (accent). */
+/** 2 colors: window frame (primary), panel edge (accent). Same frame and edge as `sidebar`. */
 export const PanelLeft = createAnimatedIcon({
   name: "panel-left",
   family: "panel",
   category: "layout",
-  keywords: ["sidebar", "drawer", "left panel", "navigation", "dock left", "split view", "layout"],
-  slots: { primary: "window frame", accent: "docked panel" },
+  keywords: ["sidebar", "side panel", "drawer", "navigation", "left panel", "layout", "toggle"],
+  slots: { primary: "window frame", accent: "panel edge" },
   defaultVariant: "toggle",
   variants: {
-    // the panel folds shut against the left edge, waits, and springs back out
+    // the panel slides shut against the left edge, holds, then slides back open
     toggle: {
       duration: 1000,
       run: ({ animate, seconds }) =>
         animate(
-          "[data-part=panel]",
-          { scaleX: [1, 0, 0, 1.25, 1] },
-          { duration: seconds, times: [0, 0.28, 0.45, 0.78, 1], ease: ["easeIn", "linear", ease.out, "easeInOut"] },
+          "[data-part=edge]",
+          { x: [0, -4, -4, 0] },
+          { duration: seconds, times: [0, 0.3, 0.6, 1], ease: ["easeInOut", "linear", ease.out] },
         ),
     },
-    // the panel's edge is dragged out to twice its size, let go, and settles back
+    // the panel edge is dragged wider, then springs back with a small give
     resize: {
-      duration: 900,
+      duration: 800,
       run: ({ animate, seconds }) =>
         animate(
-          "[data-part=panel]",
-          { scaleX: [1, 2, 2, 0.8, 1] },
-          { duration: seconds, times: [0, 0.35, 0.5, 0.8, 1], ease: ["easeInOut", "linear", ease.inOut, "easeOut"] },
+          "[data-part=edge]",
+          { x: [0, 4, -1, 0] },
+          { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" },
         ),
     },
-    // the panel is undocked, carried across to the right side, and brought back, rocking the window each time it lands
-    swap: {
-      clip: false,
-      duration: 1300,
+    // the window turns round in 3D to show the panel docked on the right, then turns back
+    flip: {
+      duration: 1200,
       run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=panel]",
-            { x: [0, 8, 8, 0] },
-            { duration: seconds, times: [0, 0.36, 0.56, 1], ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=window]",
-            { x: [0, 0, 1.5, 0, 0, -1.5, 0] },
-            { duration: seconds, times: [0, 0.3, 0.38, 0.5, 0.82, 0.9, 1], ease: "easeOut" },
-          ),
-        ]),
+        animate(
+          "[data-part=window]",
+          { scaleX: [1, 0, -1, -1, 0, 1], skewY: [0, 6, 0, 0, -6, 0] },
+          {
+            duration: seconds,
+            times: [0, 0.2, 0.4, 0.55, 0.75, 1],
+            ease: ["easeIn", "easeOut", "linear", "easeIn", "easeOut"],
+          },
+        ),
     },
   },
   render: () => (
     <g data-part="window" style={pivot("50% 50%")}>
       <rect x="3" y="3" width="18" height="18" />
-      <rect data-part="panel" x="6" y="6" width="4" height="12" fill={slot.accent} stroke="none" style={pivot("0% 50%")} />
+      <path data-part="edge" d="M9 4v16" stroke={slot.accent} />
     </g>
   ),
 })

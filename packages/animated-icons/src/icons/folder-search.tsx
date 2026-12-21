@@ -1,11 +1,11 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { pivot, slot } from "../lib/motion"
+import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "folder-search": "scan" | "zoom" | "flip"
+    "folder-search": "look" | "zoom" | "flip"
   }
 }
 
@@ -14,51 +14,39 @@ export const FolderSearch = createAnimatedIcon({
   name: "folder-search",
   family: "folder",
   category: "files",
-  keywords: ["find in folder", "browse directory", "search files", "explore", "lookup", "locate", "magnifier"],
+  keywords: ["find folder", "search directory", "browse", "lookup", "explore", "magnifier", "find files"],
   slots: { primary: "folder", accent: "lens" },
-  defaultVariant: "scan",
+  defaultVariant: "look",
   variants: {
-    // the lens slides in through the open corner, hunts across the inside of the folder and comes back out
-    scan: {
-      duration: 1400,
-      clip: false,
+    // the lens circles a little over the corner, hunting; it never closes on the folder's cut ends
+    look: {
+      duration: 1100,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=lens]",
-          { x: [0, -4, -8, -5, 0], y: [0, -2.5, -2, -3.5, 0], rotate: [0, -8, 6, 10, 0] },
-          { duration: seconds, times: [0, 0.25, 0.5, 0.72, 1], ease: "easeInOut" },
+          { x: [0, -1.5, 0, 1, 0], y: [0, -0.5, -1, -0.5, 0], rotate: [0, -6, 0, 6, 0] },
+          { duration: seconds, ease: "easeInOut" },
         ),
     },
-    // the lens leans in towards you while the folder drops back, then both settle
+    // the lens magnifies and settles
     zoom: {
-      duration: 900,
+      duration: 650,
+      run: ({ animate, seconds }) =>
+        animate("[data-part=lens]", { scale: [1, 1.15, 1] }, { duration: seconds, ease: ease.out }),
+    },
+    // the lens is twirled right round in 3D while the folder tips to be looked at
+    flip: {
+      duration: 1050,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=lens]",
-            { scale: [1, 0.8, 1.15, 1.15, 1] },
-            { duration: seconds, times: [0, 0.18, 0.45, 0.65, 1], ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=folder]",
-            { scale: [1, 1.03, 0.9, 0.9, 1] },
-            { duration: seconds, times: [0, 0.18, 0.45, 0.65, 1], ease: "easeInOut" },
-          ),
-        ]),
-    },
-    // the lens is twirled by its handle, a full turn on its own axis, and the folder tips to be looked at
-    flip: {
-      duration: 1100,
-      run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=twirl]",
             { scaleX: [1, 0, -1, 0, 1] },
-            { duration: seconds * 0.8, ease: ["easeIn", "easeOut", "easeIn", "easeOut"] },
+            { duration: seconds * 0.85, ease: ["easeIn", "easeOut", "easeIn", "easeOut"] },
           ),
           animate(
             "[data-part=folder]",
-            { rotate: [0, -7, -7, 2, 0] },
+            { rotate: [0, 4, 4, -2, 0] },
             { duration: seconds, times: [0, 0.3, 0.6, 0.82, 1], ease: "easeInOut" },
           ),
         ]),
@@ -66,16 +54,12 @@ export const FolderSearch = createAnimatedIcon({
   },
   render: () => (
     <>
-      {/* folder-plus's folder, opened round the bottom-right corner: both ends stop 2px clear of the lens */}
-      <path data-part="folder" d="M22 10V6H11L9 3H2v17h8" style={pivot("50% 50%")} />
+      {/* the folder icon's back panel and tab; its bottom and right edges stop short of the lens,
+          like file-search's page */}
+      <path data-part="folder" d="M10 20H2V3h7l2 3h11v5" style={pivot("50% 50%")} />
       <g data-part="lens" stroke={slot.accent} style={pivot("40% 40%")}>
-        {/* turned so the handle runs along x: the twirl is about the handle's own line */}
-        <g transform="rotate(-45 17 16)">
-          <g data-part="twirl" style={pivot("50% 50%")}>
-            <circle cx="17" cy="16" r="3" />
-            <path d="M17 19.5V23" />
-          </g>
-        </g>
+        <circle cx="17" cy="17" r="3" />
+        <path d="M19.5 19.5 21.5 21.5" />
       </g>
     </>
   ),

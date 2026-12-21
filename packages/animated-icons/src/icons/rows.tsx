@@ -5,85 +5,65 @@ import { ease, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    rows: "resize" | "shift" | "split"
+    rows: "resize" | "split" | "turn"
   }
 }
 
-/** 2 colors: frame (primary), row dividers (accent). */
+/** 2 colors: frame (primary), row divider (accent). */
 export const Rows = createAnimatedIcon({
   name: "rows",
   category: "layout",
-  keywords: ["split", "panes", "table", "layout", "stack", "horizontal", "list view", "three rows"],
-  slots: { primary: "frame", accent: "row dividers" },
+  keywords: ["rows", "split", "horizontal split", "panes", "stack", "layout", "two rows", "table"],
+  slots: { primary: "frame", accent: "row divider" },
   defaultVariant: "resize",
   variants: {
-    // the middle row grows taller as both dividers part, then settles back with a small give
+    // the divider is dragged up, making the bottom row taller, then settles back with a small give
     resize: {
       duration: 750,
       run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=top]",
-            { y: [0, -3, 0.5, 0] },
-            { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeInOut", ease.out, "easeOut"] },
-          ),
-          animate(
-            "[data-part=bottom]",
-            { y: [0, 3, -0.5, 0] },
-            { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeInOut", ease.out, "easeOut"] },
-          ),
-        ]),
-    },
-    // the rows rebalance in a wave: the top divider slides down and back, then the bottom one
-    shift: {
-      duration: 850,
-      run: ({ animate, seconds }) =>
-        Promise.all(
-          ["top", "bottom"].map((part, i) =>
-            animate(
-              `[data-part=${part}]`,
-              { y: [0, 3, 0] },
-              { duration: seconds * 0.65, delay: seconds * 0.35 * i, ease: "easeInOut" },
-            ),
-          ),
+        animate(
+          "[data-part=divider]",
+          { y: [0, -3, 0.5, 0] },
+          { duration: seconds, times: [0, 0.4, 0.75, 1], ease: ["easeInOut", ease.out, "easeOut"] },
         ),
     },
-    // one tall pane is split again: the dividers retract, then the top one shoots in from the left and the bottom
-    // one from the right, and the frame jolts as each hits home
+    // the divider closes into the middle and vanishes, then splits the frame again from the centre out
     split: {
-      duration: 1000,
+      duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
-          ...["top", "bottom"].map((part, i) =>
-            animate(
-              `[data-part=${part}]`,
-              { scaleX: [1, 0, 0, 1, 1] },
-              {
-                duration: seconds,
-                times: [0, 0.22, 0.34 + 0.18 * i, 0.56 + 0.18 * i, 1],
-                ease: ["easeIn", "linear", ease.in, "linear"],
-              },
-            ),
+          animate(
+            "[data-part=divider]",
+            { scaleX: [1, 0, 0, 1] },
+            { duration: seconds, times: [0, 0.3, 0.4, 1], ease: ["easeIn", "linear", ease.out] },
           ),
           animate(
-            "[data-part=board]",
-            { x: [0, 0, 0.8, 0, -0.8, 0], scaleX: [1, 1, 0.94, 1, 0.94, 1] },
-            {
-              duration: seconds,
-              times: [0, 0.55, 0.63, 0.72, 0.81, 1],
-              ease: ["linear", "easeOut", "easeInOut", "easeOut", ease.overshoot],
-            },
+            "[data-part=divider]",
+            { opacity: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.3, 0.4, 0.45, 1], ease: "linear" },
           ),
         ]),
+    },
+    // the frame makes a quarter turn, so the rows stand up as columns, holds, and turns back. It draws in
+    // a little on the way, which keeps its corners inside the 24px box
+    turn: {
+      duration: 1100,
+      run: ({ animate, seconds }) =>
+        animate(
+          "[data-part=frame]",
+          { rotate: [0, 45, 90, 90, 45, 0], scale: [1, 0.8, 1, 1, 0.8, 1] },
+          {
+            duration: seconds,
+            times: [0, 0.2, 0.4, 0.55, 0.77, 1],
+            ease: ["easeIn", "easeOut", "linear", "easeIn", "easeOut"],
+          },
+        ),
     },
   },
   render: () => (
-    <g data-part="board" style={pivot("50% 50%")}>
+    <g data-part="frame" style={pivot("50% 50%")}>
       <rect x="3" y="3" width="18" height="18" />
-      <g stroke={slot.accent}>
-        <path data-part="top" d="M4 9h16" style={pivot("0% 50%")} />
-        <path data-part="bottom" d="M4 15h16" style={pivot("100% 50%")} />
-      </g>
+      <path data-part="divider" d="M4 12h16" stroke={slot.accent} style={pivot("50% 50%")} />
     </g>
   ),
 })

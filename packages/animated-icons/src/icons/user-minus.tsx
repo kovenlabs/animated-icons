@@ -6,7 +6,7 @@ import { badgeGlyph } from "../lib/parts"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "user-minus": "remove" | "propeller" | "recede"
+    "user-minus": "remove" | "nod" | "shake"
   }
 }
 
@@ -15,75 +15,50 @@ export const UserMinus = createAnimatedIcon({
   name: "user-minus",
   family: "user",
   category: "users",
-  keywords: ["remove user", "unfollow", "delete account", "kick", "unfriend", "leave team", "revoke member"],
+  keywords: ["remove user", "remove member", "unfollow", "delete user", "kick", "leave", "unfriend"],
   slots: { primary: "user", accent: "minus" },
   defaultVariant: "remove",
   variants: {
-    // the minus is pressed like a button and the user drops out through the floor, then climbs back in
+    // the minus is pulled into its right end and stretches back out; the user bows a little as it goes
     remove: {
-      duration: 1200,
-      clip: true,
+      duration: 700,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=minus]",
-            { scaleX: [1, 0.45, 1.25, 1], scaleY: [1, 1.3, 0.9, 1] },
-            { duration: seconds * 0.45, times: [0, 0.4, 0.7, 1], ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=user]",
-            { y: [0, 0, -1.5, 21, 21, 0], scaleY: [1, 1, 1.05, 1.1, 1, 1] },
-            {
-              duration: seconds,
-              times: [0, 0.14, 0.28, 0.5, 0.58, 1],
-              ease: ["linear", "easeOut", "easeIn", "linear", ease.out],
-            },
-          ),
-        ]),
-    },
-    // the minus winds back and whirls a full turn like a propeller, and the head leans away from the draught
-    propeller: {
-      duration: 1000,
-      run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=minus]",
-            { rotate: [0, -35, 375, 360] },
-            { duration: seconds, times: [0, 0.2, 0.8, 1], ease: ["easeOut", ease.inOut, "easeOut"] },
+            { scaleX: [1, 0, 1.15, 1] },
+            { duration: seconds, times: [0, 0.35, 0.75, 1], ease: ["easeIn", ease.overshoot, "easeOut"] },
           ),
           animate(
             "[data-part=head]",
-            { rotate: [0, 6, -16, -14, 0] },
-            { duration: seconds, times: [0, 0.2, 0.45, 0.7, 1], ease: "easeInOut" },
+            { y: [0, 1, 1, 0], scaleY: [1, 0.95, 0.95, 1] },
+            { duration: seconds, times: [0, 0.3, 0.55, 1], ease: "easeInOut" },
           ),
         ]),
     },
-    // the user shrinks away into the distance, dimming, while the minus swells; then steps back up
-    recede: {
-      duration: 1100,
+    // two small nods, the second a touch softer, like `user`
+    nod: {
+      duration: 800,
       run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=user]",
-            { scale: [1, 0.55, 0.55, 1.04, 1], opacity: [1, 0.3, 0.3, 1, 1] },
-            { duration: seconds, times: [0, 0.35, 0.55, 0.85, 1], ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=minus]",
-            { scaleX: [1, 1.25, 1.25, 1] },
-            { duration: seconds, times: [0, 0.35, 0.55, 0.9], ease: "easeInOut" },
-          ),
-        ]),
+        animate(
+          "[data-part=head]",
+          { y: [0, 1, 0, 0.6, 0], scaleY: [1, 0.95, 1, 0.97, 1] },
+          { duration: seconds, ease: "easeInOut" },
+        ),
+    },
+    // the head gives a small, damped "no" from the neck
+    shake: {
+      duration: 700,
+      run: ({ animate, seconds }) =>
+        animate("[data-part=head]", { rotate: [0, -12, 10, -6, 2, 0] }, { duration: seconds, ease: "easeInOut" }),
     },
   },
   render: () => (
     <>
-      {/* user-plus's user, in the left 2..14 so the badge zone stays free */}
-      <g data-part="user" style={pivot("50% 100%")}>
-        <path data-part="head" d="M8 4l3 2v4l-3 2-3-2V6z" style={pivot("50% 100%")} />
-        <path d="M2 21v-2l3-3h6l3 3v2" />
-      </g>
-      <path data-part="minus" d={badgeGlyph.minus()} stroke={slot.accent} style={pivot("50% 50%")} />
+      {/* the `user`, compacted into the left 2..14 like `user-plus`, so the badge zone stays free */}
+      <path data-part="head" d="M8 4l3 2v4l-3 2-3-2V6z" style={pivot("50% 100%")} />
+      <path data-part="shoulders" d="M2 21v-2l3-3h6l3 3v2" />
+      <path data-part="minus" d={badgeGlyph.minus()} stroke={slot.accent} style={pivot("100% 50%")} />
     </>
   ),
 })

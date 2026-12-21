@@ -1,104 +1,79 @@
 "use client"
 
-import type { Easing } from "motion/react"
-
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, flash, pivot } from "../lib/motion"
+import { pivot } from "../lib/motion"
+import { dots } from "../lib/parts"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "ellipsis-vertical": "menu" | "swivel" | "knock"
+    "ellipsis-vertical": "wave" | "blink" | "spread"
   }
 }
 
-/** The three 2×2 dots of `ellipsis`, stood on end: 7 apart down the middle. */
-const DOTS = [
-  { part: "dot-a", row: "row-a", y: 4 },
-  { part: "dot-b", row: "row-b", y: 11 },
-  { part: "dot-c", row: "row-c", y: 18 },
-] as const
+/** `ellipsis`'s three 2×2 dots stood upright down the middle, 7 apart: 3px clear of each other once stroked. */
+const DOTS = dots(12, 12, 7).map(({ x, y }) => ({ x: y, y: x }))
+const PARTS = ["dot-a", "dot-b", "dot-c"] as const
 
 /** 1 color. */
 export const EllipsisVertical = createAnimatedIcon({
   name: "ellipsis-vertical",
   family: "ellipsis",
   category: "navigation",
-  keywords: ["more", "options", "menu", "kebab menu", "overflow", "actions", "vertical dots", "three dots"],
+  keywords: ["more", "options", "menu", "overflow", "dots", "actions", "kebab", "vertical dots"],
   slots: { primary: "dots" },
-  defaultVariant: "menu",
+  defaultVariant: "wave",
   variants: {
-    // the menu opens: each dot shoots out into a row in turn, top to bottom, holds, and gathers back into a dot
-    menu: {
-      duration: 1100,
+    // each dot nudges out to the side in turn, top to bottom, like a wave running down
+    wave: {
+      duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all(
-          DOTS.flatMap(({ part, row }, i) => {
-            const timing = { duration: seconds * 0.8, delay: seconds * 0.1 * i }
-            return [
-              animate(
-                `[data-part=${part}]`,
-                { scale: [1, 0.5, 0.5, 1.25, 1] },
-                { ...timing, times: [0, 0.12, 0.62, 0.8, 1], ease: "easeOut" },
-              ),
-              animate(
-                `[data-part=${row}]`,
-                { scaleX: [0.1, 0.1, 1, 0.94, 0.1], opacity: [0, 1, 1, 1, 0] },
-                { ...timing, times: [0, 0.08, 0.32, 0.5, 0.68], ease: ["linear", ease.out, "linear", "easeIn"] },
-              ),
-            ]
-          }),
+          PARTS.map((part, i) =>
+            animate(
+              `[data-part=${part}]`,
+              { x: [0, 2.5, 0] },
+              { duration: seconds * 0.5, delay: seconds * 0.25 * i, ease: "easeInOut" },
+            ),
+          ),
         ),
     },
-    // the column swings down to lie flat as an `ellipsis`, holds, and whips on round to stand up again
-    swivel: {
-      duration: 1100,
-      run: ({ animate, seconds }) => {
-        const easing: Easing[] = ["easeOut", ease.inOut, "linear", ease.inOut, "easeInOut"]
-        return animate(
-          "[data-part=dots]",
-          { rotate: [0, -14, 90, 90, 372, 360], scale: [1, 1, 1, 1, 0.94, 1] },
-          { duration: seconds, times: [0, 0.12, 0.38, 0.48, 0.85, 1], ease: easing },
-        )
-      },
+    // each dot dims and comes back in turn, top to bottom
+    blink: {
+      duration: 900,
+      run: ({ animate, seconds }) =>
+        Promise.all(
+          PARTS.map((part, i) =>
+            animate(
+              `[data-part=${part}]`,
+              { opacity: [1, 0.2, 1] },
+              { duration: seconds * 0.5, delay: seconds * 0.25 * i, ease: "easeInOut" },
+            ),
+          ),
+        ),
     },
-    // the top dot winds up and drops onto the middle one: the knock runs down the column, kicks the last dot
-    // out, and comes back up
-    knock: {
-      duration: 1200,
+    // the outer dots push away from the middle one and settle back
+    spread: {
+      duration: 650,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
             "[data-part=dot-a]",
-            { y: [0, -2, 2.5, 0, 0, -1.6, 0], scaleY: [1, 1.15, 0.8, 1, 1, 1.1, 1] },
-            {
-              duration: seconds,
-              times: [0, 0.18, 0.32, 0.46, 0.66, 0.82, 1],
-              ease: ["easeOut", "easeIn", "easeOut", "linear", "easeOut", "easeInOut"],
-            },
-          ),
-          animate(
-            "[data-part=dot-b]",
-            { y: [0, 0, 2.4, 0, -2.4, 0], scaleY: [1, 1, 0.75, 1, 0.75, 1] },
-            { duration: seconds, times: [0, 0.3, 0.4, 0.54, 0.68, 0.86], ease: "easeOut" },
+            { y: [0, -2, 0.5, 0] },
+            { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" },
           ),
           animate(
             "[data-part=dot-c]",
-            { y: [0, 0, 2, -2.5, 0], scaleY: [1, 1, 1.15, 0.8, 1] },
-            { duration: seconds, times: [0, 0.36, 0.48, 0.64, 0.8], ease: "easeInOut" },
+            { y: [0, 2, -0.5, 0] },
+            { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" },
           ),
         ]),
     },
   },
   render: () => (
     <>
-      {DOTS.map(({ row, y }) => (
-        <path key={row} data-part={row} d={`M4 ${y + 1}h16`} style={flash()} />
+      {DOTS.map(({ x, y }, i) => (
+        <rect key={y} data-part={PARTS[i]} x={x} y={y} width="2" height="2" style={pivot("50% 50%")} />
       ))}
-      <g data-part="dots" style={pivot("50% 50%")}>
-        {DOTS.map(({ part, y }) => (
-          <rect key={part} data-part={part} x="11" y={y} width="2" height="2" style={pivot("50% 50%")} />
-        ))}
-      </g>
     </>
   ),
 })

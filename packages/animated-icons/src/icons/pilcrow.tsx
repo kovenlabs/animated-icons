@@ -1,72 +1,44 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot } from "../lib/motion"
+import { ease, flash, pivot, slot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    pilcrow: "write" | "tap" | "turn"
+    pilcrow: "ink" | "hop" | "turn"
   }
 }
 
-/** The mark's strokes in writing order: the top bar running round into the bowl, then the two stems. */
-const STROKES = [
-  { part: "bowl", d: "M20 4H8L5 7v3l3 3h5", start: 0.16, end: 0.5 },
-  { part: "stem-1", d: "M13 4v16", start: 0.44, end: 0.66 },
-  { part: "stem-2", d: "M18 4v16", start: 0.6, end: 0.84 },
-] as const
+/** The bowl's outline: the top bar running left off the first stem, a faceted curve back to it. */
+const BOWL = "M13 4H9L6 7v3l3 3h4"
 
-/** 1 color. */
+/** 2 colors: stems and bowl outline (primary), ink in the bowl (accent). */
 export const Pilcrow = createAnimatedIcon({
   name: "pilcrow",
   category: "text",
-  keywords: ["pilcrow", "paragraph", "paragraph mark", "formatting marks", "text block", "line break", "typography"],
-  slots: { primary: "mark" },
-  defaultVariant: "write",
+  keywords: ["pilcrow", "paragraph", "paragraph mark", "formatting marks", "line break", "text", "typography"],
+  slots: { primary: "mark", accent: "ink" },
+  defaultVariant: "ink",
   variants: {
-    // fades and is written again: along the bar and round the bowl, then the two stems ruled down.
-    // Each stroke is hidden until it starts, since a square cap paints a dot at length 0
-    write: {
-      duration: 1150,
+    // the bowl fills with ink, the solid printed pilcrow, holds a beat and drains again
+    ink: {
+      duration: 900,
       run: ({ animate, seconds }) =>
-        Promise.all(
-          STROKES.map(({ part, start, end }) =>
-            Promise.all([
-              animate(
-                `[data-part=${part}]`,
-                { opacity: [1, 0, 0, 1, 1] },
-                { duration: seconds, times: [0, 0.12, start, start + 0.01, 1] },
-              ),
-              animate(
-                `[data-part=${part}]`,
-                { pathLength: [1, 1, 0, 1, 1] },
-                { duration: seconds, times: [0, start - 0.01, start, end, 1], ease: "easeInOut" },
-              ),
-            ]),
-          ),
+        animate(
+          "[data-part=ink]",
+          { opacity: [0, 1, 1, 0], scale: [0.5, 1, 1, 1] },
+          { duration: seconds, times: [0, 0.35, 0.65, 1], ease: ["easeOut", "linear", "easeIn"] },
         ),
     },
-    // a big head on two legs: it tap-dances, lifting one stem and then the other as the head rocks
-    tap: {
-      duration: 1200,
+    // the mark stretches up off its baseline and lands with a little squash, a new paragraph starting
+    hop: {
+      duration: 650,
       run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=stem-1]",
-            { scaleY: [1, 0.72, 1, 1, 0.72, 1, 1] },
-            { duration: seconds, times: [0, 0.12, 0.25, 0.5, 0.62, 0.75, 1], ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=stem-2]",
-            { scaleY: [1, 1, 0.72, 1, 1, 0.72, 1] },
-            { duration: seconds, times: [0, 0.25, 0.37, 0.5, 0.75, 0.87, 1], ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=mark]",
-            { rotate: [0, 7, -7, 7, -7, 0], y: [0, -1, -1, -1, -1, 0] },
-            { duration: seconds, times: [0, 0.12, 0.37, 0.62, 0.87, 1], ease: "easeInOut" },
-          ),
-        ]),
+        animate(
+          "[data-part=mark]",
+          { y: [0, -3, 0, 0], scaleY: [1, 1.04, 0.92, 1] },
+          { duration: seconds, times: [0, 0.4, 0.65, 1], ease: "easeInOut" },
+        ),
     },
     // crouches, leaps and turns right round in the air in 3D, then lands with a squash
     turn: {
@@ -75,7 +47,7 @@ export const Pilcrow = createAnimatedIcon({
         Promise.all([
           animate(
             "[data-part=mark]",
-            { y: [0, 0, -2, -2, 0, 0], scaleY: [1, 0.86, 1.05, 1.05, 0.86, 1] },
+            { y: [0, 0, -1.5, -1.5, 0, 0], scaleY: [1, 0.86, 1.04, 1.04, 0.86, 1] },
             {
               duration: seconds,
               times: [0, 0.16, 0.36, 0.56, 0.8, 1],
@@ -96,9 +68,9 @@ export const Pilcrow = createAnimatedIcon({
   },
   render: () => (
     <g data-part="mark" style={pivot("50% 100%")}>
-      {STROKES.map(({ part, d }) => (
-        <path key={part} data-part={part} d={d} style={pivot("50% 0%")} />
-      ))}
+      {/* the ink fills the bowl's outline from underneath the strokes, so only its inside shows */}
+      <path data-part="ink" d={`${BOWL}Z`} fill={slot.accent} stroke="none" style={flash("70% 50%")} />
+      <path d={`${BOWL}M13 4v16M17 4v16M13 4h6`} />
     </g>
   ),
 })

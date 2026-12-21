@@ -9,34 +9,46 @@ import { useShapedDrawing } from "../lib/shape"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "server-off": "shutdown" | "crash" | "eject"
+    "server-off": "shutdown" | "flicker" | "pop"
   }
 }
 
 /**
- * The `server`, cut 2px clear of the slash: a 6px band along the slash masks it out. The top lights and the
- * bottom drive bay are left out, since the band would swallow them. The band is a `slash` part too, so
- * it draws on with the slash, and the rack only ever moves behind it.
+ * Status lights 2 clear of the slash's band: the top unit's sit at its right end, the bottom unit's at
+ * its left end, so the slash runs between them. The drive bays are left out, since the band would cut
+ * them in half.
+ */
+const LIGHTS = [
+  { part: "light-1", x: 13, y: 5.5 },
+  { part: "light-2", x: 17, y: 5.5 },
+  { part: "light-3", x: 5, y: 16.5 },
+  { part: "light-4", x: 9, y: 16.5 },
+] as const
+
+const sel = (part: string) => `[data-part=${part}]`
+
+/**
+ * The `server` rack, cut 2px clear of the slash: a 6px band along the slash masks it out. The band is a
+ * `slash` part too, so it draws on, pops and fades with the slash.
  */
 function Drawing() {
   const mask = `server-off-${useId().replace(/[^\w-]/g, "")}`
   // drawn in its own component (for the mask id), so it shapes its corners from context
   return useShapedDrawing(
     <>
-      <mask id={mask} maskUnits="userSpaceOnUse" x="-32" y="-32" width="88" height="88">
-        <rect x="-32" y="-32" width="88" height="88" fill="#fff" stroke="none" />
+      <mask id={mask} maskUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+        <rect x="-4" y="-4" width="32" height="32" fill="#fff" stroke="none" />
         <path data-part="slash" d={SLASH} stroke="#000" strokeWidth={6} style={pivot("50% 50%")} />
       </mask>
       <g mask={`url(#${mask})`}>
-        <g data-part="top" style={pivot("50% 100%")}>
+        <g data-part="rack" style={pivot("50% 50%")}>
+          {/* two rack units, as in `server` */}
           <path d="M2 3h20v7H2Z" />
-          <path data-part="light" d="M14 6.5h4" stroke={slot.secondary} />
-        </g>
-        <g data-part="bottom" style={pivot("50% 0%")}>
           <path d="M2 14h20v7H2Z" />
           <g fill={slot.secondary} stroke="none">
-            <rect data-part="light" x="5" y="16.5" width="2" height="2" />
-            <rect data-part="light" x="9" y="16.5" width="2" height="2" />
+            {LIGHTS.map(({ part, x, y }) => (
+              <rect key={part} data-part={part} x={x} y={y} width="2" height="2" />
+            ))}
           </g>
         </g>
       </g>
@@ -45,82 +57,50 @@ function Drawing() {
   )
 }
 
-/** 3 colors: rack units (primary), drive bay and status lights (secondary), slash (accent). */
+/** 3 colors: rack units (primary), status lights (secondary), slash (accent). */
 export const ServerOff = createAnimatedIcon({
   name: "server-off",
   family: "server",
   category: "development",
-  keywords: ["server down", "offline", "outage", "maintenance", "shut down", "disconnected", "unavailable"],
-  slots: { primary: "rack units", secondary: "drive bay + status lights", accent: "slash" },
+  keywords: ["server down", "offline", "outage", "unavailable", "backend down", "disconnected", "no service"],
+  slots: { primary: "rack units", secondary: "status lights", accent: "slash" },
   defaultVariant: "shutdown",
   variants: {
-    // the lights stutter and die as the slash strikes across, and the two units slump together, then power back up
+    // the slash fades out and strikes across again from the top-left; the status lights go out one by
+    // one under it and come back on together
     shutdown: {
-      duration: 1300,
+      duration: 1100,
       run: ({ animate, seconds }) =>
         Promise.all([
-          // hidden while it's too short to read, so its cap never shows as a dot
-          animate(
-            "[data-part=slash]",
-            { opacity: [1, 0, 0, 1, 1, 1], pathLength: [1, 1, 0, 0.1, 1, 1] },
-            { duration: seconds, times: [0, 0.1, 0.26, 0.28, 0.48, 1], ease: "easeOut" },
-          ),
-          animate(
-            "[data-part=light]",
-            { opacity: [1, 0.2, 1, 0.2, 1, 0, 0, 1] },
-            { duration: seconds, times: [0, 0.07, 0.14, 0.2, 0.27, 0.36, 0.72, 0.85], ease: "linear" },
-          ),
-          animate(
-            "[data-part=top]",
-            { scaleY: [1, 1, 0.5, 0.5, 1.06, 1] },
-            { duration: seconds, times: [0, 0.3, 0.45, 0.62, 0.85, 1], ease: ["linear", "easeIn", "linear", ease.out, "easeInOut"] },
-          ),
-          animate(
-            "[data-part=bottom]",
-            { scaleY: [1, 1, 0.5, 0.5, 1.06, 1] },
-            { duration: seconds, times: [0, 0.34, 0.49, 0.64, 0.87, 1], ease: ["linear", "easeIn", "linear", ease.out, "easeInOut"] },
+          animate(sel("slash"), { opacity: [1, 0, 0, 1] }, { duration: seconds * 0.3, times: [0, 0.4, 0.55, 1], ease: "easeOut" }),
+          animate(sel("slash"), { pathLength: [1, 1, 0, 1] }, { duration: seconds * 0.6, times: [0, 0.2, 0.22, 1], ease: "easeOut" }),
+          ...LIGHTS.map(({ part }, i) =>
+            animate(
+              sel(part),
+              { opacity: [1, 1, 0, 0, 1] },
+              { duration: seconds, times: [0, 0.3 + i * 0.08, 0.36 + i * 0.08, 0.8, 0.92], ease: "easeOut" },
+            ),
           ),
         ]),
     },
-    // the rack glitches: the two units jerk sideways against each other in hard steps, lights flashing
-    crash: {
-      duration: 900,
+    // the lights sputter like a failing supply, each on its own beat, then hold steady
+    flicker: {
+      duration: 1000,
       run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=top]",
-            { x: [0, -1.6, 1.6, -1.2, 0.6, 0], skewX: [0, 6, -6, 5, -3, 0], scaleX: [1, 0.9, 0.9, 0.93, 0.97, 1] },
-            { duration: seconds, ease: "easeInOut" },
+        Promise.all(
+          LIGHTS.map(({ part }, i) =>
+            animate(
+              sel(part),
+              { opacity: [1, 0, 1, 0, 1] },
+              { duration: seconds * 0.6, delay: seconds * 0.1 * i, times: [0, 0.2, 0.45, 0.7, 1], ease: "linear" },
+            ),
           ),
-          animate(
-            "[data-part=bottom]",
-            { x: [0, 1.6, -1.6, 1.2, -0.6, 0], skewX: [0, 6, -6, 5, -3, 0], scaleX: [1, 0.9, 0.9, 0.93, 0.97, 1] },
-            { duration: seconds, ease: "easeInOut" },
-          ),
-          animate(
-            "[data-part=light]",
-            { opacity: [1, 0, 1, 0, 1, 0, 1] },
-            { duration: seconds, ease: "easeInOut" },
-          ),
-        ]),
+        ),
     },
-    // pulled from the rack: the units slide out to opposite sides behind the slash, then dock again
-    eject: {
-      duration: 1300,
-      clip: true,
-      run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=top]",
-            { x: [0, -1, 25, 25, 0] },
-            { duration: seconds, times: [0, 0.12, 0.42, 0.55, 1], ease: ["easeOut", "easeIn", "linear", ease.out] },
-          ),
-          animate(
-            "[data-part=bottom]",
-            { x: [0, 1, -25, -25, 0] },
-            { duration: seconds, times: [0, 0.18, 0.48, 0.58, 1], ease: ["easeOut", "easeIn", "linear", ease.out] },
-          ),
-        ]),
+    // the slash presses in from its middle
+    pop: {
+      duration: 450,
+      run: ({ animate, seconds }) => animate(sel("slash"), { scale: [1, 1.08, 1] }, { duration: seconds, ease: ease.out }),
     },
   },
   render: () => <Drawing />,

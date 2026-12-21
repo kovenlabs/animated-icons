@@ -1,94 +1,72 @@
 "use client"
 
 import { createAnimatedIcon } from "../lib/create-icon"
-import { ease, pivot, snap } from "../lib/motion"
+import { ease, pivot } from "../lib/motion"
 
 declare module "../lib/types" {
   interface IconVariants {
-    "corner-down-right": "turn" | "through" | "swing"
+    "corner-down-right": "nudge" | "draw" | "bounce"
   }
 }
 
-/** 1 color: an arrow that runs down from its tail, turns the corner and points right. */
+/** 1 color: an L-shaped arrow that runs down, turns the corner and points right. */
 export const CornerDownRight = createAnimatedIcon({
   name: "corner-down-right",
   family: "corner",
   category: "arrows",
-  keywords: ["reply", "nested", "sub item", "indent", "thread", "turn right", "arrow"],
+  keywords: ["reply", "sub item", "indent", "child", "nested", "thread", "turn right"],
   slots: { primary: "arrow" },
-  defaultVariant: "turn",
+  defaultVariant: "nudge",
   variants: {
-    // fades out, then a small arrow sets off down from the tail with the line drawing on behind it; its head
-    // dips out of sight in the corner, comes round pointing right and grows to full size as it runs out
-    turn: {
-      duration: 1100,
-      clip: false,
+    // the arrow pushes forward along its last leg and settles back
+    nudge: {
+      duration: 550,
       run: ({ animate, seconds }) =>
-        Promise.all([
-          animate(
-            "[data-part=arrow]",
-            { opacity: [1, 0, 0, 1, 1] },
-            { duration: seconds, times: [0, 0.14, 0.18, 0.24, 1], ease: "easeOut" },
-          ),
-          animate(
-            "[data-part=line]",
-            { pathLength: [1, 1, 0.12, 0.35, 0.47, 1, 1] },
-            {
-              duration: seconds,
-              times: [0, 0.15, 0.16, 0.38, 0.46, 0.85, 1],
-              ease: ["linear", "linear", "linear", "linear", "easeOut", "linear"],
-            },
-          ),
-          animate(
-            "[data-part=head]",
-            {
-              x: [0, 0, -16, -16, -16, -14, 0, 0],
-              y: [0, 0, -8, -2, 0, 0, 0, 0],
-              rotate: [0, 0, 90, 90, 90, 0, 0, 0],
-              scale: [1, 1, 0.5, 0.5, 0, 0, 1, 1],
-            },
-            {
-              duration: seconds,
-              times: [0, 0.15, 0.16, 0.38, 0.46, 0.461, 0.85, 1],
-              ease: ["linear", "linear", "linear", "linear", "linear", "easeOut", "linear"],
-            },
-          ),
-        ]),
+        animate(
+          "[data-part=arrow]",
+          { x: [0, 3, -0.5, 0] },
+          { duration: seconds, times: [0, 0.4, 0.75, 1], ease: "easeInOut" },
+        ),
     },
-    // shoots out right the way it points, then comes back in the way its tail does, down from the top
-    through: {
-      clip: true,
+    // the path is wiped, then redraws from the top round the corner and the head lands on its end;
+    // each is hidden while too short to read, so a square cap never leaves a stray dot
+    draw: {
       duration: 900,
       run: ({ animate, seconds }) =>
         Promise.all([
           animate(
-            "[data-part=arrow]",
-            { x: [0, -2, 22, 0, 0] },
-            { duration: seconds, times: [0, 0.15, 0.45, 0.451, 1], ease: ["easeOut", "easeIn", snap, "linear"] },
+            "[data-part=shaft]",
+            { opacity: [1, 0, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.15, 0.2, 0.22, 1] },
           ),
           animate(
-            "[data-part=arrow]",
-            { y: [0, 0, -22, 0] },
-            { duration: seconds, times: [0, 0.45, 0.451, 1], ease: ["linear", snap, ease.out] },
+            "[data-part=shaft]",
+            { pathLength: [1, 1, 0, 1, 1] },
+            { duration: seconds, times: [0, 0.19, 0.2, 0.65, 1], ease: "easeInOut" },
+          ),
+          animate(
+            "[data-part=head]",
+            { opacity: [1, 0, 0, 1, 1], scale: [1, 1, 0.4, 1.1, 1] },
+            { duration: seconds, times: [0, 0.15, 0.6, 0.78, 1], ease: ["easeOut", "linear", ease.out, "easeInOut"] },
           ),
         ]),
     },
-    // rocks on the end of its tail like a sign on a hook, each swing smaller than the last
-    swing: {
-      duration: 1000,
+    // knocks forward twice, the second time softer; shaft and head move as one piece
+    bounce: {
+      duration: 700,
       run: ({ animate, seconds }) =>
         animate(
           "[data-part=arrow]",
-          { rotate: [0, -14, 8, -5, 2, 0] },
-          { duration: seconds, times: [0, 0.22, 0.45, 0.66, 0.84, 1], ease: "easeInOut" },
+          { x: [0, 3, 0, 1.5, 0] },
+          { duration: seconds, times: [0, 0.3, 0.55, 0.75, 1], ease: "easeInOut" },
         ),
     },
   },
   render: () => (
-    <g data-part="arrow" style={pivot("0% 0%")}>
-      {/* authored from the tail so it draws on toward the head */}
-      <path data-part="line" d="M4 3.5V15H19.5" />
-      {/* a right-angled chevron: its miter makes the point, which is also where the head turns */}
+    <g data-part="arrow" style={pivot("50% 50%")}>
+      {/* drawn sharp at the corner; the factory rounds it at render */}
+      <path data-part="shaft" d="M4 4v11h15.5" />
+      {/* a right-angled chevron: its miter makes the point */}
       <path data-part="head" d="M14.5 9.5 20 15l-5.5 5.5" style={pivot("100% 50%")} />
     </g>
   ),
