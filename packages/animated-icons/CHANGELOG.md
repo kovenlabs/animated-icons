@@ -1,5 +1,40 @@
 # @kovenlabs/animated-icons
 
+## 1.0.0
+
+### Major Changes
+
+- 1b60b59: The first stable release: 789 animated icons, each with 3 moves of its own.
+  
+  From here on the package follows semver. Icon names, variant names, props and the CSS variables only change in a major version. Nothing breaks coming from the last alpha: every icon, variant and prop in it is still here.
+  
+  Install it without a tag: `npm install @kovenlabs/animated-icons motion`.
+
+### Minor Changes
+
+- 1b60b59: Every icon was audited, drawing and motion, against the rest of the set. No icon or variant was renamed or removed.
+  
+  - **Every icon now has 3 variants.** 91 had only two; each got a third idea of its own.
+  - **Bolder moves.** About 80 moves too faint to notice at 40px were rebuilt bolder, many of them defaults (`castle`, `factory`, `watch`, `video`, `home`, `trophy`).
+  - **Look-alikes are now distinct.** `tree` is a leafy tree (`tree-pine` is the pine), `circle-slash` a short bar, `receipt` shows a dollar sign, `brush` is a flat brush, `wand` throws rays, and `bolt`, `hexagon`, `moon`, `shield`, `key`, `volleyball`, `radar`, `lollipop`, `mailbox`, `film`, `footprints`, `flashlight` and `file-spreadsheet` were redrawn to read at a glance.
+  - **Sizes line up.** `star`, `clock`, `ban`, `coins`, `magnet` and `siren` now fill the frame like their neighbours.
+  - **Moves stay in the frame.** Around 45 jumps and spins that left it by up to 6 units were reined in.
+  - `dollar` and `git-commit` now paint two colors, like the rest of their families.
+- 1b60b59: 130 new icons (789 in total), each with 3 variants of its own:
+  
+  - **Text editing:** underline, heading, align-center, align-right, align-justify, indent, outdent, superscript, subscript, spell-check, text-cursor
+  - **Arrows & layout:** arrow-down-left, arrow-down-right, arrow-up-left, arrow-left-to-line, arrow-up-to-line, arrow-down-to-line, corner-down-left, corner-up-left, chevrons-up, chevrons-down, chevrons-left-right, panel-bottom, grip-horizontal, layout-dashboard, split
+  - **Actions & status:** circle-minus, circle-arrow-right, circle-user, square-plus, square-minus, bookmark-plus, bookmark-check, heart-crack, heart-off, star-half, star-off, bell-plus, search-check, cloud-download, cloud-off, loader-circle
+  - **Users, files & folders:** user-x, user-cog, user-pen, file-minus, file-x, file-check, file-lock, folder-minus, folder-x, folder-lock, git-pull-request-closed, package-check, package-x, bug-off
+  - **Devices & dev:** circuit-board, square-code, brain-circuit, bot-off, gpu, ethernet-port, hdmi-port, smartphone-charging, smartphone-nfc, battery-low, battery-full, battery-warning, bluetooth-searching, camera-off, scan-text, scan-line, scan-search, database-backup, monitor-check
+  - **Food:** avocado, strawberry, watermelon, pineapple, lemon, mushroom, hamburger, hotdog, donut, pretzel, sushi, taco, teapot, martini, blender, cupcake, corn, eggplant, cheese
+  - **Animals & space:** butterfly, bee, frog, owl, penguin, elephant, whale, octopus, crab, duck, fox, spider, ladybug, jellyfish, planet, comet, ufo, volcano, island
+  - **Sports, travel & home:** basketball, soccer-ball, baseball, bowling, golf, ping-pong, whistle, helicopter, hot-air-balloon, scooter, submarine, shower-head, toilet, candle, vacuum, potted-plant, tooth
+
+### Patch Changes
+
+- 1b60b59: Lines that draw themselves on now finish whole: browsers measure curves slightly short, which left arcs with a small gap at the end of the move (`rainbow`, `podcast`, `at-sign`, `webhook` and others).
+
 ## 0.1.0-alpha.9
 
 ### Minor Changes
